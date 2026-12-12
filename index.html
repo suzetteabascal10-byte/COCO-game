@@ -6,24 +6,24 @@
   <title>CocoFracción: El Pantano Numérico</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Tone.js para efectos de sonido sintetizados sin archivos externos -->
+  <!-- Tone.js para efectos de sonido sintetizados -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-  <!-- Google Fonts: Fredoka para títulos lúdicos e Inter para lectura clara -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --swamp-dark: #06281e;
-      --swamp-mid: #0d4a36;
+      --swamp-dark: #041d16;
+      --swamp-mid: #0a3c2e;
       --swamp-light: #15803d;
       --gold-accent: #facc15;
     }
 
     body {
       font-family: 'Inter', sans-serif;
-      background: radial-gradient(circle at 50% 0%, #135e46 0%, #072c21 55%, #031711 100%);
+      background: radial-gradient(circle at 50% 0%, #135e46 0%, #06281e 55%, #02120d 100%);
       min-height: 100vh;
       color: #f8fafc;
       overflow-x: hidden;
@@ -34,10 +34,9 @@
       font-family: 'Fredoka', sans-serif;
     }
 
-    /* Animación flotante del cocodrilo y nenúfares */
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-7px) rotate(1.5deg); }
+      50% { transform: translateY(-6px) rotate(1.5deg); }
     }
 
     @keyframes pulseGlow {
@@ -58,28 +57,54 @@
       100% { transform: scale(1); opacity: 1; }
     }
 
+    @keyframes fireflyFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.35; }
+      33% { transform: translate(12px, -16px) scale(1.25); opacity: 0.95; }
+      66% { transform: translate(-10px, -8px) scale(0.9); opacity: 0.55; }
+    }
+
+    @keyframes reedSway {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(4deg); }
+    }
+
     @keyframes waterRipple {
-      0% { transform: scale(0.95); opacity: 0.7; }
-      100% { transform: scale(1.25); opacity: 0; }
+      0% { transform: scale(0.7); opacity: 0.85; }
+      100% { transform: scale(1.45); opacity: 0; }
     }
 
-    .animate-float {
-      animation: floatSlow 3.4s ease-in-out infinite;
+    @keyframes hopJump {
+      0% { transform: translateY(0) scale(1); }
+      45% { transform: translateY(-24px) scale(1.12); }
+      100% { transform: translateY(0) scale(1); }
     }
 
-    .animate-aura {
-      animation: pulseGlow 2.2s ease-in-out infinite;
+    .animate-float { animation: floatSlow 3.2s ease-in-out infinite; }
+    .animate-aura { animation: pulseGlow 2.2s ease-in-out infinite; }
+    .animate-shake { animation: shakeError 0.42s ease-in-out; }
+    .animate-pop { animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+    .animate-hop { animation: hopJump 0.55s cubic-bezier(0.28, 0.84, 0.42, 1); }
+
+    .firefly {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #fef08a;
+      box-shadow: 0 0 10px 3px rgba(250, 204, 21, 0.75);
+      pointer-events: none;
+      animation: fireflyFloat 5s ease-in-out infinite;
     }
 
-    .animate-shake {
-      animation: shakeError 0.42s ease-in-out;
+    .reed-sway {
+      transform-origin: bottom center;
+      animation: reedSway 4s ease-in-out infinite;
     }
 
-    .animate-pop {
-      animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    .water-ripple {
+      animation: waterRipple 2.4s ease-out infinite;
     }
 
-    /* Botones estilo arcade táctil */
     .btn-game {
       transition: all 0.15s ease;
       box-shadow: 0 5px 0 rgba(0, 0, 0, 0.38);
@@ -93,7 +118,6 @@
       box-shadow: 0 2px 0 rgba(0, 0, 0, 0.38);
     }
 
-    /* Estilo de fracción matemática apilada */
     .frac {
       display: inline-flex;
       flex-direction: column;
@@ -111,16 +135,28 @@
       padding: 2px 5px 0 5px;
     }
 
-    /* Partículas de agua en el fondo */
     .bg-swamp-pattern {
       background-image: radial-gradient(rgba(52, 211, 153, 0.12) 1.5px, transparent 1.5px);
       background-size: 28px 28px;
     }
+
+    .swamp-water-bg {
+      background: linear-gradient(180deg, #064e3b 0%, #065f46 38%, #047857 72%, #022c22 100%);
+    }
   </style>
 </head>
-<body class="bg-swamp-pattern flex flex-col justify-between">
+<body class="bg-swamp-pattern flex flex-col justify-between relative">
 
-  <!-- BARRA SUPERIOR DE NAVEGACIÓN / ESTADO -->
+  <!-- Luciérnagas ambientales flotando en el fondo -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+    <div class="firefly" style="top: 14%; left: 8%; animation-delay: 0s;"></div>
+    <div class="firefly" style="top: 28%; left: 88%; animation-delay: 1.3s;"></div>
+    <div class="firefly" style="top: 62%; left: 12%; animation-delay: 2.5s;"></div>
+    <div class="firefly" style="top: 75%; left: 84%; animation-delay: 0.8s;"></div>
+    <div class="firefly" style="top: 44%; left: 50%; animation-delay: 3.1s;"></div>
+  </div>
+
+  <!-- BARRA SUPERIOR -->
   <header class="w-full max-w-5xl mx-auto px-4 pt-4 pb-2 flex flex-wrap items-center justify-between gap-3 z-20">
     <div class="flex items-center gap-2.5 cursor-pointer" onclick="goHome()">
       <div class="w-10 h-10 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-2xl shadow-lg">
@@ -130,124 +166,169 @@
         <h1 class="text-xl sm:text-2xl font-bold tracking-wide text-emerald-300 leading-none">
           CocoFracción
         </h1>
-        <p class="text-[11px] text-emerald-200/75 font-medium">El Pantano Numérico • Sin MCM</p>
+        <p class="text-[11px] text-emerald-200/75 font-medium">El Pantano Numérico • Aventura con Amigos</p>
       </div>
     </div>
 
     <div class="flex items-center gap-2">
-      <!-- Botón de Arquitectura AWS para evaluación del reto -->
-      <button onclick="openModal('awsModal')" class="px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+      <button onclick="openModal('awsModal')" class="px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition cursor-pointer">
         <span>☁️</span>
-        <span>Arquitectura AWS</span>
+        <span class="hidden sm:inline">Arquitectura AWS</span>
       </button>
 
-      <!-- Botón Salón de la Fama -->
-      <button onclick="openLeaderboardModal()" class="px-3 py-2 rounded-xl bg-emerald-800/70 hover:bg-emerald-700/80 border border-emerald-500/40 text-emerald-100 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+      <button onclick="openLeaderboardModal()" class="px-3 py-2 rounded-xl bg-emerald-800/70 hover:bg-emerald-700/80 border border-emerald-500/40 text-emerald-100 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition cursor-pointer">
         <span>🏆</span>
-        <span class="hidden sm:inline">Récords</span>
+        <span>Récords</span>
       </button>
 
-      <!-- Control de Audio -->
-      <button id="soundToggleBtn" onclick="toggleSound()" title="Activar/Silenciar sonido" class="p-2 rounded-xl bg-slate-800/70 hover:bg-slate-700/80 border border-slate-600/40 text-slate-200 text-sm transition">
+      <button id="soundToggleBtn" onclick="toggleSound()" title="Activar/Silenciar sonido" class="p-2 rounded-xl bg-slate-800/70 hover:bg-slate-700/80 border border-slate-600/40 text-slate-200 text-sm transition cursor-pointer">
         🔊
       </button>
     </div>
   </header>
 
   <!-- CONTENEDOR PRINCIPAL -->
-  <main class="w-full max-w-5xl mx-auto px-4 py-3 flex-1 flex flex-col justify-center">
+  <main class="w-full max-w-5xl mx-auto px-4 py-3 flex-1 flex flex-col justify-center z-10">
 
     <!-- ========================================================= -->
-    <!-- PANTALLA 1: INICIO / SELECCIÓN DE JUGADOR                 -->
+    <!-- PANTALLA 1: INICIO / SELECCIÓN DE MODO Y PERSONAJES       -->
     <!-- ========================================================= -->
     <section id="screenHome" class="animate-pop">
-      <div class="bg-emerald-950/80 backdrop-blur-md border border-emerald-500/30 rounded-3xl p-6 sm:p-8 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="bg-emerald-950/85 backdrop-blur-md border border-emerald-500/35 rounded-3xl p-6 sm:p-8 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
         
-        <!-- Columna Izquierda: Historia y Formulario -->
+        <!-- Columna Izquierda: Configuración de Jugadores -->
         <div class="lg:col-span-7 space-y-5">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-semibold">
-            <span>🌿 Aventura Educativa Gamificada</span>
+            <span>🌿 Pantano Interactivo</span>
             <span>•</span>
-            <span>4 Evoluciones</span>
+            <span>Fracciones sin MCM</span>
           </div>
 
-          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
-            Domina las fracciones <span class="text-amber-400">sin usar el MCM</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white leading-tight">
+            Cruza el Pantano con <span class="text-amber-400">tus Amigos</span>
           </h2>
 
-          <p class="text-emerald-100/85 text-sm sm:text-base leading-relaxed">
-            Acompaña a <strong>Coco</strong> en su viaje por el Pantano Numérico. Resuelve acertijos visuales con troncos divididos, puentes de lianas y proporciones directas para evolucionar de <em>Cría del Río</em> hasta convertirte en el legendario <strong>Rey del Pantano</strong>.
+          <!-- Selector de Modo: 1 Jugador vs Con Amigos (2 a 4 jugadores) -->
+          <div class="grid grid-cols-2 gap-3">
+            <button id="modeSoloBtn" onclick="setGameMode('solo')" class="p-3.5 rounded-2xl border-2 border-amber-400 bg-amber-400/20 text-left transition cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="text-xl">🐊</span>
+                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-400 text-emerald-950">1 Jugador</span>
+              </div>
+              <div class="font-game font-bold text-white text-base mt-1">Aventura Individual</div>
+              <div class="text-xs text-emerald-200/80">Evoluciona tu personaje y sube de nivel</div>
+            </button>
+
+            <button id="modeFriendsBtn" onclick="setGameMode('friends')" class="p-3.5 rounded-2xl border-2 border-emerald-600/40 bg-emerald-900/50 hover:bg-emerald-900/80 text-left transition cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="text-xl">👥</span>
+                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-500/30 text-emerald-200">2 - 4 Amigos</span>
+              </div>
+              <div class="font-game font-bold text-white text-base mt-1">Duelo en el Pantano</div>
+              <div class="text-xs text-emerald-200/80">Turnos con Coco, Violeta, Saltarín y Don Sapo</div>
+            </button>
+          </div>
+
+          <!-- PANEL MODO 1 JUGADOR -->
+          <div id="setupSoloPanel" class="space-y-4 bg-emerald-900/45 border border-emerald-500/25 rounded-2xl p-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-emerald-300 mb-2">
+                1. Elige tu compañero del pantano:
+              </label>
+              <div id="soloCharacterGrid" class="grid grid-cols-4 gap-2.5">
+                <!-- Generado por JS -->
+              </div>
+            </div>
+
+            <div>
+              <label for="soloNameInput" class="block text-xs font-semibold uppercase tracking-wider text-emerald-300 mb-1.5">
+                2. Tu nombre de explorador:
+              </label>
+              <input
+                id="soloNameInput"
+                type="text"
+                maxlength="16"
+                placeholder="Ej. Alex_Pro, SofíaMath..."
+                class="w-full px-4 py-3 rounded-xl bg-emerald-950/90 border-2 border-emerald-500/40 focus:border-amber-400 focus:outline-none text-white placeholder-emerald-400/50 font-medium text-sm sm:text-base"
+              />
+            </div>
+          </div>
+
+          <!-- PANEL MODO AMIGOS (2 A 4 JUGADORES) -->
+          <div id="setupFriendsPanel" class="hidden space-y-3 bg-emerald-900/45 border border-emerald-500/25 rounded-2xl p-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-emerald-300">
+                Cantidad de amigos jugando:
+              </span>
+              <div class="flex gap-1.5">
+                <button onclick="setFriendCount(2)" id="fcBtn2" class="px-3 py-1 rounded-lg bg-amber-400 text-emerald-950 font-bold text-xs cursor-pointer">2</button>
+                <button onclick="setFriendCount(3)" id="fcBtn3" class="px-3 py-1 rounded-lg bg-emerald-800 text-emerald-200 font-bold text-xs cursor-pointer">3</button>
+                <button onclick="setFriendCount(4)" id="fcBtn4" class="px-3 py-1 rounded-lg bg-emerald-800 text-emerald-200 font-bold text-xs cursor-pointer">4</button>
+              </div>
+            </div>
+
+            <div id="friendsInputsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <!-- Filas de jugadores generadas dinámicamente -->
+            </div>
+          </div>
+
+          <p id="nameErrorMsg" class="text-xs text-rose-400 hidden font-medium">
+            Escribe el nombre de los jugadores para iniciar la expedición.
           </p>
 
-          <!-- Tarjetas de las 4 etapas -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
-            <div class="bg-emerald-900/60 border border-emerald-500/25 rounded-2xl p-2.5 text-center">
-              <div class="text-xl mb-1">🥚</div>
-              <div class="text-xs font-bold text-emerald-300">Nivel 1 • 0 pts</div>
-              <div class="text-[11px] text-emerald-100/75">Cría del Arroyo</div>
-            </div>
-            <div class="bg-emerald-900/60 border border-emerald-500/25 rounded-2xl p-2.5 text-center">
-              <div class="text-xl mb-1">🧭</div>
-              <div class="text-xs font-bold text-emerald-300">Nivel 2 • 300 pts</div>
-              <div class="text-[11px] text-emerald-100/75">Explorador</div>
-            </div>
-            <div class="bg-emerald-900/60 border border-emerald-500/25 rounded-2xl p-2.5 text-center">
-              <div class="text-xl mb-1">🛡️</div>
-              <div class="text-xs font-bold text-emerald-300">Nivel 3 • 700 pts</div>
-              <div class="text-[11px] text-emerald-100/75">Guardián Manglar</div>
-            </div>
-            <div class="bg-emerald-900/60 border border-amber-400/30 rounded-2xl p-2.5 text-center">
-              <div class="text-xl mb-1">👑</div>
-              <div class="text-xs font-bold text-amber-300">Nivel 4 • 1200+</div>
-              <div class="text-[11px] text-amber-100/80">Rey Pantano</div>
-            </div>
-          </div>
-
-          <!-- Formulario de Nickname y Botón Jugar -->
-          <div class="pt-2 space-y-3">
-            <label for="playerNameInput" class="block text-xs font-semibold uppercase tracking-wider text-emerald-300">
-              Tu nombre de explorador (para el Ranking Global):
-            </label>
-            <div class="flex flex-col sm:flex-row gap-3">
-              <input
-                id="playerNameInput"
-                type="text"
-                maxlength="18"
-                placeholder="Ej. Alex_Pro, SofíaMath..."
-                class="flex-1 px-4 py-3.5 rounded-2xl bg-emerald-900/90 border-2 border-emerald-500/40 focus:border-amber-400 focus:outline-none text-white placeholder-emerald-400/50 font-medium text-base"
-              />
-              <button
-                onclick="startNewGame()"
-                class="btn-game px-7 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-500 text-emerald-950 font-game font-bold text-lg tracking-wide flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <span>¡COMENZAR AVENTURA!</span>
-                <span>▶</span>
-              </button>
-            </div>
-            <p id="nameErrorMsg" class="text-xs text-rose-400 hidden font-medium">
-              Por favor escribe un nombre corto para registrar tu récord.
-            </p>
-          </div>
+          <button
+            onclick="startNewGame()"
+            class="btn-game w-full py-4 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-500 text-emerald-950 font-game font-bold text-lg sm:text-xl tracking-wide flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>¡SALTAR AL PANTANO!</span>
+            <span>▶</span>
+          </button>
         </div>
 
-        <!-- Columna Derecha: Vista Previa del Cocodrilo Protagonista -->
-        <div class="lg:col-span-5 flex flex-col items-center justify-center bg-gradient-to-b from-emerald-900/50 to-teal-950/80 border border-emerald-500/25 rounded-3xl p-6 relative overflow-hidden">
-          <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-[11px] font-bold">
-            Protagonista Evolutivo
+        <!-- Columna Derecha: Vista Previa Estética en el Pantano -->
+        <div class="lg:col-span-5 flex flex-col items-center justify-between swamp-water-bg border-2 border-emerald-400/35 rounded-3xl p-5 relative overflow-hidden min-h-[380px]">
+          <div class="w-full flex items-center justify-between z-10">
+            <span id="previewCharBadge" class="px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-400/40 text-emerald-200 text-xs font-bold">
+              🐊 Coco • Cocodrilo
+            </span>
+            <span id="previewStageBadge" class="px-2.5 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-[11px] font-bold">
+              Nv. 1 • Cría
+            </span>
           </div>
 
-          <!-- Contenedor SVG del Cocodrilo en Pantalla Principal -->
-          <div id="homeCrocPreview" class="w-52 h-52 sm:w-60 sm:h-60 flex items-center justify-center animate-float">
-            <!-- Renderizado dinámico por JS -->
+          <!-- Juncos decorativos -->
+          <svg class="absolute bottom-0 left-2 w-16 h-28 opacity-85 reed-sway pointer-events-none" viewBox="0 0 60 110">
+            <path d="M15 110 Q10 55 4 15" stroke="#15803d" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <ellipse cx="4" cy="18" rx="4" ry="11" fill="#78350f"/>
+            <path d="M32 110 Q36 60 44 25" stroke="#22c55e" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path d="M46 110 Q48 70 55 42" stroke="#16a34a" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </svg>
+          <svg class="absolute bottom-0 right-2 w-16 h-28 opacity-85 reed-sway pointer-events-none" style="animation-delay: 1.5s;" viewBox="0 0 60 110">
+            <path d="M45 110 Q50 55 56 15" stroke="#15803d" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <ellipse cx="56" cy="18" rx="4" ry="11" fill="#78350f"/>
+            <path d="M28 110 Q24 60 16 25" stroke="#22c55e" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          </svg>
+
+          <!-- Ondas en el agua -->
+          <div class="absolute bottom-10 w-52 h-14 rounded-full border-2 border-teal-300/30 water-ripple pointer-events-none"></div>
+
+          <!-- Contenedor SVG del Personaje -->
+          <div id="homeCharPreview" class="w-52 h-52 sm:w-56 sm:h-56 flex items-center justify-center animate-float z-10 my-2">
           </div>
 
-          <div class="text-center mt-2 space-y-2">
-            <p class="text-xs text-emerald-300 font-semibold uppercase tracking-wider">Previsualizar Evoluciones:</p>
-            <div class="flex flex-wrap justify-center gap-1.5">
-              <button onclick="previewCrocStage(1)" class="px-2.5 py-1 rounded-lg bg-emerald-800/80 hover:bg-emerald-700 text-xs font-medium border border-emerald-500/30">1. Cría</button>
-              <button onclick="previewCrocStage(2)" class="px-2.5 py-1 rounded-lg bg-emerald-800/80 hover:bg-emerald-700 text-xs font-medium border border-emerald-500/30">2. Explorador</button>
-              <button onclick="previewCrocStage(3)" class="px-2.5 py-1 rounded-lg bg-emerald-800/80 hover:bg-emerald-700 text-xs font-medium border border-emerald-500/30">3. Guardián</button>
-              <button onclick="previewCrocStage(4)" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-xs font-medium border border-amber-400/40">4. Rey</button>
+          <!-- Selector de personaje y evolución para previsualizar -->
+          <div class="w-full space-y-2 z-10 bg-emerald-950/75 backdrop-blur-sm p-3 rounded-2xl border border-emerald-500/30">
+            <div class="flex justify-center gap-1.5">
+              <button onclick="previewCharacter('coco')" class="px-2.5 py-1 rounded-lg bg-emerald-800/90 hover:bg-emerald-700 text-xs font-semibold border border-emerald-400/30 cursor-pointer">🐊 Coco</button>
+              <button onclick="previewCharacter('violeta')" class="px-2.5 py-1 rounded-lg bg-purple-900/90 hover:bg-purple-800 text-xs font-semibold border border-purple-400/40 text-purple-200 cursor-pointer">💜 Violeta</button>
+              <button onclick="previewCharacter('rana')" class="px-2.5 py-1 rounded-lg bg-lime-900/90 hover:bg-lime-800 text-xs font-semibold border border-lime-400/30 cursor-pointer">🐸 Saltarín</button>
+              <button onclick="previewCharacter('sapo')" class="px-2.5 py-1 rounded-lg bg-amber-900/90 hover:bg-amber-800 text-xs font-semibold border border-amber-400/30 cursor-pointer">👑 Don Sapo</button>
+            </div>
+            <div class="flex justify-center gap-1.5">
+              <button onclick="previewStage(1)" class="px-2 py-0.5 rounded bg-emerald-900 hover:bg-emerald-800 text-[11px] text-emerald-200 border border-emerald-500/30 cursor-pointer">1. Cría</button>
+              <button onclick="previewStage(2)" class="px-2 py-0.5 rounded bg-emerald-900 hover:bg-emerald-800 text-[11px] text-emerald-200 border border-emerald-500/30 cursor-pointer">2. Explorador</button>
+              <button onclick="previewStage(3)" class="px-2 py-0.5 rounded bg-emerald-900 hover:bg-emerald-800 text-[11px] text-emerald-200 border border-emerald-500/30 cursor-pointer">3. Guardián</button>
+              <button onclick="previewStage(4)" class="px-2 py-0.5 rounded bg-amber-500/25 hover:bg-amber-500/40 text-[11px] text-amber-300 border border-amber-400/40 cursor-pointer">4. Rey</button>
             </div>
           </div>
         </div>
@@ -256,47 +337,74 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- PANTALLA 2: ESCENA DE HISTORIA / EVOLUCIÓN DE NIVEL       -->
+    <!-- PANTALLA 2: ESCENA DEL PANTANO AL SUBIR DE NIVEL          -->
     <!-- ========================================================= -->
     <section id="screenStory" class="hidden animate-pop">
-      <div class="max-w-3xl mx-auto bg-emerald-950/90 backdrop-blur-md border-2 border-amber-400/40 rounded-3xl p-6 sm:p-8 shadow-2xl text-center space-y-6">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-300 text-xs sm:text-sm font-bold uppercase tracking-wider">
+      <div class="max-w-4xl mx-auto swamp-water-bg border-2 border-amber-400/50 rounded-3xl p-6 sm:p-8 shadow-2xl text-center space-y-5 relative overflow-hidden">
+        
+        <!-- Luciérnagas dentro de la escena del pantano -->
+        <div class="firefly" style="top: 15%; left: 12%;"></div>
+        <div class="firefly" style="top: 22%; right: 15%; animation-delay: 1s;"></div>
+        <div class="firefly" style="bottom: 24%; left: 20%; animation-delay: 2s;"></div>
+
+        <!-- Juncos en las esquinas -->
+        <svg class="absolute bottom-0 left-3 w-20 h-36 opacity-90 reed-sway pointer-events-none" viewBox="0 0 60 110">
+          <path d="M12 110 Q8 55 4 12" stroke="#16a34a" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="4" cy="16" rx="4.5" ry="12" fill="#78350f"/>
+          <path d="M28 110 Q32 55 42 20" stroke="#4ade80" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <path d="M46 110 Q48 65 55 35" stroke="#22c55e" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+        <svg class="absolute bottom-0 right-3 w-20 h-36 opacity-90 reed-sway pointer-events-none" style="animation-delay: 1.2s;" viewBox="0 0 60 110">
+          <path d="M48 110 Q52 55 56 12" stroke="#16a34a" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="56" cy="16" rx="4.5" ry="12" fill="#78350f"/>
+          <path d="M32 110 Q28 55 18 20" stroke="#4ade80" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        </svg>
+
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-950/85 border border-amber-400/50 text-amber-300 text-xs sm:text-sm font-bold uppercase tracking-wider relative z-10">
           <span id="storyBadge">CAPÍTULO 1</span>
         </div>
 
-        <h2 id="storyTitle" class="text-2xl sm:text-4xl font-bold text-white">
+        <h2 id="storyTitle" class="text-2xl sm:text-4xl font-bold text-white drop-shadow relative z-10">
           El Despertar en el Arroyo Cristalino
         </h2>
 
-        <!-- Escena ilustrada del cocodrilo evolucionando -->
-        <div class="relative mx-auto w-56 h-56 sm:w-64 sm:h-64 rounded-full bg-gradient-to-b from-teal-800/50 to-emerald-950 border-2 border-emerald-400/30 flex items-center justify-center shadow-inner">
-          <div id="storyCrocContainer" class="w-48 h-48 sm:w-56 sm:h-56 animate-float"></div>
-          <div id="storyRankTag" class="absolute -bottom-3 px-4 py-1 rounded-full bg-emerald-600 border border-emerald-300 text-white font-game font-bold text-sm shadow-lg">
-            Rango: Cría del Río
+        <!-- Escenario panorámico del pantano con nenúfares y todos los personajes activos -->
+        <div class="relative mx-auto w-full max-w-2xl rounded-3xl bg-gradient-to-b from-emerald-900/50 via-teal-900/60 to-emerald-950/90 border-2 border-emerald-400/40 p-5 shadow-inner z-10">
+          <!-- Luna / brillo sobre el pantano -->
+          <div class="w-16 h-16 rounded-full bg-amber-200/20 blur-md absolute top-4 right-8 pointer-events-none"></div>
+          <div class="w-10 h-10 rounded-full bg-amber-100/80 shadow-[0_0_25px_#fef08a] absolute top-6 right-10 pointer-events-none"></div>
+
+          <!-- Contenedor de los personajes evolucionando sobre el agua del pantano -->
+          <div id="storySwampCast" class="flex flex-wrap items-end justify-center gap-4 sm:gap-6 min-h-[195px] pt-2">
+            <!-- Inyectado dinámicamente con el personaje(s) evolucionado(s) -->
+          </div>
+
+          <div id="storyRankTag" class="mt-3 inline-block px-5 py-1.5 rounded-full bg-emerald-700/90 border border-amber-300/60 text-white font-game font-bold text-sm sm:text-base shadow-lg">
+            Rango Alcanzado: Cría del Arroyo
           </div>
         </div>
 
-        <p id="storyText" class="text-emerald-100/90 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
+        <p id="storyText" class="text-emerald-50 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto bg-emerald-950/65 p-4 rounded-2xl border border-emerald-500/25 relative z-10">
           Narrativa del nivel...
         </p>
 
-        <!-- Tip pedagógico sin MCM -->
-        <div id="storyTipBox" class="bg-emerald-900/70 border border-emerald-400/30 rounded-2xl p-4 text-left max-w-xl mx-auto flex items-start gap-3">
+        <!-- Consejo pedagógico sin MCM -->
+        <div class="bg-emerald-950/85 border border-amber-400/35 rounded-2xl p-4 text-left max-w-xl mx-auto flex items-start gap-3 relative z-10">
           <span class="text-2xl">💡</span>
           <div>
             <h4 class="text-xs font-bold uppercase tracking-wider text-amber-300">Estrategia Visual (Sin MCM)</h4>
-            <p id="storyTipText" class="text-xs sm:text-sm text-emerald-100/85 mt-0.5">
+            <p id="storyTipText" class="text-xs sm:text-sm text-emerald-100/90 mt-0.5">
               Consejo matemático...
             </p>
           </div>
         </div>
 
-        <div class="pt-2">
+        <div class="pt-1 relative z-10">
           <button
             onclick="beginLevelGameplay()"
-            class="btn-game px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 text-emerald-950 font-game font-bold text-lg sm:text-xl tracking-wide cursor-pointer"
+            class="btn-game px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-500 text-emerald-950 font-game font-bold text-lg sm:text-xl tracking-wide cursor-pointer"
           >
-            ¡AVANZAR AL DESAFÍO! 🐊
+            ¡CONTINUAR EN EL PANTANO! 🌿
           </button>
         </div>
       </div>
@@ -305,84 +413,136 @@
     <!-- ========================================================= -->
     <!-- PANTALLA 3: TABLERO DE JUEGO ACTIVO                       -->
     <!-- ========================================================= -->
-    <section id="screenGame" class="hidden space-y-4">
+    <section id="screenGame" class="hidden space-y-3.5">
 
-      <!-- HUD SUPERIOR: Perfil del Cocodrilo, XP, Puntos, Vidas y Tiempo -->
-      <div class="bg-emerald-950/85 backdrop-blur-md border border-emerald-500/30 rounded-3xl p-4 shadow-xl">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+      <!-- BARRA DE TURNO ACTIVO (Visible cuando juegan 2 a 4 amigos) -->
+      <div id="friendsTurnBanner" class="hidden bg-emerald-950/90 border-2 border-amber-400/50 rounded-2xl p-3 shadow-lg flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2.5 py-1 rounded-lg bg-amber-400 text-emerald-950 font-game font-bold text-xs uppercase">Turno Actual</span>
+          <span id="activeTurnText" class="font-game text-base sm:text-lg font-bold text-white">Jugador 1</span>
+        </div>
+        <div id="friendsMiniScoreboard" class="flex flex-wrap items-center gap-2">
+          <!-- Fichas de cada amigo con su personaje y aciertos -->
+        </div>
+      </div>
+
+      <!-- HUD SUPERIOR + MEDIDOR DE ACIERTOS PARA SUBIR DE NIVEL -->
+      <div class="bg-emerald-950/85 backdrop-blur-md border border-emerald-500/35 rounded-3xl p-4 shadow-xl space-y-3">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
           
-          <!-- Avatar Cocodrilo + Barra de Nivel/XP -->
+          <!-- Avatar del Personaje Activo + Rango -->
           <div class="md:col-span-5 flex items-center gap-3">
-            <div id="hudCrocAvatar" class="w-16 h-16 rounded-2xl bg-emerald-900/90 border border-emerald-400/40 flex items-center justify-center shrink-0 p-1">
-              <!-- Mini SVG Cocodrilo -->
+            <div id="hudCharAvatar" class="w-16 h-16 rounded-2xl bg-emerald-900/90 border border-emerald-400/40 flex items-center justify-center shrink-0 p-1">
             </div>
             <div class="flex-1 min-w-0">
               <div class="flex items-center justify-between gap-2">
                 <span id="hudPlayerName" class="font-bold text-white truncate text-sm sm:text-base">Explorador</span>
-                <span id="hudLevelBadge" class="px-2 py-0.5 rounded-lg bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-bold shrink-0">
-                  Nv. 1 • Cría
+                <span id="hudLevelBadge" class="px-2.5 py-0.5 rounded-lg bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-bold shrink-0">
+                  Nv. 1
                 </span>
               </div>
-              <!-- Barra de experiencia para evolución -->
-              <div class="mt-1.5">
-                <div class="flex justify-between text-[11px] text-emerald-300/80 mb-1">
-                  <span id="hudStageName">Cría del Río</span>
-                  <span id="hudXpText">0 / 100 XP</span>
-                </div>
-                <div class="w-full h-3 bg-emerald-950 rounded-full overflow-hidden border border-emerald-600/40 p-0.5">
-                  <div id="hudXpBar" class="h-full bg-gradient-to-r from-emerald-400 via-lime-400 to-amber-400 rounded-full transition-all duration-500" style="width: 0%"></div>
-                </div>
+              <div class="text-xs text-emerald-300 font-semibold mt-0.5" id="hudStageName">Cría del Arroyo</div>
+              <div class="text-[11px] text-emerald-200/75 mt-0.5" id="hudNextGoalText">
+                Faltan 3 aciertos para evolucionar
               </div>
             </div>
           </div>
 
-          <!-- Estadísticas Centrales: Puntaje y Racha -->
-          <div class="md:col-span-4 flex items-center justify-around bg-emerald-900/50 rounded-2xl py-2 px-3 border border-emerald-500/20">
+          <!-- Puntaje y Racha -->
+          <div class="md:col-span-4 flex items-center justify-around bg-emerald-900/55 rounded-2xl py-2 px-3 border border-emerald-500/25">
             <div class="text-center">
-              <div class="text-[11px] uppercase tracking-wider text-emerald-300/80 font-semibold">Puntaje</div>
+              <div class="text-[10px] uppercase tracking-wider text-emerald-300/80 font-semibold">Puntos</div>
               <div id="hudScore" class="font-game text-2xl font-bold text-amber-400">0</div>
             </div>
-            <div class="h-8 w-px bg-emerald-500/20"></div>
+            <div class="h-8 w-px bg-emerald-500/25"></div>
             <div class="text-center">
-              <div class="text-[11px] uppercase tracking-wider text-emerald-300/80 font-semibold">Racha</div>
+              <div class="text-[10px] uppercase tracking-wider text-emerald-300/80 font-semibold">Racha</div>
               <div id="hudCombo" class="font-game text-xl font-bold text-lime-300">x1 🔥</div>
             </div>
           </div>
 
           <!-- Vidas y Temporizador -->
-          <div class="md:col-span-3 flex items-center justify-between md:justify-end gap-4">
+          <div class="md:col-span-3 flex items-center justify-between md:justify-end gap-3">
             <div id="hudLives" class="flex items-center gap-1 text-xl" title="Vidas restantes">
               <span>❤️</span><span>❤️</span><span>❤️</span>
             </div>
-            <div class="flex items-center gap-2 bg-slate-900/80 border border-slate-700 px-3.5 py-2 rounded-2xl">
+            <div class="flex items-center gap-2 bg-slate-900/85 border border-slate-700 px-3 py-2 rounded-2xl">
               <span class="text-base">⏱️</span>
-              <span id="hudTimer" class="font-game text-xl font-bold text-white tabular-nums">30s</span>
+              <span id="hudTimer" class="font-game text-xl font-bold text-white tabular-nums">28s</span>
             </div>
           </div>
 
         </div>
 
+        <!-- MEDIDOR VISUAL DE ACIERTOS CON EL PERSONAJE SUBIENDO DE NIVEL -->
+        <div class="bg-emerald-900/55 border border-emerald-500/30 rounded-2xl p-3">
+          <div class="flex items-center justify-between text-[11px] font-semibold mb-1.5">
+            <span class="text-emerald-200 flex items-center gap-1.5">
+              <span>🎯 Medidor de Ascenso:</span>
+              <span id="hitsCounterLabel" class="text-amber-300 font-bold">0 / 3 aciertos</span>
+            </span>
+            <span id="nextRankPreviewLabel" class="text-amber-300">
+              Meta: Nv. 2 Explorador 🧭
+            </span>
+          </div>
+
+          <!-- Pista escalonada donde el personaje sube peldaño a peldaño -->
+          <div class="relative pt-7 pb-1 px-2">
+            <!-- Avatar móvil del personaje que sube según los aciertos -->
+            <div id="climbingAvatarMarker" class="absolute top-0 transition-all duration-500 ease-out flex flex-col items-center -translate-x-1/2 z-10" style="left: 0%;">
+              <div id="climbingAvatarMini" class="w-8 h-8 rounded-full bg-emerald-950 border-2 border-amber-400 shadow-md overflow-hidden flex items-center justify-center">
+              </div>
+            </div>
+
+            <!-- Barra de peldaños de aciertos -->
+            <div id="hitsStepTrack" class="w-full h-3.5 bg-emerald-950 rounded-full border border-emerald-500/40 p-0.5 flex gap-1">
+              <!-- Peldaños generados dinámicamente -->
+            </div>
+          </div>
+        </div>
+
         <!-- Barra de progreso del temporizador -->
-        <div class="w-full h-1.5 bg-emerald-950 rounded-full overflow-hidden mt-3">
+        <div class="w-full h-1.5 bg-emerald-950 rounded-full overflow-hidden">
           <div id="timerProgressBar" class="h-full bg-emerald-400 transition-all duration-200" style="width: 100%"></div>
         </div>
       </div>
 
+      <!-- RÍO DEL PANTANO INTERACTIVO (NENÚFARES DONDE SALTAN LOS PERSONAJES) -->
+      <div class="swamp-water-bg border-2 border-emerald-500/35 rounded-3xl p-3 sm:p-4 shadow-xl relative overflow-hidden">
+        <div class="flex items-center justify-between text-[11px] text-emerald-100/90 font-semibold mb-2 px-1">
+          <span>🌿 Travesía del Pantano (Cada acierto avanza un nenúfar)</span>
+          <span id="swampStepStatus" class="text-amber-300">Nenúfar 1 de 8</span>
+        </div>
+
+        <!-- Pista de 8 nenúfares sobre el agua -->
+        <div id="swampRiverTrack" class="grid grid-cols-8 gap-1.5 sm:gap-2 items-end pt-6 pb-2 px-1 relative">
+          <!-- Generado dinámicamente por JS -->
+        </div>
+      </div>
+
       <!-- ÁREA CENTRAL DEL ACERTIJO MATEMÁTICO -->
-      <div id="questionCard" class="bg-emerald-950/90 backdrop-blur-md border border-emerald-500/35 rounded-3xl p-5 sm:p-8 shadow-2xl space-y-6">
+      <div id="questionCard" class="bg-emerald-950/90 backdrop-blur-md border border-emerald-500/35 rounded-3xl p-5 sm:p-7 shadow-2xl space-y-5">
         
-        <!-- Encabezado de misión actual -->
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-500/20 pb-3">
           <span id="missionTag" class="px-3 py-1 rounded-full bg-teal-500/20 border border-teal-400/30 text-teal-200 text-xs font-bold">
             Misión: Identificación Visual
           </span>
-          <span id="methodBadge" class="text-xs text-amber-300/90 font-medium">
-            ✨ Método: Partición Directa (Sin MCM)
-          </span>
+
+          <!-- Ayudas de los Amigos del Pantano -->
+          <div class="flex items-center gap-1.5">
+            <button id="helperHintBtn" onclick="useHelperHint()" title="Pista Visual de la Rana" class="px-2.5 py-1 rounded-xl bg-emerald-800/80 hover:bg-emerald-700 border border-emerald-400/30 text-xs font-semibold text-emerald-100 flex items-center gap-1 transition cursor-pointer">
+              <span>🐸</span><span>Pista</span>
+            </button>
+            <button id="helperTimeBtn" onclick="useHelperTime()" title="+8 segundos extra" class="px-2.5 py-1 rounded-xl bg-amber-900/70 hover:bg-amber-800 border border-amber-400/30 text-xs font-semibold text-amber-200 flex items-center gap-1 transition cursor-pointer">
+              <span>🐢</span><span>+8s</span>
+            </button>
+            <button id="helperFiftyBtn" onclick="useHelperFifty()" title="Eliminar una opción incorrecta" class="px-2.5 py-1 rounded-xl bg-purple-900/70 hover:bg-purple-800 border border-purple-400/30 text-xs font-semibold text-purple-200 flex items-center gap-1 transition cursor-pointer">
+              <span>💜</span><span>-1 Opción</span>
+            </button>
+          </div>
         </div>
 
-        <!-- Enunciado de la pregunta -->
-        <div class="text-center space-y-2">
+        <div class="text-center space-y-1.5">
           <h3 id="questionPrompt" class="text-xl sm:text-2xl font-bold text-white leading-snug">
             ¿Qué fracción representa la parte iluminada del tronco?
           </h3>
@@ -391,18 +551,20 @@
           </p>
         </div>
 
-        <!-- LIENZO VISUAL INTERACTIVO (SVG DE TRONCOS / BLOQUES / BALANZA) -->
-        <div id="visualCanvasContainer" class="w-full bg-gradient-to-b from-[#083326] to-[#052219] border-2 border-emerald-500/30 rounded-2xl p-4 sm:p-6 flex flex-col items-center justify-center min-h-[175px] shadow-inner">
-          <!-- El motor matemático inyecta aquí el SVG visual de la fracción -->
+        <!-- Pista del ayudante cuando se activa -->
+        <div id="helperToast" class="hidden rounded-xl bg-amber-400/15 border border-amber-400/40 px-4 py-2 text-xs sm:text-sm text-amber-200 text-center font-medium">
         </div>
 
-        <!-- Retroalimentación instantánea al responder -->
+        <!-- LIENZO VISUAL INTERACTIVO -->
+        <div id="visualCanvasContainer" class="w-full bg-gradient-to-b from-[#083326] to-[#052219] border-2 border-emerald-500/30 rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center min-h-[160px] shadow-inner">
+        </div>
+
+        <!-- Retroalimentación instantánea -->
         <div id="feedbackBanner" class="hidden rounded-2xl p-3.5 text-center font-semibold text-sm sm:text-base transition-all">
         </div>
 
         <!-- BOTONES DE OPCIONES DE RESPUESTA -->
         <div id="optionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
-          <!-- Botones generados dinámicamente -->
         </div>
 
       </div>
@@ -410,1118 +572,7 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- PANTALLA 4: FIN DE PARTIDA Y REGISTRO DE RÉCORD           -->
+    <!-- PANTALLA 4: FIN DE PARTIDA Y PODIO DE AMIGOS              -->
     <!-- ========================================================= -->
     <section id="screenGameOver" class="hidden animate-pop">
-      <div class="max-w-3xl mx-auto bg-emerald-950/90 backdrop-blur-md border-2 border-amber-400/40 rounded-3xl p-6 sm:p-8 shadow-2xl text-center space-y-6">
-        
-        <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-bold uppercase">
-          <span>Expedición Finalizada</span>
-        </div>
-
-        <h2 id="endTitle" class="text-3xl sm:text-4xl font-bold text-white">
-          ¡Gran Aventura en el Pantano!
-        </h2>
-
-        <!-- Cocodrilo final alcanzado -->
-        <div class="flex flex-col items-center">
-          <div id="endCrocContainer" class="w-40 h-40 animate-float"></div>
-          <div id="endCrocRank" class="mt-1 px-4 py-1 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-300 font-game font-bold text-sm">
-            Rango Alcanzado: Cría del Río
-          </div>
-        </div>
-
-        <!-- Resumen de métricas de la partida -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div class="bg-emerald-900/70 border border-emerald-500/30 rounded-2xl p-3">
-            <div class="text-xs text-emerald-300">Puntaje Final</div>
-            <div id="endScore" class="font-game text-2xl sm:text-3xl font-bold text-amber-400">0</div>
-          </div>
-          <div class="bg-emerald-900/70 border border-emerald-500/30 rounded-2xl p-3">
-            <div class="text-xs text-emerald-300">Nivel Máximo</div>
-            <div id="endLevel" class="font-game text-2xl sm:text-3xl font-bold text-white">Nv. 1</div>
-          </div>
-          <div class="bg-emerald-900/70 border border-emerald-500/30 rounded-2xl p-3">
-            <div class="text-xs text-emerald-300">Aciertos</div>
-            <div id="endCorrect" class="font-game text-2xl sm:text-3xl font-bold text-lime-400">0</div>
-          </div>
-          <div class="bg-emerald-900/70 border border-emerald-500/30 rounded-2xl p-3">
-            <div class="text-xs text-emerald-300">Mejor Racha</div>
-            <div id="endStreak" class="font-game text-2xl sm:text-3xl font-bold text-cyan-300">0</div>
-          </div>
-        </div>
-
-        <!-- Estado de sincronización con AWS / Tabla de Récords -->
-        <div id="cloudSyncStatus" class="text-xs text-emerald-300/90 bg-emerald-900/50 border border-emerald-500/25 rounded-xl py-2 px-4 inline-flex items-center gap-2">
-          <span>☁️</span>
-          <span>Récord guardado en el Salón de la Fama (AWS DynamoDB Ready)</span>
-        </div>
-
-        <!-- Botones de acción -->
-        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-          <button
-            onclick="startNewGame()"
-            class="btn-game px-7 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-500 text-emerald-950 font-game font-bold text-lg cursor-pointer"
-          >
-            🔄 Jugar de Nuevo
-          </button>
-          <button
-            onclick="openLeaderboardModal()"
-            class="btn-game px-6 py-3.5 rounded-2xl bg-emerald-700 hover:bg-emerald-600 text-white font-game font-bold text-lg border border-emerald-400/40 cursor-pointer"
-          >
-            🏆 Ver Ranking Global
-          </button>
-        </div>
-
-      </div>
-    </section>
-
-  </main>
-
-  <!-- PIE DE PÁGINA -->
-  <footer class="w-full max-w-5xl mx-auto px-4 py-3 text-center text-xs text-emerald-300/60 flex flex-col sm:flex-row items-center justify-between gap-2">
-    <span>CocoFracción: El Pantano Numérico • Aprendizaje Visual sin MCM</span>
-    <span>Arquitectura Serverless: AWS Amplify • AWS Lambda • Amazon DynamoDB</span>
-  </footer>
-
-  <!-- ========================================================= -->
-  <!-- MODAL 1: SALÓN DE LA FAMA (LEADERBOARD)                   -->
-  <!-- ========================================================= -->
-  <div id="leaderboardModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="bg-emerald-950 border-2 border-emerald-500/40 rounded-3xl max-w-xl w-full p-6 shadow-2xl animate-pop space-y-4">
-      <div class="flex items-center justify-between border-b border-emerald-500/25 pb-3">
-        <div class="flex items-center gap-2">
-          <span class="text-2xl">🏆</span>
-          <div>
-            <h3 class="text-xl font-bold text-white">Salón de la Fama del Pantano</h3>
-            <p class="text-xs text-emerald-300/80">Top Exploradores & Evoluciones Alcanzadas</p>
-          </div>
-        </div>
-        <button onclick="closeModal('leaderboardModal')" class="w-9 h-9 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-emerald-200 font-bold">✕</button>
-      </div>
-
-      <div id="leaderboardList" class="space-y-2 max-h-80 overflow-y-auto pr-1">
-        <!-- Filas del ranking generadas dinámicamente -->
-      </div>
-
-      <div class="pt-2 flex items-center justify-between text-[11px] text-emerald-300/75 border-t border-emerald-500/20">
-        <span>Endpoint listo para AWS API Gateway + DynamoDB</span>
-        <button onclick="closeModal('leaderboardModal')" class="px-4 py-2 rounded-xl bg-amber-400 text-emerald-950 font-bold text-xs">Cerrar</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- MODAL 2: ARQUITECTURA AWS Y RÚBRICA DEL RETO              -->
-  <!-- ========================================================= -->
-  <div id="awsModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="bg-slate-900 border-2 border-amber-400/40 rounded-3xl max-w-2xl w-full p-6 shadow-2xl animate-pop space-y-5 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-slate-700 pb-3">
-        <div class="flex items-center gap-2.5">
-          <span class="text-2xl">☁️</span>
-          <div>
-            <h3 class="text-xl font-bold text-amber-300">Arquitectura Cloud AWS & Innovación</h3>
-            <p class="text-xs text-slate-400">Cumplimiento técnico para Reto 4: Videojuegos</p>
-          </div>
-        </div>
-        <button onclick="closeModal('awsModal')" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold">✕</button>
-      </div>
-
-      <!-- Diagrama visual de flujo AWS -->
-      <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-3">
-        <div class="text-xs font-bold uppercase tracking-wider text-amber-400 text-center">Flujo Serverless de CocoFracción</div>
-        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 text-center items-center">
-          <div class="p-3 rounded-xl bg-emerald-950/90 border border-emerald-500/40">
-            <div class="text-xl">🌐</div>
-            <div class="text-xs font-bold text-emerald-300 mt-1">AWS Amplify</div>
-            <div class="text-[10px] text-slate-400">Hosting Web & CI/CD desde GitHub</div>
-          </div>
-          <div class="p-3 rounded-xl bg-indigo-950/90 border border-indigo-500/40">
-            <div class="text-xl">🔌</div>
-            <div class="text-xs font-bold text-indigo-300 mt-1">API Gateway</div>
-            <div class="text-[10px] text-slate-400">REST API segura HTTPS (/scores)</div>
-          </div>
-          <div class="p-3 rounded-xl bg-amber-950/90 border border-amber-500/40">
-            <div class="text-xl">⚡</div>
-            <div class="text-xs font-bold text-amber-300 mt-1">AWS Lambda</div>
-            <div class="text-[10px] text-slate-400">Valida puntaje y evolución del cocodrilo</div>
-          </div>
-          <div class="p-3 rounded-xl bg-sky-950/90 border border-sky-500/40">
-            <div class="text-xl">🗄️</div>
-            <div class="text-xs font-bold text-sky-300 mt-1">DynamoDB</div>
-            <div class="text-[10px] text-slate-400">Tabla NoSQL de Récords Globales</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Puntos clave de la rúbrica -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-        <div class="bg-slate-800/70 p-3.5 rounded-2xl border border-slate-700 space-y-1">
-          <div class="font-bold text-emerald-300">🎯 Impacto Educativo (25%)</div>
-          <p class="text-slate-300 leading-relaxed">
-            Elimina la barrera de memorizar el Mínimo Común Múltiplo (MCM), enseñando fracciones mediante partición geométrica visual, equivalencia por duplicación y progreso narrativo.
-          </p>
-        </div>
-        <div class="bg-slate-800/70 p-3.5 rounded-2xl border border-slate-700 space-y-1">
-          <div class="font-bold text-amber-300">🚀 Innovación Técnica (25%)</div>
-          <p class="text-slate-300 leading-relaxed">
-            Motor procedural de retos matemáticos en el cliente (cero latencia), gráficos vectoriales SVG adaptativos y persistencia en la nube 100% Serverless de bajo consumo.
-          </p>
-        </div>
-      </div>
-
-      <!-- Configuración de Endpoint AWS opcional para pruebas en vivo -->
-      <div class="bg-slate-800/50 p-3.5 rounded-2xl border border-slate-700 space-y-2">
-        <label class="block text-xs font-bold text-slate-300">URL de AWS API Gateway / Lambda (Opcional para demo en vivo):</label>
-        <div class="flex gap-2">
-          <input id="awsEndpointInput" type="text" placeholder="https://tu-api.execute-api.us-east-1.amazonaws.com/prod/scores" class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-slate-200 focus:outline-none focus:border-amber-400" />
-          <button onclick="saveAwsEndpoint()" class="px-3 py-2 rounded-xl bg-amber-400 text-slate-950 font-bold text-xs">Guardar</button>
-        </div>
-        <p id="awsEndpointFeedback" class="text-[11px] text-emerald-400 hidden">Endpoint actualizado correctamente.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- LÓGICA COMPLETA DEL VIDEOJUEGO Y MOTOR DE FRACCIONES      -->
-  <!-- ========================================================= -->
-  <script>
-    /**
-     * CONFIGURACIÓN DE NIVELES, HISTORIA Y EVOLUCIÓN DEL COCODRILO POR PUNTAJE
-     * Nivel 1: 0 - 299 pts ("Cría del Arroyo")
-     * Nivel 2: 300 - 699 pts ("Cocodrilo Explorador")
-     * Nivel 3: 700 - 1199 pts ("Guardián del Manglar")
-     * Nivel 4: 1200+ pts ("Rey del Pantano")
-     */
-    const STAGES = [
-      {
-        level: 1,
-        rank: "Cría del Arroyo",
-        minScore: 0,
-        nextScore: 300,
-        timePerQuestion: 28,
-        badge: "CAPÍTULO 1 • EL ARROYO CRISTALINO",
-        title: "Los Primeros Saltos en los Nenúfares",
-        story: "Coco acaba de nacer en el Arroyo Cristalino con su cascarón protector. Para cruzar hacia el bosque seguro, debe saltar sobre nenúfares y troncos divididos en partes exactas sin caer al agua.",
-        tip: "Cuenta en cuántas partes iguales está cortado el tronco (abajo) y cuántas partes están iluminadas (arriba). Si duplicas los cortes, la porción iluminada sigue valiendo lo mismo (ej. 1/2 = 2/4).",
-        missionLabel: "Misión: Identificación y Equivalencia Visual"
-      },
-      {
-        level: 2,
-        rank: "Cocodrilo Explorador",
-        minScore: 300,
-        nextScore: 700,
-        timePerQuestion: 23,
-        badge: "CAPÍTULO 2 • EL PUENTE DE TRONCOS",
-        title: "¡Coco Evoluciona a Cocodrilo Explorador!",
-        story: "¡Has superado los 300 puntos! Con su sombrero de explorador y brújula dorada, Coco llega a un río caudaloso. Los puentes de madera están rotos y debe unir tablones del mismo tamaño para reconstruir el paso.",
-        tip: "Cuando dos fracciones tienen el MISMO denominador (cortes del mismo tamaño), simplemente suma o resta los números de arriba. ¡El tamaño de cada tabla no cambia!",
-        missionLabel: "Misión: Suma y Resta Homogénea (Mismo Denominador)"
-      },
-      {
-        level: 3,
-        rank: "Guardián del Manglar",
-        minScore: 700,
-        nextScore: 1200,
-        timePerQuestion: 19,
-        badge: "CAPÍTULO 3 • LA BALANZA DEL TEMPLO",
-        title: "¡Coco Asciende a Guardián del Manglar!",
-        story: "¡Más de 700 puntos! Equipado con su armadura y escudo de madera ancestral, Coco debe equilibrar las balanzas del templo comparando porciones de energía sin usar el lento Mínimo Común Múltiplo.",
-        tip: "Observa las barras paralelas alineadas: duplica visualmente los bloques (2/3 equivale a 4/6) o multiplica en cruz (mariposa) para saber qué fracción es mayor al instante.",
-        missionLabel: "Misión: Comparación Visual y Amplificación Simple"
-      },
-      {
-        level: 4,
-        rank: "Rey del Pantano",
-        minScore: 1200,
-        nextScore: 999999,
-        timePerQuestion: 14,
-        badge: "CAPÍTULO FINAL • LOS RÁPIDOS REALES",
-        title: "¡Coco es Coronado Rey del Pantano!",
-        story: "¡Increíble, superaste los 1,200 puntos! Con la Corona Dorada y su aura mística, Coco enfrenta los rápidos del santuario. Supera los retos contrarreloj y establece el récord histórico del pantano.",
-        tip: "Para multiplicar fracciones no existe el MCM: multiplica directo arriba × arriba y abajo × abajo. Para comparar rápido, usa el método mariposa en cruz.",
-        missionLabel: "Modo Récord: Multiplicación Directa y Método Mariposa"
-      }
-    ];
-
-    /**
-     * ESTADO GLOBAL DEL JUEGO
-     */
-    const gameState = {
-      playerName: "Explorador",
-      score: 0,
-      level: 1,
-      lives: 3,
-      streak: 0,
-      maxStreak: 0,
-      correctCount: 0,
-      totalAnswered: 0,
-      timeLeft: 28,
-      maxTime: 28,
-      timerInterval: null,
-      currentQuestion: null,
-      isAnswering: false,
-      soundEnabled: true,
-      awsEndpoint: localStorage.getItem("coco_aws_endpoint") || ""
-    };
-
-    /**
-     * GENERADOR DE GRÁFICOS VECTORIALES (SVG) DEL COCODRILO POR EVOLUCIÓN
-     * Cambia escala, color de escamas, accesorios (cascarón/hoja, sombrero/brújula, armadura/escudo de madera, corona/aura).
-     */
-    function getCrocodileSVG(stageLevel) {
-      const configs = {
-        1: {
-          scale: 0.86,
-          bodyColor: "#4ade80",
-          bellyColor: "#fef08a",
-          scaleColor: "#16a34a",
-          aura: "",
-          accessory: `
-            <!-- Cascarón y hoja tierna (Cría del Arroyo) -->
-            <path d="M72 44 L82 28 L94 40 L105 26 L116 40 L126 30 L132 46 Q102 52 72 44 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
-            <path d="M102 26 Q116 12 128 20 Q116 28 102 26 Z" fill="#22c55e" stroke="#15803d" stroke-width="1.5"/>
-          `
-        },
-        2: {
-          scale: 0.93,
-          bodyColor: "#22c55e",
-          bellyColor: "#fde047",
-          scaleColor: "#15803d",
-          aura: "",
-          accessory: `
-            <!-- Sombrero de Explorador -->
-            <ellipse cx="102" cy="43" rx="38" ry="8" fill="#b45309"/>
-            <path d="M78 43 Q82 22 102 22 Q122 22 126 43 Z" fill="#d97706"/>
-            <rect x="80" y="37" width="44" height="5" rx="2" fill="#78350f"/>
-            <!-- Correa y Brújula Dorada -->
-            <line x1="74" y1="114" x2="128" y2="152" stroke="#78350f" stroke-width="4"/>
-            <circle cx="122" cy="146" r="11" fill="#facc15" stroke="#92400e" stroke-width="2.5"/>
-            <polygon points="122,138 125,146 122,154 119,146" fill="#ef4444"/>
-          `
-        },
-        3: {
-          scale: 0.98,
-          bodyColor: "#10b981",
-          bellyColor: "#fcd34d",
-          scaleColor: "#047857",
-          aura: "animate-aura",
-          accessory: `
-            <!-- Bandana de Guardián -->
-            <path d="M68 48 Q102 38 136 48 L134 58 Q102 48 70 58 Z" fill="#0284c7"/>
-            <!-- Armadura de madera en hombros -->
-            <path d="M50 122 Q68 104 84 122 Z" fill="#92400e" stroke="#451a03" stroke-width="2.5"/>
-            <path d="M120 122 Q136 104 154 122 Z" fill="#92400e" stroke="#451a03" stroke-width="2.5"/>
-            <!-- Escudo de Madera del Manglar -->
-            <circle cx="152" cy="142" r="22" fill="#b45309" stroke="#fef08a" stroke-width="3"/>
-            <circle cx="152" cy="142" r="13" fill="#78350f" stroke="#f59e0b" stroke-width="2"/>
-            <circle cx="152" cy="142" r="4" fill="#facc15"/>
-          `
-        },
-        4: {
-          scale: 1.03,
-          bodyColor: "#059669",
-          bellyColor: "#facc15",
-          scaleColor: "#065f46",
-          aura: "animate-aura",
-          accessory: `
-            <!-- Aura Mística Dorada -->
-            <circle cx="102" cy="105" r="86" fill="none" stroke="#facc15" stroke-width="3" stroke-dasharray="10 6" opacity="0.75"/>
-            <circle cx="102" cy="105" r="76" fill="none" stroke="#34d399" stroke-width="1.5" opacity="0.5"/>
-            <!-- Capa Real -->
-            <path d="M56 122 L38 176 L166 176 L148 122 Z" fill="#991b1b" opacity="0.9"/>
-            <!-- Corona Dorada del Rey del Pantano -->
-            <path d="M70 44 L75 18 L92 33 L102 12 L112 33 L129 18 L134 44 Z" fill="#facc15" stroke="#ca8a04" stroke-width="2.5" stroke-linejoin="round"/>
-            <circle cx="102" cy="27" r="4" fill="#ef4444"/>
-            <circle cx="83" cy="34" r="3" fill="#38bdf8"/>
-            <circle cx="121" cy="34" r="3" fill="#38bdf8"/>
-          `
-        }
-      };
-
-      const c = configs[stageLevel] || configs[1];
-
-      return `
-        <svg viewBox="0 0 204 204" class="w-full h-full ${c.aura}" xmlns="http://www.w3.org/2000/svg">
-          <g transform="translate(102, 102) scale(${c.scale}) translate(-102, -102)">
-            <!-- Nenúfar base flotante -->
-            <ellipse cx="102" cy="176" rx="76" ry="18" fill="#15803d" stroke="#4ade80" stroke-width="2.5"/>
-            <path d="M102 176 L168 166 L154 184 Z" fill="#06281e"/>
-
-            <!-- Cola animada -->
-            <path d="M138 145 Q176 138 182 116 Q165 124 142 130 Z" fill="${c.bodyColor}" stroke="${c.scaleColor}" stroke-width="2.5"/>
-
-            <!-- Cuerpo principal -->
-            <rect x="64" y="106" width="76" height="64" rx="32" fill="${c.bodyColor}" stroke="${c.scaleColor}" stroke-width="3"/>
-            <!-- Panza amarilla -->
-            <rect x="78" y="116" width="48" height="48" rx="22" fill="${c.bellyColor}"/>
-            <!-- Líneas de la panza -->
-            <line x1="84" y1="130" x2="120" y2="130" stroke="#eab308" stroke-width="2" stroke-linecap="round"/>
-            <line x1="82" y1="142" x2="122" y2="142" stroke="#eab308" stroke-width="2" stroke-linecap="round"/>
-            <line x1="86" y1="154" x2="118" y2="154" stroke="#eab308" stroke-width="2" stroke-linecap="round"/>
-
-            <!-- Brazos -->
-            <ellipse cx="58" cy="134" rx="12" ry="8" transform="rotate(-25 58 134)" fill="${c.bodyColor}" stroke="${c.scaleColor}" stroke-width="2.5"/>
-            <ellipse cx="146" cy="134" rx="12" ry="8" transform="rotate(25 146 134)" fill="${c.bodyColor}" stroke="${c.scaleColor}" stroke-width="2.5"/>
-
-            <!-- Cabeza y Hocico de Cocodrilo -->
-            <rect x="62" y="44" width="80" height="68" rx="28" fill="${c.bodyColor}" stroke="${c.scaleColor}" stroke-width="3"/>
-            <!-- Hocico ancho sonriente -->
-            <rect x="54" y="76" width="96" height="36" rx="18" fill="${c.bodyColor}" stroke="${c.scaleColor}" stroke-width="3"/>
-            
-            <!-- Fosas nasales -->
-            <circle cx="88" cy="83" r="3" fill="${c.scaleColor}"/>
-            <circle cx="116" cy="83" r="3" fill="${c.scaleColor}"/>
-
-            <!-- Sonrisa y colmillos simpáticos -->
-            <path d="M68 96 Q102 110 136 96" fill="none" stroke="#06281e" stroke-width="3" stroke-linecap="round"/>
-            <polygon points="78,99 83,107 88,100" fill="#ffffff"/>
-            <polygon points="116,100 121,107 126,99" fill="#ffffff"/>
-
-            <!-- Ojos expresivos -->
-            <circle cx="82" cy="60" r="12" fill="#ffffff" stroke="${c.scaleColor}" stroke-width="2.5"/>
-            <circle cx="122" cy="60" r="12" fill="#ffffff" stroke="${c.scaleColor}" stroke-width="2.5"/>
-            <circle cx="84" cy="60" r="5.5" fill="#0f172a"/>
-            <circle cx="120" cy="60" r="5.5" fill="#0f172a"/>
-            <circle cx="86" cy="58" r="2" fill="#ffffff"/>
-            <circle cx="122" cy="58" r="2" fill="#ffffff"/>
-
-            <!-- Accesorios de Evolución -->
-            ${c.accessory}
-          </g>
-        </svg>
-      `;
-    }
-
-    /**
-     * EFECTOS DE SONIDO SINTETIZADOS CON TONE.JS (Cero URLs externas)
-     */
-    function playSound(type) {
-      if (!gameState.soundEnabled || typeof Tone === "undefined") return;
-      try {
-        if (Tone.context.state !== "running") {
-          Tone.start();
-        }
-        const synth = new Tone.PolySynth(Tone.Synth).toDestination();
-        synth.volume.value = -10;
-
-        if (type === "correct") {
-          synth.triggerAttackRelease(["C5", "E5", "G5"], "16n");
-        } else if (type === "wrong") {
-          synth.triggerAttackRelease(["F3", "E3"], "8n");
-        } else if (type === "levelup") {
-          const now = Tone.now();
-          synth.triggerAttackRelease("C5", "16n", now);
-          synth.triggerAttackRelease("E5", "16n", now + 0.1);
-          synth.triggerAttackRelease("G5", "16n", now + 0.2);
-          synth.triggerAttackRelease("C6", "8n", now + 0.3);
-        } else if (type === "gameover") {
-          const now = Tone.now();
-          synth.triggerAttackRelease("G4", "8n", now);
-          synth.triggerAttackRelease("E4", "8n", now + 0.18);
-          synth.triggerAttackRelease("C4", "4n", now + 0.36);
-        }
-      } catch (e) {
-        // Ignorar errores de audio en navegadores restrictivos
-      }
-    }
-
-    function toggleSound() {
-      gameState.soundEnabled = !gameState.soundEnabled;
-      document.getElementById("soundToggleBtn").textContent = gameState.soundEnabled ? "🔊" : "🔇";
-    }
-
-    /**
-     * FORMATEADOR DE FRACCIONES EN HTML
-     */
-    function formatFracHTML(num, den) {
-      return `
-        <span class="frac">
-          <span class="frac-num">${num}</span>
-          <span class="frac-den">${den}</span>
-        </span>
-      `;
-    }
-
-    /**
-     * GENERADOR VISUAL DE TRONCOS / BLOQUES DIVIDIDOS EN SVG
-     */
-    function renderFractionBarSVG(den, filledCount, labelText = "", fillColor = "#34d399") {
-      const width = 340;
-      const height = 56;
-      const segWidth = (width - 12) / den;
-      let segments = "";
-
-      for (let i = 0; i < den; i++) {
-        const x = 6 + i * segWidth;
-        const isFilled = i < filledCount;
-        segments += `
-          <rect
-            x="${x}"
-            y="6"
-            width="${segWidth - 3}"
-            height="${height - 12}"
-            rx="7"
-            fill="${isFilled ? fillColor : '#0f3d2e'}"
-            stroke="${isFilled ? '#ecfdf5' : '#2dd4bf'}"
-            stroke-width="1.8"
-          />
-        `;
-      }
-
-      return `
-        <div class="flex flex-col items-center gap-1.5 w-full max-w-md">
-          ${labelText ? `<span class="text-xs font-semibold text-emerald-200">${labelText}</span>` : ""}
-          <svg viewBox="0 0 ${width} ${height}" class="w-full h-12 sm:h-14 drop-shadow-md">
-            <rect x="2" y="2" width="${width - 4}" height="${height - 4}" rx="10" fill="#041f17" stroke="#10b981" stroke-width="2"/>
-            ${segments}
-          </svg>
-        </div>
-      `;
-    }
-
-    /**
-     * MOTOR GENERADOR DE RETOS MATEMÁTICOS SIN MÍNIMO COMÚN MÚLTIPLO (MCM)
-     * Diseñado por nivel para escalar dificultad y comprensión visual.
-     */
-    function generateQuestionForLevel(level) {
-      const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
-      const shuffle = (arr) => arr.sort(() => Math.random() - 0.5);
-
-      // NIVEL 1: IDENTIFICACIÓN VISUAL Y EQUIVALENCIA SIMPLE (MITADES / TERCIOS / CUARTOS / QUINTOS)
-      if (level === 1) {
-        const isEquivalence = Math.random() > 0.45;
-        if (!isEquivalence) {
-          const den = randInt(3, 8);
-          const num = randInt(1, den - 1);
-          const optionsSet = new Set([`${num}/${den}`]);
-
-          while (optionsSet.size < 4) {
-            const fakeDen = randInt(2, 9);
-            const fakeNum = randInt(1, fakeDen);
-            if (!(fakeNum === num && fakeDen === den)) {
-              optionsSet.add(`${fakeNum}/${fakeDen}`);
-            }
-          }
-
-          return {
-            mission: "Misión: Lectura Visual del Tronco",
-            method: "Partición Directa (Cuenta las partes)",
-            prompt: "¿Qué fracción representa las piezas iluminadas del tronco?",
-            subPrompt: `El tronco está dividido en ${den} partes iguales.`,
-            visualHTML: renderFractionBarSVG(den, num, "Tronco del Arroyo"),
-            correctAnswer: `${num}/${den}`,
-            explanation: `El tronco tiene ${den} partes iguales en total y ${num} están iluminadas (${num}/${den}).`,
-            options: shuffle([...optionsSet]).map(str => {
-              const [n, d] = str.split("/");
-              return { value: str, labelHTML: formatFracHTML(n, d) };
-            })
-          };
-        } else {
-          // Equivalencia visual por duplicación (ej. 1/2 = 2/4, 2/3 = 4/6)
-          const basePairs = [
-            { n1: 1, d1: 2, n2: 2, d2: 4 },
-            { n1: 1, d1: 2, n2: 3, d2: 6 },
-            { n1: 1, d1: 3, n2: 2, d2: 6 },
-            { n1: 2, d1: 3, n2: 4, d2: 6 },
-            { n1: 1, d1: 4, n2: 2, d2: 8 },
-            { n1: 3, d1: 4, n2: 6, d2: 8 }
-          ];
-          const pair = basePairs[randInt(0, basePairs.length - 1)];
-          const optionsSet = new Set([`${pair.n2}/${pair.d2}`]);
-          while (optionsSet.size < 4) {
-            const fd = [4, 6, 8][randInt(0, 2)];
-            const fn = randInt(1, fd - 1);
-            optionsSet.add(`${fn}/${fd}`);
-          }
-
-          return {
-            mission: "Misión: Nenúfares Equivalentes",
-            method: "Duplicación Visual (Sin MCM)",
-            prompt: `¿Qué fracción cubre exactamente el mismo largo que ${pair.n1}/${pair.d1}?`,
-            subPrompt: "Si partes cada pieza por la mitad, obtienes el doble de piezas del mismo tamaño total.",
-            visualHTML: `
-              ${renderFractionBarSVG(pair.d1, pair.n1, `Tronco Original (${pair.n1}/${pair.d1})`, "#34d399")}
-              ${renderFractionBarSVG(pair.d2, pair.n2, `Tronco Dividido en ${pair.d2} partes (?)`, "#fbbf24")}
-            `,
-            correctAnswer: `${pair.n2}/${pair.d2}`,
-            explanation: `Al partir cada sección en 2, ${pair.n1}/${pair.d1} ocupa el mismo espacio que ${pair.n2}/${pair.d2}.`,
-            options: shuffle([...optionsSet]).map(str => {
-              const [n, d] = str.split("/");
-              return { value: str, labelHTML: formatFracHTML(n, d) };
-            })
-          };
-        }
-      }
-
-      // NIVEL 2: SUMA Y RESTA DIRECTA CON EL MISMO DENOMINADOR (SIN MCM)
-      if (level === 2) {
-        const isSum = Math.random() > 0.35;
-        const den = randInt(4, 10);
-
-        if (isSum) {
-          const a = randInt(1, den - 2);
-          const b = randInt(1, den - a);
-          const resNum = a + b;
-          const optionsSet = new Set([`${resNum}/${den}`]);
-
-          // Distractor clásico educativo: sumar denominadores por error
-          optionsSet.add(`${resNum}/${den * 2}`);
-          while (optionsSet.size < 4) {
-            const fn = randInt(1, den + 1);
-            optionsSet.add(`${fn}/${den}`);
-          }
-
-          return {
-            mission: "Misión: Reparar el Puente de Tablas",
-            method: "Suma Homogénea (Mismo Denominador)",
-            prompt: `Une las tablas del puente: ¿Cuánto es ${a}/${den} + ${b}/${den}?`,
-            subPrompt: "Como ambas tablas tienen cortes de tamaño 1/" + den + ", solo suma las piezas de arriba.",
-            visualHTML: `
-              <div class="w-full flex flex-col sm:flex-row items-center justify-center gap-3">
-                ${renderFractionBarSVG(den, a, `Tramo A: ${a}/${den}`, "#34d399")}
-                <span class="font-game text-2xl text-amber-400">+</span>
-                ${renderFractionBarSVG(den, b, `Tramo B: ${b}/${den}`, "#38bdf8")}
-              </div>
-            `,
-            correctAnswer: `${resNum}/${den}`,
-            explanation: `Mismo tamaño de corte (${den}): ${a} + ${b} = ${resNum}, así que obtenemos ${resNum}/${den}.`,
-            options: shuffle([...optionsSet]).map(str => {
-              const [n, d] = str.split("/");
-              return { value: str, labelHTML: formatFracHTML(n, d) };
-            })
-          };
-        } else {
-          const a = randInt(3, den);
-          const b = randInt(1, a - 1);
-          const resNum = a - b;
-          const optionsSet = new Set([`${resNum}/${den}`]);
-
-          while (optionsSet.size < 4) {
-            const fn = randInt(1, den);
-            const fd = Math.random() > 0.7 ? den * 2 : den;
-            optionsSet.add(`${fn}/${fd}`);
-          }
-
-          return {
-            mission: "Misión: Despejar Lianas del Paso",
-            method: "Resta Homogénea (Mismo Denominador)",
-            prompt: `Si tienes ${a}/${den} de energía y usas ${b}/${den}, ¿cuánto queda?`,
-            subPrompt: "Resta directamente los numeradores manteniendo el mismo denominador.",
-            visualHTML: renderFractionBarSVG(den, a, `Energía inicial: ${a}/${den} (Restar ${b} piezas)`, "#fbbf24"),
-            correctAnswer: `${resNum}/${den}`,
-            explanation: `${a}/${den} - ${b}/${den} = (${a} - ${b})/${den} = ${resNum}/${den}.`,
-            options: shuffle([...optionsSet]).map(str => {
-              const [n, d] = str.split("/");
-              return { value: str, labelHTML: formatFracHTML(n, d) };
-            })
-          };
-        }
-      }
-
-      // NIVEL 3: COMPARACIÓN DE PROPORCIONES POR DUPLICACIÓN VISUAL / MÉTODO CRUZADO (SIN MCM)
-      if (level === 3) {
-        const pairs = [
-          { n1: 1, d1: 2, n2: 3, d2: 4, ans: "3/4", hint: "1/2 es igual a 2/4, que es menor que 3/4." },
-          { n1: 2, d1: 3, n2: 3, d2: 6, ans: "2/3", hint: "2/3 equivale a 4/6, que le gana a 3/6." },
-          { n1: 3, d1: 5, n2: 7, d2: 10, ans: "7/10", hint: "3/5 duplicado es 6/10, menor que 7/10." },
-          { n1: 3, d1: 4, n2: 5, d2: 8, ans: "3/4", hint: "3/4 duplicado es 6/8, mayor que 5/8." },
-          { n1: 2, d1: 5, n2: 3, d2: 4, ans: "3/4", hint: "Producto cruzado: 2×4 = 8 contra 5×3 = 15. ¡Gana 3/4!" },
-          { n1: 4, d1: 5, n2: 2, d2: 3, ans: "4/5", hint: "Producto cruzado: 4×3 = 12 contra 5×2 = 10. ¡Gana 4/5!" }
-        ];
-        const p = pairs[randInt(0, pairs.length - 1)];
-        const f1 = `${p.n1}/${p.d1}`;
-        const f2 = `${p.n2}/${p.d2}`;
-
-        return {
-          mission: "Misión: Balanza del Templo",
-          method: "Comparación Visual / Producto Cruzado",
-          prompt: `¿Qué fracción es MAYOR para abrir la compuerta: ${f1} o ${f2}?`,
-          subPrompt: "Compara el largo iluminado o multiplica en cruz (sin sacar MCM).",
-          visualHTML: `
-            <div class="w-full space-y-2.5 flex flex-col items-center">
-              ${renderFractionBarSVG(p.d1, p.n1, `Opción A: ${f1}`, "#34d399")}
-              ${renderFractionBarSVG(p.d2, p.n2, `Opción B: ${f2}`, "#38bdf8")}
-            </div>
-          `,
-          correctAnswer: p.ans,
-          explanation: p.hint,
-          options: [
-            { value: f1, labelHTML: `<span>Es mayor</span> ${formatFracHTML(p.n1, p.d1)}` },
-            { value: f2, labelHTML: `<span>Es mayor</span> ${formatFracHTML(p.n2, p.d2)}` },
-            { value: "equal", labelHTML: `<span>Son exactamente iguales</span>` },
-            { value: "none", labelHTML: `<span>Ninguna llega a la mitad</span>` }
-          ]
-        };
-      }
-
-      // NIVEL 4: REY DEL PANTANO - MULTIPLICACIÓN DIRECTA Y RETOS CONTRARRELOJ
-      const n1 = randInt(1, 4);
-      const d1 = randInt(2, 5);
-      const n2 = randInt(1, 4);
-      const d2 = randInt(2, 5);
-      const ansNum = n1 * n2;
-      const ansDen = d1 * d2;
-      const correctStr = `${ansNum}/${ansDen}`;
-
-      const optionsSet = new Set([correctStr]);
-      // Distractor: multiplicar cruzado por error en multiplicación
-      optionsSet.add(`${n1 * d2}/${d1 * n2}`);
-      while (optionsSet.size < 4) {
-        const fn = randInt(1, 16);
-        const fd = randInt(4, 25);
-        optionsSet.add(`${fn}/${fd}`);
-      }
-
-      return {
-        mission: "Desafío Real: Corriente Rápida",
-        method: "Multiplicación Directa (Numerador × Numerador)",
-        prompt: `¡Calcula rápido! ¿Cuánto es ${n1}/${d1} × ${n2}/${d2}?`,
-        subPrompt: "En multiplicación no hay MCM: multiplica directo arriba × arriba y abajo × abajo.",
-        visualHTML: `
-          <div class="flex items-center justify-center gap-4 py-2 text-2xl sm:text-4xl font-game">
-            <div class="px-5 py-3 rounded-2xl bg-emerald-900/90 border-2 border-emerald-400/50 text-emerald-300">
-              ${formatFracHTML(n1, d1)}
-            </div>
-            <span class="text-amber-400">×</span>
-            <div class="px-5 py-3 rounded-2xl bg-sky-900/90 border-2 border-sky-400/50 text-sky-300">
-              ${formatFracHTML(n2, d2)}
-            </div>
-            <span class="text-amber-400">=</span>
-            <div class="px-5 py-3 rounded-2xl bg-amber-500/20 border-2 border-dashed border-amber-400 text-amber-300">
-              ?
-            </div>
-          </div>
-        `,
-        correctAnswer: correctStr,
-        explanation: `Multiplicación directa: (${n1} × ${n2}) / (${d1} × ${d2}) = ${ansNum}/${ansDen}.`,
-        options: shuffle([...optionsSet]).map(str => {
-          const [n, d] = str.split("/");
-          return { value: str, labelHTML: formatFracHTML(n, d) };
-        })
-      };
-    }
-
-    /**
-     * NAVEGACIÓN ENTRE PANTALLAS
-     */
-    function showScreen(screenId) {
-      ["screenHome", "screenStory", "screenGame", "screenGameOver"].forEach(id => {
-        document.getElementById(id).classList.add("hidden");
-      });
-      document.getElementById(screenId).classList.remove("hidden");
-    }
-
-    function goHome() {
-      clearInterval(gameState.timerInterval);
-      showScreen("screenHome");
-    }
-
-    function previewCrocStage(stage) {
-      document.getElementById("homeCrocPreview").innerHTML = getCrocodileSVG(stage);
-    }
-
-    /**
-     * INICIO DE NUEVA PARTIDA
-     */
-    function startNewGame() {
-      const input = document.getElementById("playerNameInput");
-      const nameVal = input.value.trim();
-
-      if (!nameVal && document.getElementById("screenHome").offsetParent !== null) {
-        document.getElementById("nameErrorMsg").classList.remove("hidden");
-        input.focus();
-        return;
-      }
-
-      document.getElementById("nameErrorMsg").classList.add("hidden");
-      if (nameVal) {
-        gameState.playerName = nameVal;
-      }
-
-      // Reiniciar variables de partida
-      gameState.score = 0;
-      gameState.level = 1;
-      gameState.lives = 3;
-      gameState.streak = 0;
-      gameState.maxStreak = 0;
-      gameState.correctCount = 0;
-      gameState.totalAnswered = 0;
-
-      presentStoryForStage(1);
-    }
-
-    /**
-     * PRESENTACIÓN DE NARRATIVA ANTES DE CADA EVOLUCIÓN
-     */
-    function presentStoryForStage(levelNum) {
-      clearInterval(gameState.timerInterval);
-      const stage = STAGES[levelNum - 1];
-
-      document.getElementById("storyBadge").textContent = stage.badge;
-      document.getElementById("storyTitle").textContent = stage.title;
-      document.getElementById("storyCrocContainer").innerHTML = getCrocodileSVG(levelNum);
-      document.getElementById("storyRankTag").textContent = `Rango: ${stage.rank}`;
-      document.getElementById("storyText").textContent = stage.story;
-      document.getElementById("storyTipText").textContent = stage.tip;
-
-      if (levelNum > 1) {
-        playSound("levelup");
-      }
-
-      showScreen("screenStory");
-    }
-
-    function beginLevelGameplay() {
-      showScreen("screenGame");
-      updateHUD();
-      loadNextQuestion();
-    }
-
-    /**
-     * ACTUALIZACIÓN DEL HUD (PUNTOS, BARRA DE EVOLUCIÓN POR PUNTAJE, VIDAS, COCODRILO)
-     */
-    function updateHUD() {
-      const stage = STAGES[gameState.level - 1];
-      document.getElementById("hudPlayerName").textContent = gameState.playerName;
-      document.getElementById("hudLevelBadge").textContent = `Nv. ${gameState.level}`;
-      document.getElementById("hudStageName").textContent = stage.rank;
-      document.getElementById("hudCrocAvatar").innerHTML = getCrocodileSVG(gameState.level);
-      document.getElementById("hudScore").textContent = gameState.score.toLocaleString();
-      document.getElementById("hudCombo").textContent = `x${Math.max(1, gameState.streak)} 🔥`;
-
-      // Vidas
-      let heartsHTML = "";
-      for (let i = 0; i < 3; i++) {
-        heartsHTML += i < gameState.lives ? "<span>❤️</span>" : "<span class='opacity-25'>🖤</span>";
-      }
-      document.getElementById("hudLives").innerHTML = heartsHTML;
-
-      // Barra de progreso hacia la siguiente evolución basada en puntaje (0-299, 300-699, 700-1199, 1200+)
-      if (gameState.level < 4) {
-        const levelStart = stage.minScore;
-        const levelSpan = stage.nextScore - levelStart;
-        const currentProgress = Math.max(0, gameState.score - levelStart);
-        const pct = Math.min(100, Math.round((currentProgress / levelSpan) * 100));
-        document.getElementById("hudXpText").textContent = `${gameState.score} / ${stage.nextScore} pts`;
-        document.getElementById("hudXpBar").style.width = `${pct}%`;
-      } else {
-        document.getElementById("hudXpText").textContent = `${gameState.score} pts (MÁX)`;
-        document.getElementById("hudXpBar").style.width = "100%";
-      }
-    }
-
-    /**
-     * CARGAR SIGUIENTE PREGUNTA Y ARRANCAR TEMPORIZADOR
-     */
-    function loadNextQuestion() {
-      clearInterval(gameState.timerInterval);
-      gameState.isAnswering = false;
-
-      const stage = STAGES[gameState.level - 1];
-      const q = generateQuestionForLevel(gameState.level);
-      gameState.currentQuestion = q;
-
-      // Ocultar banner de feedback
-      const fb = document.getElementById("feedbackBanner");
-      fb.classList.add("hidden");
-
-      // Renderizar textos y gráfico SVG
-      document.getElementById("missionTag").textContent = q.mission;
-      document.getElementById("methodBadge").textContent = `✨ ${q.method}`;
-      document.getElementById("questionPrompt").textContent = q.prompt;
-      document.getElementById("questionSubPrompt").textContent = q.subPrompt;
-      document.getElementById("visualCanvasContainer").innerHTML = q.visualHTML;
-
-      // Renderizar botones de opciones
-      const grid = document.getElementById("optionsGrid");
-      grid.innerHTML = "";
-      q.options.forEach(opt => {
-        const btn = document.createElement("button");
-        btn.className = "btn-game w-full py-3.5 px-5 rounded-2xl bg-emerald-900/90 hover:bg-emerald-800 border-2 border-emerald-500/40 text-white font-bold text-lg sm:text-xl flex items-center justify-center gap-2 cursor-pointer";
-        btn.innerHTML = opt.labelHTML;
-        btn.onclick = () => handleAnswer(opt.value, btn);
-        grid.appendChild(btn);
-      });
-
-      // Iniciar temporizador del nivel
-      gameState.maxTime = stage.timePerQuestion;
-      gameState.timeLeft = stage.timePerQuestion;
-      updateTimerUI();
-
-      gameState.timerInterval = setInterval(() => {
-        gameState.timeLeft -= 0.2;
-        if (gameState.timeLeft <= 0) {
-          gameState.timeLeft = 0;
-          updateTimerUI();
-          clearInterval(gameState.timerInterval);
-          handleTimeout();
-        } else {
-          updateTimerUI();
-        }
-      }, 200);
-    }
-
-    function updateTimerUI() {
-      const secs = Math.ceil(gameState.timeLeft);
-      const timerEl = document.getElementById("hudTimer");
-      const barEl = document.getElementById("timerProgressBar");
-      const pct = Math.max(0, (gameState.timeLeft / gameState.maxTime) * 100);
-
-      timerEl.textContent = `${secs}s`;
-      barEl.style.width = `${pct}%`;
-
-      if (pct < 30) {
-        timerEl.classList.add("text-rose-400");
-        barEl.className = "h-full bg-rose-500 transition-all duration-200";
-      } else {
-        timerEl.classList.remove("text-rose-400");
-        barEl.className = "h-full bg-emerald-400 transition-all duration-200";
-      }
-    }
-
-    /**
-     * EVALUACIÓN DE RESPUESTA DEL JUGADOR
-     */
-    function handleAnswer(selectedValue, clickedBtn) {
-      if (gameState.isAnswering) return;
-      gameState.isAnswering = true;
-      clearInterval(gameState.timerInterval);
-
-      const q = gameState.currentQuestion;
-      const isCorrect = selectedValue === q.correctAnswer;
-      gameState.totalAnswered++;
-
-      const fb = document.getElementById("feedbackBanner");
-      fb.classList.remove("hidden");
-
-      if (isCorrect) {
-        playSound("correct");
-        gameState.streak++;
-        gameState.maxStreak = Math.max(gameState.maxStreak, gameState.streak);
-        gameState.correctCount++;
-
-        // Cálculo de puntos con bono de velocidad y racha
-        const timeBonus = Math.round(gameState.timeLeft * 3);
-        const comboMultiplier = 1 + Math.min(gameState.streak - 1, 5) * 0.25;
-        const pointsEarned = Math.round((110 + timeBonus) * comboMultiplier);
-
-        gameState.score += pointsEarned;
-
-        clickedBtn.classList.remove("bg-emerald-900/90", "border-emerald-500/40");
-        clickedBtn.classList.add("bg-lime-500", "text-emerald-950", "border-lime-200");
-
-        fb.className = "rounded-2xl p-3.5 text-center font-semibold text-sm sm:text-base bg-lime-500/20 border border-lime-400 text-lime-200";
-        fb.innerHTML = `✅ ¡Excelente! +${pointsEarned} pts — ${q.explanation}`;
-
-        updateHUD();
-
-        // Verificar si el cocodrilo sube de nivel / evoluciona por puntaje alcanzado
-        const currentStageObj = STAGES[gameState.level - 1];
-        if (gameState.level < 4 && gameState.score >= currentStageObj.nextScore) {
-          gameState.level++;
-          setTimeout(() => {
-            presentStoryForStage(gameState.level);
-          }, 1350);
-          return;
-        }
-
-        setTimeout(() => {
-          loadNextQuestion();
-        }, 1350);
-
-      } else {
-        playSound("wrong");
-        gameState.streak = 0;
-        gameState.lives--;
-
-        clickedBtn.classList.remove("bg-emerald-900/90", "border-emerald-500/40");
-        clickedBtn.classList.add("bg-rose-600", "border-rose-300");
-
-        const card = document.getElementById("questionCard");
-        card.classList.add("animate-shake");
-        setTimeout(() => card.classList.remove("animate-shake"), 450);
-
-        fb.className = "rounded-2xl p-3.5 text-center font-semibold text-sm sm:text-base bg-rose-500/20 border border-rose-400 text-rose-200";
-        fb.innerHTML = `❌ ¡Cuidado con la corriente! ${q.explanation}`;
-
-        updateHUD();
-
-        if (gameState.lives <= 0) {
-          setTimeout(() => triggerGameOver(), 1500);
-        } else {
-          setTimeout(() => loadNextQuestion(), 1650);
-        }
-      }
-    }
-
-    function handleTimeout() {
-      if (gameState.isAnswering) return;
-      gameState.isAnswering = true;
-      playSound("wrong");
-      gameState.streak = 0;
-      gameState.lives--;
-
-      const fb = document.getElementById("feedbackBanner");
-      fb.classList.remove("hidden");
-      fb.className = "rounded-2xl p-3.5 text-center font-semibold text-sm sm:text-base bg-amber-500/20 border border-amber-400 text-amber-200";
-      fb.innerHTML = `⏰ ¡Se acabó el tiempo! ${gameState.currentQuestion.explanation}`;
-
-      updateHUD();
-
-      if (gameState.lives <= 0) {
-        setTimeout(() => triggerGameOver(), 1500);
-      } else {
-        setTimeout(() => loadNextQuestion(), 1650);
-      }
-    }
-
-    /**
-     * FIN DE PARTIDA Y GUARDADO EN RANKING (LOCAL + CONECTOR AWS LAMBDA/DYNAMODB)
-     */
-    async function triggerGameOver() {
-      clearInterval(gameState.timerInterval);
-      playSound("gameover");
-
-      const stage = STAGES[gameState.level - 1];
-      document.getElementById("endTitle").textContent =
-        gameState.level === 4 ? "¡Gloria Eterna en el Pantano!" : "¡Buen Intento, Explorador!";
-      document.getElementById("endCrocContainer").innerHTML = getCrocodileSVG(gameState.level);
-      document.getElementById("endCrocRank").textContent = `Rango Alcanzado: ${stage.rank}`;
-      document.getElementById("endScore").textContent = gameState.score.toLocaleString();
-      document.getElementById("endLevel").textContent = `Nv. ${gameState.level}`;
-      document.getElementById("endCorrect").textContent = gameState.correctCount;
-      document.getElementById("endStreak").textContent = `x${gameState.maxStreak}`;
-
-      showScreen("screenGameOver");
-
-      // Guardar récord en almacenamiento local y enviar a AWS si está configurado
-      await saveScoreRecord({
-        playerName: gameState.playerName,
-        score: gameState.score,
-        level: gameState.level,
-        rank: stage.rank,
-        date: new Date().toLocaleDateString("es-MX")
-      });
-    }
-
-    /**
-     * CAPA DE PERSISTENCIA / SERVICIO CLOUD AWS (DYNAMODB + LAMBDA)
-     */
-    function getDefaultLeaderboard() {
-      return [
-        { playerName: "CocoRey_AWS", score: 2450, level: 4, rank: "Rey del Pantano", date: "Hoy" },
-        { playerName: "Sofia_Math", score: 1380, level: 4, rank: "Rey del Pantano", date: "Hoy" },
-        { playerName: "Diego_Cloud", score: 890, level: 3, rank: "Guardián del Manglar", date: "Hoy" },
-        { playerName: "Luna_Dev", score: 450, level: 2, rank: "Cocodrilo Explorador", date: "Hoy" }
-      ];
-    }
-
-    async function saveScoreRecord(record) {
-      // 1. Persistencia local inmediata
-      let board = JSON.parse(localStorage.getItem("coco_leaderboard") || "null");
-      if (!board) board = getDefaultLeaderboard();
-      board.push(record);
-      board.sort((a, b) => b.score - a.score);
-      board = board.slice(0, 10);
-      localStorage.setItem("coco_leaderboard", JSON.stringify(board));
-
-      // 2. Sincronización con AWS API Gateway -> AWS Lambda -> Amazon DynamoDB
-      const statusEl = document.getElementById("cloudSyncStatus");
-      if (gameState.awsEndpoint) {
-        try {
-          statusEl.innerHTML = `<span>⏳</span><span>Sincronizando récord con AWS Lambda & DynamoDB...</span>`;
-          const res = await fetch(gameState.awsEndpoint, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(record)
-          });
-          if (res.ok) {
-            statusEl.innerHTML = `<span>✅</span><span>¡Récord guardado en Amazon DynamoDB en vivo!</span>`;
-          } else {
-            statusEl.innerHTML = `<span>⚠️</span><span>Guardado localmente (AWS devolvió estado ${res.status})</span>`;
-          }
-        } catch (err) {
-          statusEl.innerHTML = `<span>💾</span><span>Guardado en caché local (Modo Offline / Demo)</span>`;
-        }
-      } else {
-        statusEl.innerHTML = `<span>☁️</span><span>Récord registrado en Salón de la Fama (Arquitectura AWS Lista)</span>`;
-      }
-    }
-
-    async function openLeaderboardModal() {
-      let board = JSON.parse(localStorage.getItem("coco_leaderboard") || "null");
-      if (!board) {
-        board = getDefaultLeaderboard();
-        localStorage.setItem("coco_leaderboard", JSON.stringify(board));
-      }
-
-      // Si hay endpoint AWS configurado, intentar leer el top global desde DynamoDB
-      if (gameState.awsEndpoint) {
-        try {
-          const res = await fetch(gameState.awsEndpoint);
-          if (res.ok) {
-            const remoteData = await res.json();
-            if (Array.isArray(remoteData) && remoteData.length > 0) {
-              board = remoteData.sort((a, b) => b.score - a.score).slice(0, 10);
-            }
-          }
-        } catch (e) {
-          // Fallback silencioso a datos locales
-        }
-      }
-
-      const listEl = document.getElementById("leaderboardList");
-      listEl.innerHTML = board.map((item, idx) => {
-        const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `#${idx + 1}`;
-        return `
-          <div class="flex items-center justify-between bg-emerald-900/60 border border-emerald-500/25 rounded-2xl px-4 py-2.5">
-            <div class="flex items-center gap-3">
-              <span class="font-game text-lg font-bold w-7 text-center text-amber-300">${medal}</span>
-              <div>
-                <div class="font-bold text-white text-sm">${item.playerName}</div>
-                <div class="text-[11px] text-emerald-300/80">Nv. ${item.level} • ${item.rank}</div>
-              </div>
-            </div>
-            <div class="text-right">
-              <div class="font-game text-lg font-bold text-amber-400">${Number(item.score).toLocaleString()} pts</div>
-              <div class="text-[10px] text-emerald-300/60">${item.date || "Récord"}</div>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      openModal("leaderboardModal");
-    }
-
-    function openModal(id) {
-      const m = document.getElementById(id);
-      m.classList.remove("hidden");
-      m.classList.add("flex");
-      if (id === "awsModal") {
-        document.getElementById("awsEndpointInput").value = gameState.awsEndpoint;
-      }
-    }
-
-    function closeModal(id) {
-      const m = document.getElementById(id);
-      m.classList.add("hidden");
-      m.classList.remove("flex");
-    }
-
-    function saveAwsEndpoint() {
-      const val = document.getElementById("awsEndpointInput").value.trim();
-      gameState.awsEndpoint = val;
-      localStorage.setItem("coco_aws_endpoint", val);
-      const fb = document.getElementById("awsEndpointFeedback");
-      fb.classList.remove("hidden");
-      setTimeout(() => fb.classList.add("hidden"), 2500);
-    }
-
-    // Inicialización al cargar la página
-    window.onload = function () {
-      previewCrocStage(1);
-    };
-  </script>
-</body>
-</html>
+      <div class="max-w-3xl mx-auto swamp-water-bg border-2 border-amber-400/50 rounded-3xl p-6 sm:p-8 shadow-2xl text-center space
