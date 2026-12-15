@@ -33,23 +33,15 @@
     @keyframes floatSlow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
     @keyframes shakeError { 0%, 100% { transform: translateX(0); } 25%, 75% { transform: translateX(-7px); } 50% { transform: translateX(7px); } }
     @keyframes popIn { 0% { transform: scale(0.92); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
-    @keyframes victoryDance { 0%, 100% { transform: translateY(0) scale(1.04); } 50% { transform: translateY(-10px) scale(1.1); } }
     @keyframes hopJump { 0%, 100% { transform: translateY(0) scale(1); } 45% { transform: translateY(-16px) scale(1.1); } }
     @keyframes shimmerSweep { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
     @keyframes pulseUrgent { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); box-shadow: 0 0 12px rgba(244, 63, 94, 0.5); } }
-    @keyframes tackleP1 { 0% { transform: translate(0, 0); } 40% { transform: translate(45px, -24px) scale(1.12); } 100% { transform: translate(0, 0); } }
-    @keyframes tackleP2 { 0% { transform: translate(0, 0); } 40% { transform: translate(-45px, 24px) scale(1.12); } 100% { transform: translate(0, 0); } }
-    @keyframes hitBlink { 0%, 100% { opacity: 1; filter: brightness(1); } 25%, 75% { opacity: 0.2; filter: brightness(2.2); } 50% { opacity: 1; } }
 
     .animate-float { animation: floatSlow 3s ease-in-out infinite; }
     .animate-shake { animation: shakeError 0.38s ease-in-out; }
     .animate-pop { animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
-    .animate-victory { animation: victoryDance 1.2s ease-in-out infinite; }
     .animate-hop { animation: hopJump 0.5s ease-out; }
     .animate-urgent { animation: pulseUrgent 0.85s ease-in-out infinite; }
-    .animate-tackle-p1 { animation: tackleP1 0.45s ease-in-out; }
-    .animate-tackle-p2 { animation: tackleP2 0.45s ease-in-out; }
-    .animate-hit-blink { animation: hitBlink 0.5s ease-in-out; }
 
     .progress-shimmer {
       background: linear-gradient(90deg, #34d399 0%, #a3e635 35%, #fef08a 50%, #facc15 65%, #34d399 100%);
@@ -72,13 +64,6 @@
       background: linear-gradient(180deg, #064e3b 0%, #047857 45%, #065f46 100%);
       position: relative;
       overflow: hidden;
-    }
-    .fr-hud-box {
-      background: rgba(248, 248, 216, 0.96);
-      color: #1e293b;
-      border: 4px solid #334155;
-      border-radius: 14px 4px 14px 4px;
-      box-shadow: inset 0 0 0 2px #cbd5e1, 0 4px 12px rgba(0, 0, 0, 0.45);
     }
     .fr-hud-box {
       background: #f8f8d8;
@@ -114,88 +99,103 @@
 <body class="relative w-full">
 
   <!-- BARRA SUPERIOR -->
-  <header class="w-full max-w-6xl mx-auto px-4 pt-2.5 pb-1 flex items-center justify-between gap-3 z-20">
+  <header class="w-full max-w-6xl mx-auto px-4 pt-2 pb-1 flex items-center justify-between gap-2 z-20">
     <div class="flex items-center gap-2 cursor-pointer" onclick="goHome()">
       <div class="w-8 h-8 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-lg shadow">🐊</div>
       <div>
-        <h1 class="text-lg sm:text-xl font-bold tracking-wide text-emerald-300 leading-none">CocoFracción <span class="text-amber-300 text-xs font-extrabold px-1.5 py-0.5 rounded bg-amber-400/20 border border-amber-400/40">3D</span></h1>
-        <p class="text-[10px] text-emerald-200/75 font-medium">El Pantano Numérico • Modelos 3D • Nv.1–Nv.8 • Liga Rojo Fuego</p>
+        <h1 class="text-base sm:text-xl font-bold tracking-wide text-emerald-300 leading-none">CocoFracción <span class="text-amber-300 text-xs font-extrabold px-1.5 py-0.5 rounded bg-amber-400/20 border border-amber-400/40">3D</span></h1>
+        <p class="text-[10px] text-emerald-200/75 font-medium hidden sm:block">El Pantano Numérico • 10 Modelos 3D • 5 Arenas • Penales 3D</p>
       </div>
     </div>
 
     <div class="flex items-center gap-1.5">
+      <button id="globalPauseBtn" onclick="togglePauseGame()" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-500/25 hover:bg-amber-500/40 border border-amber-400/50 text-amber-200 text-xs font-bold flex items-center gap-1 transition cursor-pointer">
+        <span>⏸️</span><span class="hidden sm:inline">Pausa</span>
+      </button>
+      <button id="globalHomeBtn" onclick="goHome()" class="hidden px-2.5 py-1.5 rounded-xl bg-rose-500/25 hover:bg-rose-500/40 border border-rose-400/50 text-rose-200 text-xs font-bold flex items-center gap-1 transition cursor-pointer">
+        <span>🏠</span><span class="hidden sm:inline">Menú</span>
+      </button>
       <button onclick="openModal('awsModal')" class="px-2.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 text-xs font-semibold flex items-center gap-1 transition cursor-pointer">
-        <span>☁️</span><span class="hidden sm:inline">Arquitectura AWS</span>
+        <span>☁️</span><span class="hidden md:inline">AWS</span>
       </button>
       <button onclick="openLeaderboardModal()" class="px-2.5 py-1.5 rounded-xl bg-emerald-800/70 hover:bg-emerald-700/80 border border-emerald-500/40 text-emerald-100 text-xs font-semibold flex items-center gap-1 transition cursor-pointer">
-        <span>🏆</span><span>Récords</span>
+        <span>🏆</span><span class="hidden sm:inline">Récords</span>
       </button>
-      <button id="soundToggleBtn" onclick="toggleSound()" title="Activar/Silenciar sonido" class="p-1.5 rounded-xl bg-slate-800/70 hover:bg-slate-700/80 border border-slate-600/40 text-slate-200 text-xs transition cursor-pointer">🔊</button>
+      <button id="soundToggleBtn" onclick="toggleSound()" title="Activar/Silenciar sonido" class="px-2.5 py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-500/40 text-slate-100 text-xs font-bold transition cursor-pointer">🔊</button>
     </div>
   </header>
 
   <!-- CONTENEDOR PRINCIPAL -->
-  <main class="w-full max-w-6xl mx-auto px-4 py-1.5 flex-1 flex flex-col items-center justify-center z-10">
+  <main class="w-full max-w-6xl mx-auto px-4 py-1 flex-1 flex flex-col items-center justify-center z-10">
 
     <!-- PANTALLA 1: INICIO Y PERSONALIZACIÓN -->
     <section id="screenHome" class="w-full animate-pop">
-      <div class="bg-emerald-950/85 backdrop-blur-md border border-emerald-500/35 rounded-3xl p-4 sm:p-5 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+      <div class="bg-emerald-950/85 backdrop-blur-md border border-emerald-500/35 rounded-3xl p-4 sm:p-5 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
         
-        <div class="lg:col-span-7 space-y-3">
+        <div class="lg:col-span-7 space-y-2.5">
           <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[11px] font-semibold">
-            🧊 Personajes 3D Interactivos • 8 Trajes (Nv.1–Nv.8) • Combate Rojo Fuego
+            🧊 10 Personajes 3D • Bailes Únicos • 5 Arenas • Penales 3D con Afición
           </span>
 
           <h2 class="text-2xl sm:text-3xl font-bold text-white leading-tight">
             Elige tu Modo en el <span class="text-amber-400">Pantano 3D</span>
           </h2>
 
-          <!-- SELECTOR DE 3 MODOS DE JUEGO -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <button id="modeSoloBtn" onclick="setGameMode('solo')" class="p-2.5 rounded-2xl border-2 border-amber-400 bg-amber-400/20 text-left transition cursor-pointer">
+          <!-- SELECTOR DE 4 MODOS DE JUEGO -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <button id="modeSoloBtn" onclick="setGameMode('solo')" class="p-2 rounded-2xl border-2 border-amber-400 bg-amber-400/20 text-left transition cursor-pointer">
               <div class="flex items-center justify-between">
                 <span class="text-base">🦖</span>
-                <span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded-full bg-amber-400 text-emerald-950">1 Jugador</span>
+                <span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded-full bg-amber-400 text-emerald-950">1 Jug.</span>
               </div>
-              <div class="font-game font-bold text-white text-sm mt-0.5">Aventura</div>
-              <div class="text-[10px] text-emerald-200/80">Evoluciona hasta Nv. 8</div>
+              <div class="font-game font-bold text-white text-xs sm:text-sm mt-0.5">Aventura</div>
+              <div class="text-[9px] text-emerald-200/80">Evoluciona a Nv.8</div>
             </button>
 
-            <button id="modeFriendsBtn" onclick="setGameMode('friends')" class="p-2.5 rounded-2xl border-2 border-emerald-600/40 bg-emerald-900/50 hover:bg-emerald-900/80 text-left transition cursor-pointer">
+            <button id="modeFriendsBtn" onclick="setGameMode('friends')" class="p-2 rounded-2xl border-2 border-emerald-600/40 bg-emerald-900/50 hover:bg-emerald-900/80 text-left transition cursor-pointer">
               <div class="flex items-center justify-between">
                 <span class="text-base">👥</span>
-                <span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded-full bg-emerald-500/30 text-emerald-200">2-4 Turnos</span>
+                <span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded-full bg-emerald-500/30 text-emerald-200">2 Jug.</span>
               </div>
-              <div class="font-game font-bold text-white text-sm mt-0.5">Duelo Pantano</div>
-              <div class="text-[10px] text-emerald-200/80">3 errores y quedas fuera</div>
+              <div class="font-game font-bold text-white text-xs sm:text-sm mt-0.5">Duelo Pantano</div>
+              <div class="text-[9px] text-emerald-200/80">2 Jugadores turnos</div>
             </button>
 
-            <button id="modeBattleBtn" onclick="setGameMode('battle')" class="p-2.5 rounded-2xl border-2 border-emerald-600/40 bg-emerald-900/50 hover:bg-emerald-900/80 text-left transition cursor-pointer">
+            <button id="modeBattleBtn" onclick="setGameMode('battle')" class="p-2 rounded-2xl border-2 border-emerald-600/40 bg-emerald-900/50 hover:bg-emerald-900/80 text-left transition cursor-pointer">
               <div class="flex items-center justify-between">
                 <span class="text-base">⚔️</span>
-                <span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded-full bg-rose-500 text-white">2 ó 8 Jug.</span>
+                <span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded-full bg-rose-500 text-white">5 Arenas</span>
               </div>
-              <div class="font-game font-bold text-white text-sm mt-0.5">Combate Rojo Fuego</div>
-              <div class="text-[10px] text-emerald-200/80">Pelea GBA 3D & Torneo</div>
+              <div class="font-game font-bold text-white text-xs sm:text-sm mt-0.5">Rojo Fuego 1v1</div>
+              <div class="text-[9px] text-emerald-200/80">Pelea GBA 3D</div>
+            </button>
+
+            <button id="modeSoccerBtn" onclick="setGameMode('soccer')" class="p-2 rounded-2xl border-2 border-emerald-600/40 bg-emerald-900/50 hover:bg-emerald-900/80 text-left transition cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="text-base">⚽</span>
+                <span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded-full bg-cyan-400 text-slate-950">4 Equipos</span>
+              </div>
+              <div class="font-game font-bold text-white text-xs sm:text-sm mt-0.5">Penales 3D</div>
+              <div class="text-[9px] text-emerald-200/80">Copa del Pantano</div>
             </button>
           </div>
 
           <!-- DIFICULTAD -->
-          <div class="bg-emerald-900/40 border border-emerald-500/25 rounded-2xl p-2.5">
-            <div class="flex items-center justify-between mb-1.5">
-              <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-300">Modo de Dificultad:</span>
+          <div class="bg-emerald-900/40 border border-emerald-500/25 rounded-2xl p-2">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-300">Dificultad Matemática:</span>
               <span id="difficultyDescBadge" class="text-[11px] text-amber-300 font-semibold">Fracciones compuestas y tiempo equilibrado</span>
             </div>
             <div class="grid grid-cols-3 gap-2">
-              <button type="button" id="diffEasyBtn" onclick="setDifficulty('easy')" class="py-1.5 px-2 rounded-xl border text-xs font-bold transition cursor-pointer bg-emerald-950/80 border-emerald-600/35 text-emerald-200">🌱 Tranquilo</button>
-              <button type="button" id="diffNormalBtn" onclick="setDifficulty('normal')" class="py-1.5 px-2 rounded-xl border-2 text-xs font-bold transition cursor-pointer bg-amber-400/20 border-amber-400 text-amber-300">⚔️ Aventura</button>
-              <button type="button" id="diffHardBtn" onclick="setDifficulty('hard')" class="py-1.5 px-2 rounded-xl border text-xs font-bold transition cursor-pointer bg-emerald-950/80 border-emerald-600/35 text-emerald-200">🔥 Experto</button>
+              <button type="button" id="diffEasyBtn" onclick="setDifficulty('easy')" class="py-1 px-2 rounded-xl border text-xs font-bold transition cursor-pointer bg-emerald-950/80 border-emerald-600/35 text-emerald-200">🌱 Tranquilo</button>
+              <button type="button" id="diffNormalBtn" onclick="setDifficulty('normal')" class="py-1 px-2 rounded-xl border-2 text-xs font-bold transition cursor-pointer bg-amber-400/20 border-amber-400 text-amber-300">⚔️ Aventura</button>
+              <button type="button" id="diffHardBtn" onclick="setDifficulty('hard')" class="py-1 px-2 rounded-xl border text-xs font-bold transition cursor-pointer bg-emerald-950/80 border-emerald-600/35 text-emerald-200">🔥 Experto</button>
             </div>
           </div>
 
-          <!-- PANEL INDIVIDUAL: 8 PERSONAJES + NIVEL/TRAJE INICIAL (Nv.1 - Nv.8) -->
-          <div id="setupSoloPanel" class="space-y-2.5 bg-emerald-900/45 border border-emerald-500/25 rounded-2xl p-3">
-            <div id="soloCharacterGrid" class="grid grid-cols-4 sm:grid-cols-8 gap-1.5"></div>
+          <!-- PANEL INDIVIDUAL: 10 PERSONAJES + NIVEL/TRAJE INICIAL -->
+          <div id="setupSoloPanel" class="space-y-2 bg-emerald-900/45 border border-emerald-500/25 rounded-2xl p-2.5">
+            <div id="soloCharacterGrid" class="grid grid-cols-5 gap-1.5"></div>
             <div class="space-y-1">
               <div class="flex items-center justify-between">
                 <span class="text-[10px] font-bold text-emerald-300 uppercase">Nivel / Disfraz 3D Inicial:</span>
@@ -203,65 +203,69 @@
               </div>
               <div id="soloStageGrid" class="grid grid-cols-4 sm:grid-cols-8 gap-1"></div>
             </div>
-            <input id="soloNameInput" type="text" maxlength="16" placeholder="Tu nombre de explorador (Ej. Alex_Pro, SofíaMath)..." class="w-full px-3 py-2 rounded-xl bg-emerald-950/90 border-2 border-emerald-500/40 focus:border-amber-400 focus:outline-none text-white placeholder-emerald-400/50 font-medium text-sm" />
+            <input id="soloNameInput" type="text" maxlength="16" placeholder="Tu nombre de explorador (Ej. Alex_Pro, SofíaMath)..." class="w-full px-3 py-1.5 rounded-xl bg-emerald-950/90 border-2 border-emerald-500/40 focus:border-amber-400 focus:outline-none text-white placeholder-emerald-400/50 font-medium text-sm" />
           </div>
 
-          <!-- PANEL MULTIJUGADOR PANTANO (2-4) -->
-          <div id="setupFriendsPanel" class="hidden space-y-2 bg-emerald-900/45 border border-emerald-500/25 rounded-2xl p-2.5 max-h-60 overflow-y-auto">
+          <!-- PANEL MULTIJUGADOR PANTANO (SOLO 2 JUGADORES) -->
+          <div id="setupFriendsPanel" class="hidden space-y-2 bg-emerald-900/45 border border-emerald-500/25 rounded-2xl p-2.5">
             <div class="flex items-center justify-between">
-              <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-300">¿Cuántos amigos juegan?</span>
-              <div class="flex gap-1.5">
-                <button type="button" onclick="setFriendCount(2)" id="fcBtn2" class="px-2.5 py-0.5 rounded-lg bg-amber-400 text-emerald-950 font-bold text-xs cursor-pointer">2</button>
-                <button type="button" onclick="setFriendCount(3)" id="fcBtn3" class="px-2.5 py-0.5 rounded-lg bg-emerald-800 text-emerald-200 font-bold text-xs cursor-pointer">3</button>
-                <button type="button" onclick="setFriendCount(4)" id="fcBtn4" class="px-2.5 py-0.5 rounded-lg bg-emerald-800 text-emerald-200 font-bold text-xs cursor-pointer">4</button>
-              </div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-300">👥 Duelo Pantano (2 Jugadores por Turnos)</span>
+              <span class="text-[10px] text-amber-300 font-bold">3 errores = Eliminado</span>
             </div>
             <div id="friendsInputsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
           </div>
 
-          <!-- PANEL COMBATE POKÉMON ROJO FUEGO (2 ó 8 JUGADORES) -->
-          <div id="setupBattlePanel" class="hidden space-y-2 bg-rose-950/45 border border-rose-500/35 rounded-2xl p-2.5 max-h-64 overflow-y-auto">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-rose-200">⚔️ Formato de Combate GBA 3D:</span>
-              <div class="flex gap-1.5">
-                <button type="button" onclick="setBattleCount(2)" id="bcBtn2" class="px-2.5 py-1 rounded-lg bg-amber-400 text-emerald-950 font-bold text-xs cursor-pointer">2 Jugadores (1v1)</button>
-                <button type="button" onclick="setBattleCount(8)" id="bcBtn8" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 font-bold text-xs cursor-pointer">8 Jugadores (Torneo)</button>
-              </div>
+          <!-- PANEL COMBATE POKÉMON ROJO FUEGO (1v1 + SELECTOR DE 5 ESCENARIOS) -->
+          <div id="setupBattlePanel" class="hidden space-y-2 bg-rose-950/45 border border-rose-500/35 rounded-2xl p-2.5">
+            <div class="space-y-1">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">🏟️ Escenario de Combate 3D (2 con Gradas y Público):</span>
+              <div id="battleArenaSelector" class="grid grid-cols-2 sm:grid-cols-5 gap-1"></div>
             </div>
             <div id="battleInputsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
           </div>
 
-          <button id="startMainBtn" onclick="startNewGame()" class="btn-game w-full py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-500 text-emerald-950 font-game font-bold text-base sm:text-lg tracking-wide flex items-center justify-center gap-2 cursor-pointer">
+          <!-- PANEL FÚTBOL PENALES 3D (4 EQUIPOS CON PERSONAJES DIVIDIDOS) -->
+          <div id="setupSoccerPanel" class="hidden space-y-2 bg-cyan-950/45 border border-cyan-500/35 rounded-2xl p-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-200">⚽ Penales a 5 Goles (El primero en llegar a 5 gana)</span>
+              <span class="text-[10px] text-amber-300 font-bold">Gradas pintadas + Afición 3D</span>
+            </div>
+            <div id="soccerInputsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          </div>
+
+          <button id="startMainBtn" onclick="startNewGame()" class="btn-game w-full py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-500 text-emerald-950 font-game font-bold text-base sm:text-lg tracking-wide flex items-center justify-center gap-2 cursor-pointer">
             <span>¡SALTAR AL PANTANO 3D!</span><span>▶</span>
           </button>
         </div>
 
-        <!-- VISTA PREVIA 3D EN VIVO INTERACTIVA (Nv. 1 - Nv. 8) -->
-        <div class="lg:col-span-5 flex flex-col items-center justify-between swamp-water-bg border-2 border-emerald-400/35 rounded-3xl p-3.5 relative overflow-hidden min-h-[365px]">
+        <!-- VISTA PREVIA 3D EN VIVO INTERACTIVA (10 PERSONAJES • BAILES ÚNICOS • 5 ARENAS) -->
+        <div class="lg:col-span-5 flex flex-col items-center justify-between swamp-water-bg border-2 border-emerald-400/35 rounded-3xl p-3 relative overflow-hidden min-h-[370px]">
           <div class="w-full flex items-center justify-between gap-1 z-10">
             <span id="previewCharBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-400/40 text-emerald-200 text-xs font-bold truncate">🐊 Coco</span>
             <span id="previewStageBadge" class="px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-200 text-[11px] font-bold shrink-0">Nv. 5 • Cyber Gamer ⚡</span>
           </div>
 
-          <div class="relative w-full flex flex-col items-center my-1">
-            <div id="homeCharPreview" class="w-52 h-52 flex items-center justify-center z-10"></div>
-            <div class="flex items-center gap-1.5 -mt-2 z-20">
-              <span class="text-[10px] text-emerald-200/80 bg-emerald-950/80 px-2.5 py-0.5 rounded-full border border-emerald-500/30">🔄 Arrastra para rotar</span>
-              <button type="button" onclick="demoPreviewAnim('attack')" class="text-[10px] font-bold text-rose-200 bg-rose-900/80 hover:bg-rose-800 px-2 py-0.5 rounded-full border border-rose-400/40 cursor-pointer">⚔️ Ataque</button>
-              <button type="button" onclick="demoPreviewAnim('victory')" class="text-[10px] font-bold text-amber-200 bg-amber-900/80 hover:bg-amber-800 px-2 py-0.5 rounded-full border border-amber-400/40 cursor-pointer">🏆 Victoria</button>
+          <div class="relative w-full flex flex-col items-center my-0.5">
+            <div id="homeCharPreview" class="w-48 h-48 flex items-center justify-center z-10"></div>
+            <div class="flex flex-wrap justify-center items-center gap-1 -mt-1 z-20">
+              <span class="text-[10px] text-emerald-200/80 bg-emerald-950/80 px-2 py-0.5 rounded-full border border-emerald-500/30">🔄 Girar</span>
+              <button type="button" onclick="demoPreviewAnim('attack')" class="text-[10px] font-bold text-rose-200 bg-rose-900/85 hover:bg-rose-800 px-2 py-0.5 rounded-full border border-rose-400/40 cursor-pointer">⚔️ Ataque</button>
+              <button type="button" onclick="demoPreviewAnim('victory')" class="text-[10px] font-bold text-amber-200 bg-amber-900/85 hover:bg-amber-800 px-2 py-0.5 rounded-full border border-amber-400/40 cursor-pointer">💃 Baile Victoria</button>
             </div>
           </div>
 
           <div class="w-full space-y-1.5 z-10 bg-emerald-950/80 backdrop-blur-sm p-2 rounded-2xl border border-emerald-500/30">
-            <div class="flex flex-wrap justify-center gap-1">
-              <button onclick="previewCharacter('coco')" class="px-2 py-0.5 rounded-lg bg-emerald-800/90 hover:bg-emerald-700 text-[10px] font-semibold border border-emerald-400/30 cursor-pointer">🐊 Coco</button>
-              <button onclick="previewCharacter('violeta')" class="px-2 py-0.5 rounded-lg bg-purple-900/90 hover:bg-purple-800 text-[10px] font-semibold border border-purple-400/40 text-purple-200 cursor-pointer">💜 Violeta</button>
-              <button onclick="previewCharacter('rana')" class="px-2 py-0.5 rounded-lg bg-lime-900/90 hover:bg-lime-800 text-[10px] font-semibold border border-lime-400/30 cursor-pointer">🐸 Saltarín</button>
-              <button onclick="previewCharacter('sapo')" class="px-2 py-0.5 rounded-lg bg-amber-900/90 hover:bg-amber-800 text-[10px] font-semibold border border-amber-400/30 cursor-pointer">👑 Sapo</button>
-              <button onclick="previewCharacter('trex')" class="px-2 py-0.5 rounded-lg bg-rose-900/90 hover:bg-rose-800 text-[10px] font-semibold border border-rose-400/30 text-rose-100 cursor-pointer">🦖 Rex</button>
-              <button onclick="previewCharacter('tortuga')" class="px-2 py-0.5 rounded-lg bg-teal-900/90 hover:bg-teal-800 text-[10px] font-semibold border border-teal-400/30 text-teal-100 cursor-pointer">🐢 Shelly</button>
-              <button onclick="previewCharacter('mapache')" class="px-2 py-0.5 rounded-lg bg-slate-800/95 hover:bg-slate-700 text-[10px] font-semibold border border-slate-400/40 text-slate-100 cursor-pointer">🦝 Bandido</button>
-              <button onclick="previewCharacter('villano')" class="px-2 py-0.5 rounded-lg bg-fuchsia-950/95 hover:bg-fuchsia-900 text-[10px] font-semibold border border-rose-500/50 text-rose-200 cursor-pointer">😈 Drako</button>
+            <div class="grid grid-cols-5 gap-1">
+              <button onclick="previewCharacter('coco')" class="px-1 py-0.5 rounded-lg bg-emerald-800/90 hover:bg-emerald-700 text-[10px] font-semibold border border-emerald-400/30 cursor-pointer truncate">🐊 Coco</button>
+              <button onclick="previewCharacter('caiman')" class="px-1 py-0.5 rounded-lg bg-green-900/90 hover:bg-green-800 text-[10px] font-semibold border border-lime-400/40 text-lime-200 cursor-pointer truncate">🐊 Kaimán</button>
+              <button onclick="previewCharacter('anaconda')" class="px-1 py-0.5 rounded-lg bg-yellow-900/90 hover:bg-yellow-800 text-[10px] font-semibold border border-amber-400/40 text-amber-200 cursor-pointer truncate">🐍 Sibilina</button>
+              <button onclick="previewCharacter('violeta')" class="px-1 py-0.5 rounded-lg bg-purple-900/90 hover:bg-purple-800 text-[10px] font-semibold border border-purple-400/40 text-purple-200 cursor-pointer truncate">💜 Violeta</button>
+              <button onclick="previewCharacter('rana')" class="px-1 py-0.5 rounded-lg bg-lime-900/90 hover:bg-lime-800 text-[10px] font-semibold border border-lime-400/30 cursor-pointer truncate">🐸 Saltarín</button>
+              <button onclick="previewCharacter('sapo')" class="px-1 py-0.5 rounded-lg bg-amber-900/90 hover:bg-amber-800 text-[10px] font-semibold border border-amber-400/30 cursor-pointer truncate">👑 Sapo</button>
+              <button onclick="previewCharacter('trex')" class="px-1 py-0.5 rounded-lg bg-rose-900/90 hover:bg-rose-800 text-[10px] font-semibold border border-rose-400/30 text-rose-100 cursor-pointer truncate">🦖 Rex</button>
+              <button onclick="previewCharacter('tortuga')" class="px-1 py-0.5 rounded-lg bg-teal-900/90 hover:bg-teal-800 text-[10px] font-semibold border border-teal-400/30 text-teal-100 cursor-pointer truncate">🐢 Shelly</button>
+              <button onclick="previewCharacter('mapache')" class="px-1 py-0.5 rounded-lg bg-slate-800/95 hover:bg-slate-700 text-[10px] font-semibold border border-slate-400/40 text-slate-100 cursor-pointer truncate">🦝 Bandido</button>
+              <button onclick="previewCharacter('villano')" class="px-1 py-0.5 rounded-lg bg-fuchsia-950/95 hover:bg-fuchsia-900 text-[10px] font-semibold border border-rose-500/50 text-rose-200 cursor-pointer truncate">😈 Drako</button>
             </div>
             <div class="grid grid-cols-4 gap-1 pt-0.5">
               <button onclick="previewStage(1)" class="py-0.5 px-1 rounded bg-emerald-900/85 hover:bg-emerald-800 text-[10px] text-emerald-200 border border-emerald-500/25 cursor-pointer">Nv.1 Cría</button>
@@ -426,121 +430,114 @@
       </div>
     </section>
 
-    <!-- PANTALLA 5: COMBATE POKÉMON ROJO FUEGO 3D -->
+    <!-- PANTALLA 5: COMBATE POKÉMON ROJO FUEGO 3D (1v1 + 5 ESCENARIOS) -->
     <section id="screenBattle" class="w-full hidden animate-pop">
-      <div class="max-w-5xl mx-auto space-y-2.5">
+      <div class="max-w-5xl mx-auto space-y-2">
 
-        <!-- BARRA DE TORNEO (VISIBLE EN MODO 8 JUGADORES) -->
-        <div id="tournamentBracketBar" class="hidden bg-slate-900/95 border-2 border-amber-400/50 rounded-2xl p-2.5 shadow-xl">
-          <div class="flex items-center justify-between mb-1.5 px-1">
-            <span class="font-gba text-[10px] sm:text-xs text-amber-300">🏆 LIGA DEL PANTANO 3D • TORNEO ELIMINATORIO</span>
-            <span id="tournamentRoundTitle" class="text-xs font-bold text-cyan-300">Cuartos de Final • Combate 1/4</span>
-          </div>
-          <div id="tournamentBracketGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5"></div>
+        <!-- BARRA DE ESCENARIO ACTIVO Y SELECTOR RÁPIDO -->
+        <div class="bg-slate-900/95 border border-amber-400/40 rounded-2xl px-3 py-1.5 flex flex-wrap items-center justify-between gap-2">
+          <span id="battleArenaBanner" class="font-gba text-[10px] sm:text-xs text-amber-300">🏟️ ARENA: PANTANO PROFUNDO</span>
+          <div id="battleInGameArenaBtns" class="flex flex-wrap gap-1"></div>
         </div>
 
         <!-- ARENA DE BATALLA ESTILO POKÉMON ROJO FUEGO 3D -->
         <div class="rounded-3xl border-4 border-slate-700 shadow-2xl overflow-hidden bg-slate-900">
           
-          <!-- ESCENARIO SUPERIOR GBA CON ESCENA 3D UNIFICADA DEL PANTANO -->
-          <div class="fr-arena p-3 sm:p-5 min-h-[300px] sm:min-h-[340px] flex flex-col justify-between relative">
-            
-            <!-- CANVAS 3D DEL PANTANO DE BATALLA (AGUA, TRONCOS, PLANTAS, LUCIÉRNAGAS Y AMBOS LUCHADORES) -->
+          <div class="fr-arena p-3 sm:p-4 min-h-[260px] sm:min-h-[295px] flex flex-col justify-between relative">
             <div id="battle3DStage" class="absolute inset-0 w-full h-full z-0"></div>
 
             <!-- FILA RIVAL (ARRIBA) -->
             <div class="flex items-start justify-between gap-2 z-10 pointer-events-none">
-              <div class="fr-hud-box p-2.5 sm:p-3 w-56 sm:w-72">
+              <div class="fr-hud-box p-2 sm:p-2.5 w-52 sm:w-64">
                 <div class="flex items-center justify-between gap-1">
-                  <span id="frP2Name" class="font-gba text-[10px] sm:text-xs text-slate-900 truncate">DRAKO</span>
+                  <span id="frP2Name" class="font-gba text-[10px] sm:text-xs text-slate-900 truncate">SIBILINA</span>
                   <span id="frP2Level" class="font-gba text-[10px] sm:text-xs text-slate-700 shrink-0">Nv5</span>
                 </div>
-                <div class="flex items-center gap-1.5 mt-1.5 bg-slate-800 px-2 py-1 rounded-full">
+                <div class="flex items-center gap-1.5 mt-1 bg-slate-800 px-2 py-0.5 rounded-full">
                   <span class="font-gba text-[9px] text-amber-400">PS</span>
-                  <div class="flex-1 h-2.5 bg-slate-950 rounded-full overflow-hidden border border-slate-600">
+                  <div class="flex-1 h-2 bg-slate-950 rounded-full overflow-hidden border border-slate-600">
                     <div id="frP2HpBar" class="h-full bg-emerald-400 transition-all duration-500" style="width: 100%"></div>
                   </div>
                 </div>
                 <div class="flex items-center justify-between mt-1">
                   <span id="frP2OutfitTag" class="text-[10px] font-bold text-slate-600 truncate">⚡ Cyber</span>
-                  <span id="frP2HpText" class="font-gba text-[9px] sm:text-[10px] text-slate-800">100/100</span>
+                  <span id="frP2HpText" class="font-gba text-[9px] text-slate-800">100/100</span>
                 </div>
               </div>
             </div>
 
             <!-- FILA JUGADOR ACTIVO (ABAJO) -->
             <div class="flex items-end justify-end gap-2 z-10 mt-auto pointer-events-none">
-              <div class="fr-hud-box p-2.5 sm:p-3 w-56 sm:w-72">
+              <div class="fr-hud-box p-2 sm:p-2.5 w-52 sm:w-64">
                 <div class="flex items-center justify-between gap-1">
                   <span id="frP1Name" class="font-gba text-[10px] sm:text-xs text-slate-900 truncate">COCO</span>
                   <span id="frP1Level" class="font-gba text-[10px] sm:text-xs text-slate-700 shrink-0">Nv5</span>
                 </div>
-                <div class="flex items-center gap-1.5 mt-1.5 bg-slate-800 px-2 py-1 rounded-full">
+                <div class="flex items-center gap-1.5 mt-1 bg-slate-800 px-2 py-0.5 rounded-full">
                   <span class="font-gba text-[9px] text-amber-400">PS</span>
-                  <div class="flex-1 h-2.5 bg-slate-950 rounded-full overflow-hidden border border-slate-600">
+                  <div class="flex-1 h-2 bg-slate-950 rounded-full overflow-hidden border border-slate-600">
                     <div id="frP1HpBar" class="h-full bg-emerald-400 transition-all duration-500" style="width: 100%"></div>
                   </div>
                 </div>
                 <div class="flex items-center justify-between mt-1">
                   <span id="frP1OutfitTag" class="text-[10px] font-bold text-slate-600 truncate">⚡ Cyber</span>
-                  <span id="frP1HpText" class="font-gba text-[9px] sm:text-[10px] text-slate-800">100/100</span>
+                  <span id="frP1HpText" class="font-gba text-[9px] text-slate-800">100/100</span>
                 </div>
               </div>
             </div>
-
           </div>
 
           <!-- CONSOLA INFERIOR GBA -->
-          <div class="bg-slate-950 p-3 sm:p-4 border-t-4 border-slate-700">
+          <div class="bg-slate-950 p-2.5 sm:p-3.5 border-t-4 border-slate-700">
             
             <!-- FASE A: ELEGIR ATAQUE -->
-            <div id="battleMoveSelectView" class="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch">
-              <div class="md:col-span-5 fr-dialog-box p-3.5 flex flex-col justify-between">
-                <p id="frDialogText" class="font-gba text-xs sm:text-sm text-white leading-relaxed">
+            <div id="battleMoveSelectView" class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-stretch">
+              <div class="md:col-span-5 fr-dialog-box p-3 flex flex-col justify-between">
+                <p id="frDialogText" class="font-gba text-[11px] sm:text-xs text-white leading-relaxed">
                   ¡¿Qué debería hacer COCO?!
                 </p>
                 <div class="mt-2 flex items-center justify-between text-[11px] text-amber-300 font-semibold">
                   <span id="frTurnIndicator">🔴 Turno de Atacante</span>
-                  <button onclick="goHome()" class="underline text-slate-300 hover:text-white cursor-pointer">Rendirse</button>
+                  <button onclick="goHome()" class="underline text-slate-300 hover:text-white cursor-pointer">Salir</button>
                 </div>
               </div>
 
-              <div class="md:col-span-7 fr-menu-box p-2.5 grid grid-cols-2 gap-2">
-                <button onclick="selectBattleMove(0)" class="p-2.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 border-2 border-emerald-600 text-left transition cursor-pointer">
-                  <div class="font-gba text-[10px] sm:text-xs text-emerald-950">⚡ RAYO EQUIVAL.</div>
-                  <div class="text-[11px] font-bold text-emerald-800 mt-1">Potencia: 22 PS • Nv.1</div>
+              <div class="md:col-span-7 fr-menu-box p-2 grid grid-cols-2 gap-1.5">
+                <button onclick="selectBattleMove(0)" class="p-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 border-2 border-emerald-600 text-left transition cursor-pointer">
+                  <div class="font-gba text-[10px] text-emerald-950">⚡ RAYO EQUIVAL.</div>
+                  <div class="text-[10px] font-bold text-emerald-800 mt-0.5">Potencia: 22 PS • Nv.1</div>
                 </button>
-                <button onclick="selectBattleMove(1)" class="p-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-600 text-left transition cursor-pointer">
-                  <div class="font-gba text-[10px] sm:text-xs text-amber-950">🪵 GOLPE TRONCO</div>
-                  <div class="text-[11px] font-bold text-amber-800 mt-1">Potencia: 28 PS • Nv.2</div>
+                <button onclick="selectBattleMove(1)" class="p-2 rounded-xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-600 text-left transition cursor-pointer">
+                  <div class="font-gba text-[10px] text-amber-950">🪵 GOLPE TRONCO</div>
+                  <div class="text-[10px] font-bold text-amber-800 mt-0.5">Potencia: 28 PS • Nv.2</div>
                 </button>
-                <button onclick="selectBattleMove(2)" class="p-2.5 rounded-xl bg-sky-100 hover:bg-sky-200 border-2 border-sky-600 text-left transition cursor-pointer">
-                  <div class="font-gba text-[10px] sm:text-xs text-sky-950">⚖️ CORTE CRUZADO</div>
-                  <div class="text-[11px] font-bold text-sky-800 mt-1">Potencia: 34 PS • Nv.3</div>
+                <button onclick="selectBattleMove(2)" class="p-2 rounded-xl bg-sky-100 hover:bg-sky-200 border-2 border-sky-600 text-left transition cursor-pointer">
+                  <div class="font-gba text-[10px] text-sky-950">⚖️ CORTE CRUZADO</div>
+                  <div class="text-[10px] font-bold text-sky-800 mt-0.5">Potencia: 34 PS • Nv.3</div>
                 </button>
-                <button onclick="selectBattleMove(3)" class="p-2.5 rounded-xl bg-rose-100 hover:bg-rose-200 border-2 border-rose-600 text-left transition cursor-pointer">
-                  <div class="font-gba text-[10px] sm:text-xs text-rose-950">🔥 HIPER MULTIP.</div>
-                  <div class="text-[11px] font-bold text-rose-800 mt-1">Potencia: 42 PS • Nv.4</div>
+                <button onclick="selectBattleMove(3)" class="p-2 rounded-xl bg-rose-100 hover:bg-rose-200 border-2 border-rose-600 text-left transition cursor-pointer">
+                  <div class="font-gba text-[10px] text-rose-950">🔥 HIPER MULTIP.</div>
+                  <div class="text-[10px] font-bold text-rose-800 mt-0.5">Potencia: 42 PS • Nv.4</div>
                 </button>
               </div>
             </div>
 
             <!-- FASE B: RESOLVER FRACCIÓN PARA EJECUTAR EL ATAQUE -->
-            <div id="battleQuestionView" class="hidden space-y-2.5">
-              <div class="flex items-center justify-between gap-2 bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5">
-                <span id="battleAttackBanner" class="font-gba text-[10px] sm:text-xs text-amber-300">⚡ ¡COCO usa RAYO EQUIVALENTE!</span>
+            <div id="battleQuestionView" class="hidden space-y-2">
+              <div class="flex items-center justify-between gap-2 bg-slate-900 border border-slate-700 rounded-xl px-3 py-1">
+                <span id="battleAttackBanner" class="font-gba text-[10px] text-amber-300">⚡ ¡COCO usa RAYO EQUIVALENTE!</span>
                 <div class="flex items-center gap-2">
                   <span class="text-xs text-slate-300">Tiempo:</span>
                   <span id="battleTimerText" class="font-gba text-xs text-rose-400">22s</span>
                 </div>
               </div>
 
-              <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
-                <div class="md:col-span-6 bg-emerald-950/90 border border-emerald-500/40 rounded-2xl p-3 text-center space-y-2">
-                  <p id="battleQuestionPrompt" class="font-bold text-white text-sm sm:text-base"></p>
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center">
+                <div class="md:col-span-6 bg-emerald-950/90 border border-emerald-500/40 rounded-2xl p-2.5 text-center space-y-1.5">
+                  <p id="battleQuestionPrompt" class="font-bold text-white text-xs sm:text-sm"></p>
                   <div id="battleVisualContainer" class="flex justify-center"></div>
                 </div>
-                <div id="battleOptionsGrid" class="md:col-span-6 grid grid-cols-2 gap-2"></div>
+                <div id="battleOptionsGrid" class="md:col-span-6 grid grid-cols-2 gap-1.5"></div>
               </div>
             </div>
 
@@ -550,9 +547,82 @@
       </div>
     </section>
 
+    <!-- PANTALLA 6: FÚTBOL PENALES 3D (PANTALLA DIVIDIDA CON GRADAS PINTADAS Y AFICIÓN) -->
+    <section id="screenSoccer" class="w-full hidden animate-pop">
+      <div class="max-w-6xl mx-auto space-y-1.5">
+        
+        <!-- MARCADOR COMPACTO SUPERIOR -->
+        <div class="bg-slate-950/95 border border-cyan-400/45 rounded-2xl px-3 py-1 flex items-center justify-between gap-2 shadow-xl">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="socP1Badge" class="font-game font-bold text-emerald-300 text-xs sm:text-sm truncate">🐊 Legión de Cocodrilos</span>
+            <div id="socP1Dots" class="flex items-center gap-1"></div>
+          </div>
+
+          <div class="flex items-center gap-2.5 bg-slate-900 px-3 py-0.5 rounded-xl border border-amber-400/50 shrink-0">
+            <span id="socScoreText" class="font-gba text-sm sm:text-base text-amber-300">0 - 0</span>
+            <span id="socRoundBadge" class="text-[10px] font-bold text-cyan-200 bg-cyan-950 px-2 py-0.5 rounded-full border border-cyan-500/40">Tanda 1/5</span>
+            <span id="socTimerBadge" class="font-gba text-xs text-rose-400">18s</span>
+          </div>
+
+          <div class="flex items-center gap-2 min-w-0 justify-end">
+            <div id="socP2Dots" class="flex items-center gap-1"></div>
+            <span id="socP2Badge" class="font-game font-bold text-sky-300 text-xs sm:text-sm truncate">🐍 Depredadores del Fango</span>
+          </div>
+        </div>
+
+        <!-- ESTADIO 3D CON PORTERÍA, BALÓN, GRADAS PINTADAS Y AFICIÓN -->
+        <div class="relative rounded-2xl border-2 border-emerald-500/45 overflow-hidden bg-emerald-950 shadow-2xl h-56 sm:h-64">
+          <div id="soccer3DStage" class="absolute inset-0 w-full h-full"></div>
+
+          <!-- Cinta superior no invasiva para anunciar gol / atajada / poste -->
+          <div id="soccerResultOverlay" class="hidden absolute top-2 inset-x-0 z-20 flex justify-center pointer-events-none px-3">
+            <div class="bg-slate-950/85 border-2 border-amber-400 rounded-full px-4 py-1 shadow-xl flex items-center gap-2">
+              <span id="soccerResultTitle" class="font-game text-xs sm:text-sm font-bold text-amber-300">¡GOOOOL!</span>
+              <span class="text-slate-400">•</span>
+              <span id="soccerResultSub" class="text-[11px] text-white font-semibold">Disparo imparable</span>
+            </div>
+          </div>
+
+          <!-- Etiquetas de rol compactas en esquinas -->
+          <div class="absolute bottom-1.5 inset-x-2 z-10 flex items-center justify-between pointer-events-none text-[10px] font-bold">
+            <span id="socShooterRoleTag" class="px-2.5 py-0.5 rounded-full bg-emerald-950/90 border border-emerald-400/50 text-emerald-200">⚽ Patea: Coco</span>
+            <span id="socKeeperRoleTag" class="px-2.5 py-0.5 rounded-full bg-sky-950/90 border border-sky-400/50 text-sky-200">🧤 Ataja: Sibilina</span>
+          </div>
+        </div>
+
+        <!-- PANTALLA DIVIDIDA COMPACTA: TIRADOR (IZQ) VS ARQUERO (DER) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+          
+          <!-- MITAD IZQUIERDA: TIRADOR -->
+          <div id="socShooterPanel" class="bg-emerald-950/92 border-2 border-emerald-400/60 rounded-2xl p-2.5 space-y-1.5 shadow-xl">
+            <div class="flex items-center justify-between">
+              <span id="socShooterHeader" class="font-game font-bold text-xs text-emerald-300">⚽ TIRADOR: COCO</span>
+              <span id="socShooterStatus" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200">¡Contesta para patear!</span>
+            </div>
+            <p id="socShooterPrompt" class="font-bold text-white text-xs sm:text-sm text-center"></p>
+            <div id="socShooterVisual" class="flex justify-center"></div>
+            <div id="socShooterOptions" class="grid grid-cols-2 gap-1.5"></div>
+          </div>
+
+          <!-- MITAD DERECHA: ARQUERO -->
+          <div id="socKeeperPanel" class="bg-sky-950/92 border-2 border-sky-400/60 rounded-2xl p-2.5 space-y-1.5 shadow-xl">
+            <div class="flex items-center justify-between">
+              <span id="socKeeperHeader" class="font-game font-bold text-xs text-sky-300">🧤 ARQUERO: SIBILINA</span>
+              <span id="socKeeperStatus" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-200">¡Contesta primero para atajar!</span>
+            </div>
+            <p id="socKeeperPrompt" class="font-bold text-white text-xs sm:text-sm text-center"></p>
+            <div id="socKeeperVisual" class="flex justify-center"></div>
+            <div id="socKeeperOptions" class="grid grid-cols-2 gap-1.5"></div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
     <!-- PANTALLA 4: PODIO FINAL -->
     <section id="screenGameOver" class="w-full hidden animate-pop">
-      <div class="max-w-3xl mx-auto swamp-water-bg border-2 border-amber-400/60 rounded-3xl p-5 sm:p-6 shadow-2xl text-center space-y-4">
+      <div class="max-w-3xl mx-auto swamp-water-bg border-2 border-amber-400/60 rounded-3xl p-5 shadow-2xl text-center space-y-3.5">
         
         <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-950/85 border border-amber-400/40 text-amber-300 text-xs font-bold uppercase tracking-wider">
           Expedición Finalizada en el Pantano 3D
@@ -561,32 +631,32 @@
         <h2 id="endTitle" class="text-2xl sm:text-3xl font-bold text-white drop-shadow">¡Gran Aventura en el Pantano!</h2>
         <div id="endPodiumContainer" class="flex flex-wrap items-end justify-center gap-3 pt-1"></div>
 
-        <div class="grid grid-cols-4 gap-2.5 bg-emerald-950/75 p-3 rounded-2xl border border-emerald-500/30">
+        <div class="grid grid-cols-4 gap-2 bg-emerald-950/75 p-2.5 rounded-2xl border border-emerald-500/30">
           <div class="bg-emerald-900/70 border border-emerald-500/30 rounded-xl p-2">
-            <div class="text-[11px] text-emerald-300">Puntaje Top</div>
-            <div id="endScore" class="font-game text-xl font-bold text-amber-400">0</div>
+            <div class="text-[10px] text-emerald-300">Puntaje Top</div>
+            <div id="endScore" class="font-game text-lg font-bold text-amber-400">0</div>
           </div>
           <div class="bg-emerald-900/70 border border-emerald-500/30 rounded-xl p-2">
-            <div class="text-[11px] text-emerald-300">Nivel Máximo</div>
-            <div id="endLevel" class="font-game text-xl font-bold text-white">Nv. 1</div>
+            <div class="text-[10px] text-emerald-300">Nivel Máximo</div>
+            <div id="endLevel" class="font-game text-lg font-bold text-white">Nv. 1</div>
           </div>
           <div class="bg-emerald-900/70 border border-emerald-500/30 rounded-xl p-2">
-            <div class="text-[11px] text-emerald-300">Aciertos</div>
-            <div id="endCorrect" class="font-game text-xl font-bold text-lime-400">0</div>
+            <div class="text-[10px] text-emerald-300">Aciertos</div>
+            <div id="endCorrect" class="font-game text-lg font-bold text-lime-400">0</div>
           </div>
           <div class="bg-emerald-900/70 border border-emerald-500/30 rounded-xl p-2">
-            <div class="text-[11px] text-emerald-300">Mejor Racha</div>
-            <div id="endStreak" class="font-game text-xl font-bold text-cyan-300">0</div>
+            <div class="text-[10px] text-emerald-300">Mejor Racha</div>
+            <div id="endStreak" class="font-game text-lg font-bold text-cyan-300">0</div>
           </div>
         </div>
 
-        <div id="cloudSyncStatus" class="text-[11px] text-emerald-200 bg-emerald-950/80 border border-emerald-500/30 rounded-xl py-1.5 px-3 inline-flex items-center gap-1.5">
+        <div id="cloudSyncStatus" class="text-[11px] text-emerald-200 bg-emerald-950/80 border border-emerald-500/30 rounded-xl py-1 px-3 inline-flex items-center gap-1.5">
           <span>☁️</span><span>Récord guardado en el Salón de la Fama</span>
         </div>
 
         <div class="flex flex-wrap items-center justify-center gap-3">
-          <button onclick="startNewGame()" class="btn-game px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-500 text-emerald-950 font-game font-bold text-base cursor-pointer">🔄 Jugar de Nuevo</button>
-          <button onclick="goHome()" class="btn-game px-5 py-3 rounded-2xl bg-emerald-800 hover:bg-emerald-700 text-white font-game font-bold text-base border border-emerald-400/40 cursor-pointer">🏠 Cambiar Modo / Personajes</button>
+          <button onclick="startNewGame()" class="btn-game px-6 py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-500 text-emerald-950 font-game font-bold text-base cursor-pointer">🔄 Jugar de Nuevo</button>
+          <button onclick="goHome()" class="btn-game px-5 py-2.5 rounded-2xl bg-emerald-800 hover:bg-emerald-700 text-white font-game font-bold text-base border border-emerald-400/40 cursor-pointer">🏠 Menú Principal</button>
         </div>
 
       </div>
@@ -594,10 +664,25 @@
 
   </main>
 
-  <footer class="w-full max-w-6xl mx-auto px-4 py-1.5 text-center text-[11px] text-emerald-300/60 flex items-center justify-between gap-2 z-10">
+  <footer class="w-full max-w-6xl mx-auto px-4 py-1 text-center text-[10px] text-emerald-300/60 flex items-center justify-between gap-2 z-10">
     <span>CocoFracción 3D: El Pantano Numérico • Three.js WebGL</span>
-    <span>Nv.1–Nv.4 Evolución • Nv.5 Cyber • Nv.6 Trooper • Nv.7 Smoking • Nv.8 Gladiador</span>
+    <span>10 Personajes • Bailes Únicos • 5 Arenas • Copa de Penales 3D</span>
   </footer>
+
+  <!-- MODAL DE PAUSA UNIVERSAL -->
+  <div id="pauseModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-emerald-950 border-2 border-amber-400/60 rounded-3xl max-w-sm w-full p-6 shadow-2xl animate-pop text-center space-y-4">
+      <div class="text-4xl">⏸️</div>
+      <h3 class="text-2xl font-game font-bold text-white">Juego en Pausa</h3>
+      <p class="text-xs text-emerald-200/85">El reloj está detenido. Elige cómo continuar tu partida:</p>
+      <div class="space-y-2.5 pt-1">
+        <button onclick="togglePauseGame()" class="btn-game w-full py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-500 text-emerald-950 font-game font-bold text-base cursor-pointer">▶ Reanudar Partida</button>
+        <button onclick="toggleSound()" id="pauseSoundBtn" class="btn-game w-full py-2.5 rounded-2xl bg-emerald-800 hover:bg-emerald-700 text-white font-game font-bold text-sm border border-emerald-400/40 cursor-pointer">🔊 Sonido: Activado</button>
+        <button onclick="restartFromPause()" class="btn-game w-full py-2.5 rounded-2xl bg-sky-800 hover:bg-sky-700 text-white font-game font-bold text-sm border border-sky-400/40 cursor-pointer">🔄 Reiniciar Modo</button>
+        <button onclick="goHome()" class="btn-game w-full py-2.5 rounded-2xl bg-rose-800 hover:bg-rose-700 text-white font-game font-bold text-sm border border-rose-400/40 cursor-pointer">🏠 Regresar al Menú</button>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL 1: SALÓN DE LA FAMA -->
   <div id="leaderboardModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
@@ -667,6 +752,8 @@
   <script>
     const CHARACTERS = {
       coco: { id: "coco", name: "Coco", emoji: "🐊", b1: 0x4ade80, b2: 0x15803d, s1: 0xfef08a, pad: 0x16a34a, vest: 0x92400e, cape: 0x991b1b },
+      caiman: { id: "caiman", name: "Kaimán", emoji: "🐊", b1: 0x3f6212, b2: 0x1a2e05, s1: 0xd9f99d, pad: 0x365314, vest: 0x713f12, cape: 0x14532d },
+      anaconda: { id: "anaconda", name: "Sibilina", emoji: "🐍", b1: 0xa3a322, b2: 0x365314, s1: 0xfef08a, pad: 0x4d7c0f, vest: 0x78350f, cape: 0x854d0e },
       violeta: { id: "violeta", name: "Violeta", emoji: "💜", b1: 0xe879f9, b2: 0x7e22ce, s1: 0xfce7f3, pad: 0x9333ea, vest: 0x581c87, cape: 0x6b21a8 },
       rana: { id: "rana", name: "Saltarín", emoji: "🐸", b1: 0xbef264, b2: 0x4d7c0f, s1: 0xfef9c3, pad: 0x10b981, vest: 0x065f46, cape: 0x0f766e },
       sapo: { id: "sapo", name: "Don Sapo", emoji: "👑", b1: 0xfbbf24, b2: 0x92400e, s1: 0xfef3c7, pad: 0x059669, vest: 0x78350f, cape: 0x7f1d1d },
@@ -675,6 +762,21 @@
       mapache: { id: "mapache", name: "Bandido", emoji: "🦝", b1: 0x94a3b8, b2: 0x475569, s1: 0xf1f5f9, pad: 0x475569, vest: 0xb45309, cape: 0x334155 },
       villano: { id: "villano", name: "Drako", emoji: "😈", b1: 0x6b21a8, b2: 0x1e1b4b, s1: 0xe11d48, pad: 0x7e22ce, vest: 0x18181b, cape: 0x4c0519 }
     };
+
+    const SOCCER_TEAMS = [
+      { id: "crocs", name: "Legión de Cocodrilos", short: "Cocodrilos", emoji: "🐊", members: ["coco", "caiman", "trex"], hex: "#065f46", num: 0x065f46, trim: 0x34d399, accent: "#34d399" },
+      { id: "fangos", name: "Depredadores del Fango", short: "Depredadores", emoji: "🐍", members: ["anaconda", "villano", "mapache"], hex: "#075985", num: 0x075985, trim: 0x38bdf8, accent: "#38bdf8" },
+      { id: "pantanofc", name: "Pantano FC", short: "Pantano FC", emoji: "🐸", members: ["rana", "sapo"], hex: "#713f12", num: 0x713f12, trim: 0xfacc15, accent: "#facc15" },
+      { id: "warriors", name: "Swamp Warriors", short: "Warriors", emoji: "🛡️", members: ["violeta", "tortuga"], hex: "#581c87", num: 0x581c87, trim: 0xe879f9, accent: "#e879f9" }
+    ];
+
+    const BATTLE_ARENAS = [
+      { id: "swamp", name: "Pantano Profundo", icon: "🌿", hasCrowd: false, waterHex: 0x047857, fogHex: 0x064e3b },
+      { id: "colosseum", name: "Coliseo del Pantano", icon: "🏛️", hasCrowd: true, waterHex: 0x0f766e, fogHex: 0x134e4a },
+      { id: "stadium", name: "Estadio Rojo Fuego", icon: "🔥", hasCrowd: true, waterHex: 0x1e3a8a, fogHex: 0x172554 },
+      { id: "waterfall", name: "Templo Cascada", icon: "🏞️", hasCrowd: false, waterHex: 0x0284c7, fogHex: 0x0c4a6e },
+      { id: "night", name: "Bosque Nocturno", icon: "🌙", hasCrowd: false, waterHex: 0x1e1b4b, fogHex: 0x090d16 }
+    ];
 
     const DIFFICULTIES = {
       easy: { id: "easy", label: "Tranquilo", desc: "Fracciones base y tiempo amplio", timeBonus: 6, hitsMultiplier: 0, scoreMult: 0.9 },
@@ -701,26 +803,26 @@
     ];
 
     // =========================================================================
-    // MOTOR DE RENDERIZADO 3D (THREE.JS) PARA LOS 8 PERSONAJES Y 8 NIVELES
+    // MOTOR DE RENDERIZADO 3D (THREE.JS)
     // =========================================================================
     const threeViewports = new Map();
     let battle3DState = null;
+    let soccer3DState = null;
     let threeAnimStarted = false;
     let manualPreviewYaw = 0.25;
     let isDraggingPreview = false;
     let lastDragX = 0;
 
-    // Construye entorno 3D del pantano: agua brillante, troncos con musgo y hongos, juncos, flores de loto y luciérnagas
-    function createSwampEnvironment3D(mode = "portrait") {
+    function createSwampEnvironment3D(mode = "portrait", arenaId = "swamp") {
       const env = new THREE.Group();
       const isBattle = mode === "battle";
       const isMini = mode === "mini";
+      const arenaCfg = BATTLE_ARENAS.find(a => a.id === arenaId) || BATTLE_ARENAS[0];
 
-      // Espejo de agua del pantano
-      const waterRadius = isBattle ? 14 : 3.2;
+      const waterRadius = isBattle ? 15 : 3.2;
       const waterGeo = new THREE.CircleGeometry(waterRadius, 36);
       const waterMat = new THREE.MeshStandardMaterial({
-        color: 0x047857,
+        color: isBattle ? arenaCfg.waterHex : 0x047857,
         emissive: 0x022c22,
         emissiveIntensity: 0.45,
         roughness: 0.18,
@@ -733,7 +835,6 @@
       water.position.y = -1.24;
       env.add(water);
 
-      // Ondas concéntricas de agua animadas
       const ripples = [];
       const rippleConfigs = isBattle
         ? [[-1.6, -1.22, 1.3], [1.8, -1.22, -1.4], [0, -1.22, 0.2]]
@@ -751,11 +852,10 @@
       });
 
       if (isMini) {
-        env.userData = { water, ripples, reeds: [], fireflies: null };
+        env.userData = { water, ripples, reeds: [], fireflies: null, crowdMembers: [], waterfallMesh: null };
         return env;
       }
 
-      // Troncos caídos con musgo y hongos brillantes
       const matBark = new THREE.MeshStandardMaterial({ color: 0x5c3a21, roughness: 0.88 });
       const matMoss = new THREE.MeshStandardMaterial({ color: 0x4d7c0f, roughness: 0.75 });
       const matCap = new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0x881337, emissiveIntensity: 0.25, roughness: 0.4 });
@@ -779,7 +879,6 @@
         logMesh.rotation.set(...spec.rot);
         logGroup.add(logMesh);
 
-        // Parches de musgo y hongos encima del tronco
         const moss = new THREE.Mesh(new THREE.SphereGeometry(spec.rad * 0.9, 10, 8), matMoss);
         moss.scale.set(1.8, 0.35, 0.9);
         moss.position.set(0, spec.rad * 0.78, 0);
@@ -794,7 +893,6 @@
         env.add(logGroup);
       });
 
-      // Piedras musgosas
       const rockCoords = isBattle
         ? [[-2.9, -1.14, 1.4, 0.35], [2.9, -1.15, -2.4, 0.32], [0.5, -1.16, 2.2, 0.26]]
         : [[-1.35, -1.15, 0.72, 0.22], [1.32, -1.16, 0.65, 0.2]];
@@ -805,7 +903,132 @@
         env.add(rock);
       });
 
-      // Juncos / Totora y plantas acuáticas oscilantes
+      // Árboles detallados para los escenarios de combate
+      if (isBattle) {
+        const foliageHex = arenaId === "night" ? 0x312e81 : arenaId === "stadium" ? 0xb91c1c : arenaId === "waterfall" ? 0x0f766e : 0x15803d;
+        const matLeaf = new THREE.MeshStandardMaterial({ color: foliageHex, roughness: 0.65 });
+        const treeCoords = [[-4.8, -1.2, -2.8], [4.9, -1.2, -2.5], [-5.2, -1.2, 0.5], [5.1, -1.2, 0.8], [-3.8, -1.2, -4.6], [3.9, -1.2, -4.5]];
+        treeCoords.forEach(([tx, ty, tz], idx) => {
+          const tree = new THREE.Group();
+          tree.position.set(tx, ty, tz);
+          const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.28, 2.4, 10), matBark);
+          trunk.position.y = 1.2;
+          const crown1 = new THREE.Mesh(new THREE.ConeGeometry(1.05, 1.55, 9), matLeaf);
+          crown1.position.y = 2.35;
+          const crown2 = new THREE.Mesh(new THREE.ConeGeometry(0.78, 1.3, 9), matLeaf);
+          crown2.position.y = 3.1;
+          tree.add(trunk, crown1, crown2);
+          tree.scale.setScalar(0.85 + (idx % 3) * 0.14);
+          env.add(tree);
+        });
+
+        const lotusSpots = [[-2.6, -1.21, 1.9], [2.7, -1.21, 1.6], [-2.1, -1.21, -2.1], [2.2, -1.21, -2.2]];
+        lotusSpots.forEach(([lx, ly, lz]) => {
+          const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.38, 0.05, 16), new THREE.MeshStandardMaterial({ color: 0x16a34a }));
+          pad.position.set(lx, ly, lz);
+          const flower = new THREE.Mesh(new THREE.OctahedronGeometry(0.14), new THREE.MeshStandardMaterial({ color: 0xf472b6, emissive: 0xdb2777, emissiveIntensity: 0.25 }));
+          flower.position.set(lx, ly + 0.08, lz);
+          env.add(pad, flower);
+        });
+      }
+
+      // Escenarios con Gradas y Público 3D Animado (Coliseo y Estadio Rojo Fuego)
+      const crowdMembers = [];
+      if (isBattle && arenaCfg.hasCrowd) {
+        const standColor = arenaId === "colosseum" ? 0x78716c : 0x991b1b;
+        const trimColor = arenaId === "colosseum" ? 0xfacc15 : 0xf8fafc;
+        const matStand = new THREE.MeshStandardMaterial({ color: standColor, roughness: 0.7 });
+        const matTrim = new THREE.MeshStandardMaterial({ color: trimColor, roughness: 0.35 });
+
+        [[-4.9, -4.5], [4.9, -4.5], [-5.2, 0.6], [5.2, 0.6]].forEach(([px, pz]) => {
+          if (arenaId === "colosseum") {
+            const col = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 3.2, 14), new THREE.MeshStandardMaterial({ color: 0xd6d3d1, roughness: 0.6 }));
+            col.position.set(px, 0.4, pz);
+            const cap = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.24, 0.68), matTrim);
+            cap.position.set(px, 2.05, pz);
+            env.add(col, cap);
+          } else {
+            const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.14, 3.6, 10), new THREE.MeshStandardMaterial({ color: 0x334155 }));
+            pole.position.set(px, 0.6, pz);
+            const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.38, 0.25), new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xfacc15, emissiveIntensity: 0.85 }));
+            lamp.position.set(px, 2.45, pz);
+            env.add(pole, lamp);
+          }
+        });
+
+        const standConfigs = [
+          { pos: [0, -1.2, -5.2], rotY: 0, width: 7.4 },
+          { pos: [-5.4, -1.2, -1.8], rotY: Math.PI * 0.38, width: 5.8 },
+          { pos: [5.4, -1.2, -1.8], rotY: -Math.PI * 0.38, width: 5.8 }
+        ];
+        const fanColors = [0x4ade80, 0xfacc15, 0x38bdf8, 0xf472b6, 0xa3e635];
+
+        standConfigs.forEach((st, sIdx) => {
+          const standGrp = new THREE.Group();
+          standGrp.position.set(...st.pos);
+          standGrp.rotation.y = st.rotY;
+          for (let row = 0; row < 3; row++) {
+            const bench = new THREE.Mesh(new THREE.BoxGeometry(st.width, 0.36, 0.65), matStand);
+            bench.position.set(0, 0.18 + row * 0.36, -row * 0.55);
+            const rail = new THREE.Mesh(new THREE.BoxGeometry(st.width, 0.06, 0.08), matTrim);
+            rail.position.set(0, 0.38 + row * 0.36, -row * 0.55 + 0.3);
+            standGrp.add(bench, rail);
+
+            const fansCount = Math.floor(st.width / 0.72);
+            for (let f = 0; f < fansCount; f++) {
+              const fan = new THREE.Group();
+              const fx = -st.width * 0.44 + f * 0.72;
+              const fy = 0.48 + row * 0.36;
+              const fz = -row * 0.55;
+              fan.position.set(fx, fy, fz);
+
+              const matFan = new THREE.MeshStandardMaterial({ color: fanColors[(f + row + sIdx) % fanColors.length], roughness: 0.45 });
+              const body = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 10), matFan);
+              const head = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 10), matFan);
+              head.position.y = 0.22;
+              fan.add(body, head);
+              if ((f + row) % 2 === 0) {
+                const flag = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.14, 0.02), matTrim);
+                flag.position.set(0.18, 0.35, 0);
+                fan.add(flag);
+              }
+              fan.userData = { baseY: fy, phase: f * 0.8 + row * 1.1 + sIdx };
+              standGrp.add(fan);
+              crowdMembers.push(fan);
+            }
+          }
+          env.add(standGrp);
+        });
+      }
+
+      // Cascada brillante en el escenario Templo Cascada
+      let waterfallMesh = null;
+      if (isBattle && arenaId === "waterfall") {
+        const cliff = new THREE.Mesh(new THREE.BoxGeometry(4.2, 3.6, 1.4), new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.9 }));
+        cliff.position.set(0, 0.4, -4.8);
+        waterfallMesh = new THREE.Mesh(
+          new THREE.PlaneGeometry(1.8, 3.4),
+          new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.65, transparent: true, opacity: 0.85 })
+        );
+        waterfallMesh.position.set(0, 0.45, -4.08);
+        const mistPool = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.6, 0.12, 20), new THREE.MeshBasicMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.55 }));
+        mistPool.position.set(0, -1.18, -3.7);
+        env.add(cliff, waterfallMesh, mistPool);
+      }
+
+      // Cristales místicos luminosos en Bosque Nocturno
+      if (isBattle && arenaId === "night") {
+        [[-3.2, -3.2, 0x38bdf8], [3.3, -3.1, 0xe879f9], [-4.1, 0.2, 0x34d399], [4.1, 0.1, 0xfacc15]].forEach(([cx, cz, cHex]) => {
+          const crystal = new THREE.Mesh(
+            new THREE.OctahedronGeometry(0.38),
+            new THREE.MeshStandardMaterial({ color: cHex, emissive: cHex, emissiveIntensity: 0.8, roughness: 0.2 })
+          );
+          crystal.scale.set(0.7, 1.85, 0.7);
+          crystal.position.set(cx, -0.75, cz);
+          env.add(crystal);
+        });
+      }
+
       const reeds = [];
       const matReed = new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.55 });
       const matCattail = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.75 });
@@ -833,8 +1056,7 @@
         reeds.push(cluster);
       });
 
-      // Luciérnagas doradas flotantes
-      const fireflyCount = isBattle ? 28 : 12;
+      const fireflyCount = isBattle ? (arenaId === "night" ? 46 : 26) : 12;
       const ffPositions = new Float32Array(fireflyCount * 3);
       for (let i = 0; i < fireflyCount; i++) {
         const spread = isBattle ? 7.5 : 3.2;
@@ -848,13 +1070,13 @@
       const fireflies = new THREE.Points(ffGeo, ffMat);
       env.add(fireflies);
 
-      env.userData = { water, ripples, reeds, fireflies };
+      env.userData = { water, ripples, reeds, fireflies, crowdMembers, waterfallMesh };
       return env;
     }
 
     function updateSwampEnvironment3D(env, t) {
       if (!env || !env.userData) return;
-      const { ripples, reeds, fireflies } = env.userData;
+      const { ripples, reeds, fireflies, crowdMembers, waterfallMesh } = env.userData;
       ripples.forEach(r => {
         const wave = ((t * 0.55 + r.userData.phase) % 1);
         const s = 1 + wave * 0.45;
@@ -865,17 +1087,27 @@
         c.rotation.z = Math.sin(t * 1.6 + c.userData.phase) * 0.08;
         c.rotation.x = Math.cos(t * 1.2 + c.userData.phase) * 0.04;
       });
+      if (crowdMembers && crowdMembers.length) {
+        crowdMembers.forEach(fan => {
+          fan.position.y = fan.userData.baseY + Math.abs(Math.sin(t * 4.5 + fan.userData.phase)) * 0.14;
+          fan.rotation.z = Math.sin(t * 5.2 + fan.userData.phase) * 0.12;
+        });
+      }
+      if (waterfallMesh) {
+        waterfallMesh.material.emissiveIntensity = 0.5 + Math.sin(t * 8) * 0.25;
+      }
       if (fireflies) {
         fireflies.rotation.y = t * 0.18;
         fireflies.position.y = Math.sin(t * 2.1) * 0.08;
       }
     }
 
-    // Construye modelo 3D orgánico articulado para cada uno de los 8 personajes y 8 niveles
-    function build3DCharacterGroup(charId, stageLevel = 1) {
+    function build3DCharacterGroup(charId, stageLevel = 1, hidePad = false) {
       const p = CHARACTERS[charId] || CHARACTERS.coco;
       const lvl = Math.max(1, Math.min(8, stageLevel || 1));
-      const isReptile = ["coco", "violeta", "trex", "villano"].includes(charId);
+      const isCaiman = charId === "caiman";
+      const isSnake = charId === "anaconda";
+      const isReptile = ["coco", "caiman", "violeta", "trex", "villano"].includes(charId);
       const isTrex = charId === "trex";
       const isVillain = charId === "villano";
       const isRaccoon = charId === "mapache";
@@ -894,7 +1126,6 @@
       const matRed = new THREE.MeshStandardMaterial({ color: 0xe11d48, roughness: 0.3 });
       const matLeather = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.62 });
 
-      // Nenúfar base 3D con corte en V y flor de loto detallada
       const padGroup = new THREE.Group();
       padGroup.position.y = -1.16;
       const padMesh = new THREE.Mesh(
@@ -911,7 +1142,6 @@
       rim.position.y = 0.06;
       padGroup.add(rim);
 
-      // Flor de loto con pétalos
       const lotusGroup = new THREE.Group();
       lotusGroup.position.set(-0.78, 0.09, 0.46);
       for (let k = 0; k < 6; k++) {
@@ -926,15 +1156,14 @@
       lotusCore.position.y = 0.03;
       lotusGroup.add(lotusCore);
       padGroup.add(lotusGroup);
+      padGroup.visible = !hidePad;
       root.add(padGroup);
 
-      // Grupo articulado principal del personaje
       const charGroup = new THREE.Group();
       root.add(charGroup);
 
-      const limbs = { armL: null, armR: null, legL: null, legR: null, tail: null, head: null, jaw: null, weapon: null, shield: null, cape: null };
+      const limbs = { armL: null, armR: null, legL: null, legR: null, tail: null, head: null, jaw: null, tongue: null, weapon: null, shield: null, cape: null };
 
-      // NIVEL 1: Cascarón roto 3D con picos irregulares
       if (!hasFullBody) {
         const eggShell = new THREE.Mesh(
           new THREE.SphereGeometry(0.68, 24, 18, 0, Math.PI * 2, Math.PI * 0.42, Math.PI * 0.58),
@@ -951,25 +1180,77 @@
           tooth.rotation.x = Math.sin(ang) * 0.25;
           charGroup.add(tooth);
         }
+      } else if (isSnake) {
+        const coilBase = new THREE.Mesh(new THREE.TorusGeometry(0.54, 0.21, 14, 28), matBody);
+        coilBase.rotation.x = Math.PI / 2;
+        coilBase.position.y = -0.92;
+        charGroup.add(coilBase);
+
+        const coilMid = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.19, 14, 26), matBody);
+        coilMid.rotation.x = Math.PI / 2;
+        coilMid.position.y = -0.68;
+        charGroup.add(coilMid);
+
+        for (let s = 0; s < 10; s++) {
+          const ang = (s / 10) * Math.PI * 2;
+          const spot = new THREE.Mesh(new THREE.SphereGeometry(0.085, 8, 8), matBlack);
+          spot.scale.set(1.2, 0.6, 1.2);
+          spot.position.set(Math.cos(ang) * 0.54, -0.76, Math.sin(ang) * 0.54);
+          const spotRing = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.025, 6, 12), matBelly);
+          spotRing.rotation.x = Math.PI / 2;
+          spotRing.position.copy(spot.position);
+          charGroup.add(spot, spotRing);
+        }
+
+        const snakeTorso = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.42, 0.72, 20), matBody);
+        snakeTorso.position.y = -0.26;
+        const snakeBelly = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.34, 0.68, 16, 1, false, -Math.PI * 0.35, Math.PI * 0.7), matBelly);
+        snakeBelly.position.set(0, -0.26, 0.11);
+        charGroup.add(snakeTorso, snakeBelly);
+
+        const tailGroup = new THREE.Group();
+        tailGroup.position.set(0.45, -0.82, -0.25);
+        for (let tIdx = 0; tIdx < 5; tIdx++) {
+          const r = 0.16 * (1 - tIdx * 0.16);
+          const seg = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 10), tIdx % 2 === 0 ? matBody : matDark);
+          seg.position.set(tIdx * 0.11, tIdx * 0.16, -tIdx * 0.08);
+          tailGroup.add(seg);
+        }
+        limbs.tail = tailGroup;
+        charGroup.add(tailGroup);
+
+        const armL = new THREE.Group();
+        armL.position.set(-0.36, -0.22, 0.12);
+        const armR = new THREE.Group();
+        armR.position.set(0.36, -0.22, 0.12);
+        limbs.armL = armL;
+        limbs.armR = armR;
+        charGroup.add(armL, armR);
       } else {
-        // TORSO ORGÁNICO CON HOMBRERAS Y PLACAS DORSALES
         const torsoRadius = isSapo ? 0.63 : isTurtle ? 0.56 : 0.52;
         const torso = new THREE.Mesh(new THREE.SphereGeometry(torsoRadius, 28, 22), matBody);
         torso.scale.set(1.0, 1.18, 0.88);
         torso.position.y = -0.44;
         charGroup.add(torso);
 
-        // Cresta dorsal para reptiles
         if (isReptile) {
           [-0.22, -0.42, -0.62].forEach((dy, idx) => {
-            const dorsal = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.22 - idx * 0.02, 6), isVillain ? matRed : matDark);
-            dorsal.position.set(0, dy, -torsoRadius * 0.82);
-            dorsal.rotation.x = -Math.PI * 0.42;
-            charGroup.add(dorsal);
+            if (isCaiman) {
+              [-0.12, 0.12].forEach(ox => {
+                const scute = new THREE.Mesh(new THREE.ConeGeometry(0.075, 0.24 - idx * 0.02, 5), matDark);
+                scute.position.set(ox, dy, -torsoRadius * 0.8);
+                scute.rotation.x = -Math.PI * 0.42;
+                charGroup.add(scute);
+              });
+            } else {
+              const dorsal = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.22 - idx * 0.02, 6), isVillain ? matRed : matDark);
+              dorsal.position.set(0, dy, -torsoRadius * 0.82);
+              dorsal.rotation.x = -Math.PI * 0.42;
+              charGroup.add(dorsal);
+            }
           });
         }
 
-        // Pancita esculpida con placas abdominales
         const belly = new THREE.Mesh(new THREE.SphereGeometry(torsoRadius * 0.78, 22, 18), matBelly);
         belly.scale.set(0.94, 1.12, 0.52);
         belly.position.set(0, -0.44, torsoRadius * 0.56);
@@ -982,7 +1263,6 @@
           charGroup.add(rib);
         });
 
-        // BRAZOS ARTICULADOS CON HOMBRO, ANTEBRAZO Y GARRAS
         const buildArm = (side) => {
           const pivot = new THREE.Group();
           pivot.position.set(side * (torsoRadius + 0.04), -0.3, 0.08);
@@ -1015,7 +1295,6 @@
         limbs.armR = buildArm(1);
         charGroup.add(limbs.armL, limbs.armR);
 
-        // PIERNAS ARTICULADAS CON MUSLOS Y DEDOS 3D
         const buildLeg = (side) => {
           const legPivot = new THREE.Group();
           legPivot.position.set(side * 0.31, -0.78, 0.06);
@@ -1038,11 +1317,10 @@
         limbs.legR = buildLeg(1);
         charGroup.add(limbs.legL, limbs.legR);
 
-        // COLA ARTICULADA CURVA (Reptiles y Mapache)
         if (isReptile || isRaccoon) {
           const tailGroup = new THREE.Group();
           tailGroup.position.set(0, -0.72, -0.42);
-          const segCount = 5;
+          const segCount = isCaiman ? 6 : 5;
           for (let s = 0; s < segCount; s++) {
             const rTop = 0.22 * (1 - s / segCount) + 0.03;
             const rBot = 0.25 * (1 - s / segCount) + 0.04;
@@ -1051,8 +1329,8 @@
             seg.position.set(0, s * 0.07, -s * 0.2);
             seg.rotation.x = -1.15 + s * 0.14;
             tailGroup.add(seg);
-            if (isVillain && s < 4) {
-              const sp = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.16, 6), matRed);
+            if ((isVillain || isCaiman) && s < 4) {
+              const sp = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.16, 6), isVillain ? matRed : matDark);
               sp.position.set(0, s * 0.07 + rBot + 0.05, -s * 0.2);
               tailGroup.add(sp);
             }
@@ -1061,7 +1339,6 @@
           charGroup.add(tailGroup);
         }
 
-        // CAPARAZÓN HEXAGONAL 3D (Shelly)
         if (isTurtle) {
           const shellGroup = new THREE.Group();
           shellGroup.position.set(0, -0.44, -0.14);
@@ -1077,32 +1354,70 @@
         }
       }
 
-      // CABEZA ARTICULADA DETALLADA CON MANDÍBULA MÓVIL
       const headY = hasFullBody ? 0.36 : 0.06;
       const headGroup = new THREE.Group();
       headGroup.position.set(0, headY, 0);
       limbs.head = headGroup;
       charGroup.add(headGroup);
 
-      if (isReptile) {
+      if (isSnake) {
+        const snakeHead = new THREE.Mesh(new THREE.SphereGeometry(0.52, 22, 18), matBody);
+        snakeHead.scale.set(1.08, 0.76, 1.28);
+        snakeHead.position.set(0, 0.04, 0.14);
+        headGroup.add(snakeHead);
+
+        [-0.14, 0.14].forEach(nx => {
+          const nostril = new THREE.Mesh(new THREE.SphereGeometry(0.038, 8, 8), matBlack);
+          nostril.position.set(nx, 0.1, 0.72);
+          const fang = new THREE.Mesh(new THREE.ConeGeometry(0.042, 0.14, 8), matWhite);
+          fang.position.set(nx * 1.4, -0.14, 0.64);
+          fang.rotation.x = Math.PI;
+          headGroup.add(nostril, fang);
+        });
+
+        const tongueGroup = new THREE.Group();
+        tongueGroup.position.set(0, -0.1, 0.72);
+        const tongueStem = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.02, 0.28), matRed);
+        tongueStem.position.z = 0.12;
+        const forkL = new THREE.Mesh(new THREE.ConeGeometry(0.025, 0.14, 6), matRed);
+        forkL.rotation.x = Math.PI / 2;
+        forkL.rotation.z = 0.35;
+        forkL.position.set(-0.045, 0, 0.3);
+        const forkR = forkL.clone();
+        forkR.rotation.z = -0.35;
+        forkR.position.x = 0.045;
+        tongueGroup.add(tongueStem, forkL, forkR);
+        limbs.tongue = tongueGroup;
+        headGroup.add(tongueGroup);
+      } else if (isReptile) {
         const cranium = new THREE.Mesh(new THREE.SphereGeometry(0.56, 24, 20), matBody);
         cranium.scale.set(1.06, 0.85, 0.96);
         headGroup.add(cranium);
 
-        const upperJaw = new THREE.Mesh(new THREE.BoxGeometry(1.04, 0.26, 0.72), matBody);
-        upperJaw.position.set(0, -0.06, 0.44);
-        const lowerJaw = new THREE.Mesh(new THREE.BoxGeometry(0.94, 0.16, 0.64), matBelly);
-        lowerJaw.position.set(0, -0.25, 0.4);
+        const jawW = isCaiman ? 0.76 : 1.04;
+        const jawL = isCaiman ? 0.98 : 0.72;
+        const jawZ = isCaiman ? 0.56 : 0.44;
+
+        const upperJaw = new THREE.Mesh(new THREE.BoxGeometry(jawW, 0.24, jawL), matBody);
+        upperJaw.position.set(0, -0.06, jawZ);
+        const lowerJaw = new THREE.Mesh(new THREE.BoxGeometry(jawW * 0.9, 0.15, jawL * 0.92), matBelly);
+        lowerJaw.position.set(0, -0.24, jawZ - 0.04);
         limbs.jaw = lowerJaw;
         headGroup.add(upperJaw, lowerJaw);
 
-        [-0.22, 0.22].forEach(nx => {
+        [-0.2, 0.2].forEach(nx => {
           const nostril = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), matDark);
-          nostril.position.set(nx, 0.08, 0.76);
+          nostril.position.set(nx * (isCaiman ? 0.75 : 1), 0.08, jawZ + jawL * 0.45);
           const tooth = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.14, 8), matWhite);
-          tooth.position.set(nx * 1.5, -0.22, 0.72);
+          tooth.position.set(nx * (isCaiman ? 1.15 : 1.5), -0.21, jawZ + jawL * 0.38);
           tooth.rotation.x = Math.PI;
           headGroup.add(nostril, tooth);
+
+          if (isCaiman) {
+            const lowerTooth = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.12, 8), matWhite);
+            lowerTooth.position.set(nx * 1.1, -0.14, jawZ + jawL * 0.15);
+            headGroup.add(lowerTooth);
+          }
         });
 
         if (isTrex || isVillain) {
@@ -1150,15 +1465,14 @@
         });
       }
 
-      // OJOS CON IRIS DE COLOR, BRILLO Y CEJAS EXPRESIVAS
-      const eyeY = isReptile ? 0.22 : (isRaccoon || isTurtle ? 0.08 : 0.42);
-      const eyeZ = isReptile ? 0.44 : 0.46;
+      const eyeY = (isReptile || isSnake) ? 0.22 : (isRaccoon || isTurtle ? 0.08 : 0.42);
+      const eyeZ = isSnake ? 0.48 : (isReptile ? 0.44 : 0.46);
       const eyeX = 0.28;
-      const eyeMat = isVillain ? new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xca8a04, emissiveIntensity: 0.4 }) : matWhite;
-      const irisMat = new THREE.MeshStandardMaterial({ color: isVillain ? 0xdc2626 : p.b2, roughness: 0.25 });
+      const eyeMat = (isVillain || isSnake) ? new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xca8a04, emissiveIntensity: 0.4 }) : matWhite;
+      const irisMat = new THREE.MeshStandardMaterial({ color: (isVillain || isSnake) ? 0xdc2626 : p.b2, roughness: 0.25 });
 
       [-eyeX, eyeX].forEach(ex => {
-        if (!isReptile && !isRaccoon && !isTurtle) {
+        if (!isReptile && !isSnake && !isRaccoon && !isTurtle) {
           const bulge = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 16), matBody);
           bulge.position.set(ex, eyeY, eyeZ - 0.06);
           headGroup.add(bulge);
@@ -1168,22 +1482,20 @@
         const iris = new THREE.Mesh(new THREE.SphereGeometry(0.1, 12, 12), irisMat);
         iris.position.set(ex * 0.95, eyeY, eyeZ + 0.125);
         const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.062, 12, 12), matBlack);
+        if (isSnake) pupil.scale.set(0.45, 1.25, 1);
         pupil.position.set(ex * 0.94, eyeY, eyeZ + 0.155);
         const glint = new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 8), matWhite);
         glint.position.set(ex * 0.94 + 0.035, eyeY + 0.04, eyeZ + 0.19);
         headGroup.add(eyeball, iris, pupil, glint);
 
-        if (isVillain) {
+        if (isVillain || isCaiman) {
           const brow = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.055, 0.08), matBlack);
           brow.position.set(ex, eyeY + 0.16, eyeZ + 0.12);
-          brow.rotation.z = ex < 0 ? -0.32 : 0.32;
+          brow.rotation.z = ex < 0 ? -0.28 : 0.28;
           headGroup.add(brow);
         }
       });
 
-      // =========================================================
-      // ACCESORIOS Y TRAJES 3D MEJORADOS (Nv. 1 a Nv. 8)
-      // =========================================================
       if (lvl === 1) {
         const capShell = new THREE.Mesh(new THREE.SphereGeometry(0.34, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.45), matWhite);
         capShell.position.set(0.08, 0.42, -0.05);
@@ -1193,7 +1505,6 @@
         bib.position.set(0, -0.18, 0.24);
         headGroup.add(capShell, bib);
       } else if (lvl === 2) {
-        // Nv. 2: Explorador con sombrero safari, pañuelo al cuello, mochila y brújula
         const hatGroup = new THREE.Group();
         hatGroup.position.y = 0.46;
         const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.76, 0.78, 0.05, 26), matBronze);
@@ -1211,57 +1522,36 @@
         bandana.position.set(0, -0.08, 0.04);
         charGroup.add(bandana);
 
-        [-0.32, 0.32].forEach(vx => {
-          const panel = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.62, 0.56), matLeather);
-          panel.position.set(vx, -0.44, 0.08);
-          charGroup.add(panel);
-        });
-        if (!isTurtle) {
-          const backpack = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.52, 0.28), matBronze);
-          backpack.position.set(0, -0.42, -0.48);
-          charGroup.add(backpack);
+        if (!isSnake) {
+          [-0.32, 0.32].forEach(vx => {
+            const panel = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.62, 0.56), matLeather);
+            panel.position.set(vx, -0.44, 0.08);
+            charGroup.add(panel);
+          });
         }
         const compass = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.05, 16), matGold);
         compass.rotation.x = Math.PI / 2;
-        compass.position.set(0.28, -0.52, 0.42);
+        compass.position.set(0.24, -0.35, 0.42);
         charGroup.add(compass);
       } else if (lvl === 3) {
-        // Nv. 3: Guardián del Manglar con hombreras de hoja/madera, gema ancestral y escudo rúnico
         const bezel = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.03, 8, 16), matGold);
         bezel.position.set(0, 0.38, 0.49);
         const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.12), new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.75 }));
         gem.position.set(0, 0.38, 0.51);
         headGroup.add(bezel, gem);
 
-        [-0.56, 0.56].forEach(px => {
-          const pauldron = new THREE.Mesh(new THREE.SphereGeometry(0.24, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.55), matBronze);
-          pauldron.position.set(px, -0.22, 0.04);
-          pauldron.rotation.z = px < 0 ? 0.45 : -0.45;
-          charGroup.add(pauldron);
-        });
-
-        const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.11, 20), matLeather);
-        belt.position.y = -0.62;
-        const beltBuckle = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.15, 0.12), matGold);
-        beltBuckle.position.set(0, -0.62, 0.52);
-        charGroup.add(belt, beltBuckle);
-
         const shieldGroup = new THREE.Group();
-        shieldGroup.position.set(0.26, -0.28, 0.22);
+        shieldGroup.position.set(0.26, -0.22, 0.24);
         const woodDisk = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.07, 20), matLeather);
         woodDisk.rotation.z = Math.PI / 2;
         const steelRim = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.04, 8, 22), matGold);
         steelRim.rotation.y = Math.PI / 2;
-        const runeRing = new THREE.Mesh(new THREE.TorusGeometry(0.25, 0.025, 8, 18), new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.7 }));
-        runeRing.rotation.y = Math.PI / 2;
-        runeRing.position.x = 0.035;
         const boss = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 10), matGold);
         boss.position.x = 0.04;
-        shieldGroup.add(woodDisk, steelRim, runeRing, boss);
+        shieldGroup.add(woodDisk, steelRim, boss);
         if (limbs.armR) limbs.armR.add(shieldGroup);
         limbs.shield = shieldGroup;
       } else if (lvl === 4) {
-        // Nv. 4: Rey del Pantano con corona joyada, cuello de armiño, capa real y cetro dorado
         const crownGroup = new THREE.Group();
         crownGroup.position.y = 0.52;
         const baseRing = new THREE.Mesh(new THREE.CylinderGeometry(0.37, 0.31, 0.22, 16), matGold);
@@ -1270,9 +1560,7 @@
           const ang = (i / 6) * Math.PI * 2;
           const spike = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.2, 6), matGold);
           spike.position.set(Math.cos(ang) * 0.32, 0.19, Math.sin(ang) * 0.32);
-          const jewel = new THREE.Mesh(new THREE.SphereGeometry(0.048, 8, 8), i % 2 === 0 ? matRed : new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x059669, emissiveIntensity: 0.5 }));
-          jewel.position.set(Math.cos(ang) * 0.35, 0.02, Math.sin(ang) * 0.35);
-          crownGroup.add(spike, jewel);
+          crownGroup.add(spike);
         }
         headGroup.add(crownGroup);
 
@@ -1286,7 +1574,7 @@
         charGroup.add(collar, cape);
 
         const scepter = new THREE.Group();
-        scepter.position.set(-0.24, -0.24, 0.22);
+        scepter.position.set(-0.24, -0.2, 0.24);
         scepter.rotation.x = 0.35;
         const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.72, 10), matGold);
         rod.position.y = 0.24;
@@ -1296,7 +1584,6 @@
         if (limbs.armL) limbs.armL.add(scepter);
         limbs.weapon = scepter;
       } else if (lvl === 5) {
-        // Nv. 5: Cyber Gamer con visor neón personalizado al color del personaje, hombreras LED y reactor dorsal
         const neonHex = isVillain ? 0xf43f5e : charId === "violeta" ? 0xe879f9 : 0x22d3ee;
         const neonMat = new THREE.MeshStandardMaterial({ color: neonHex, emissive: neonHex, emissiveIntensity: 0.85 });
 
@@ -1309,35 +1596,13 @@
         visorGlass.position.set(0, eyeY, eyeZ + 0.05);
         headGroup.add(visorFrame, visorGlass);
 
-        const headband = new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.055, 10, 24, Math.PI), neonMat);
-        headband.position.y = 0.16;
-        headGroup.add(headband);
-
-        [-0.62, 0.62].forEach(hx => {
-          const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.14, 16), matBlack);
-          cup.rotation.z = Math.PI / 2;
-          cup.position.set(hx, 0.14, 0);
-          const ledRing = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.028, 8, 16), neonMat);
-          ledRing.rotation.y = Math.PI / 2;
-          ledRing.position.set(hx + (hx < 0 ? -0.07 : 0.07), 0.14, 0);
-          headGroup.add(cup, ledRing);
-        });
-
-        const jacket = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.62, 0.68, 20), matBlack);
-        jacket.position.y = -0.45;
+        const jacket = new THREE.Mesh(new THREE.CylinderGeometry(isSnake ? 0.38 : 0.58, isSnake ? 0.46 : 0.62, 0.66, 20), matBlack);
+        jacket.position.y = isSnake ? -0.28 : -0.45;
         const neonBolt = new THREE.Mesh(new THREE.OctahedronGeometry(0.17), neonMat);
         neonBolt.scale.set(0.75, 1.35, 0.45);
-        neonBolt.position.set(0, -0.42, 0.58);
-        [-0.56, 0.56].forEach(sx => {
-          const cyberPad = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.18, 0.34), matBlack);
-          cyberPad.position.set(sx, -0.2, 0.04);
-          const cyberStrip = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.05, 0.36), neonMat);
-          cyberStrip.position.set(sx, -0.18, 0.04);
-          charGroup.add(cyberPad, cyberStrip);
-        });
+        neonBolt.position.set(0, isSnake ? -0.28 : -0.42, isSnake ? 0.42 : 0.58);
         charGroup.add(jacket, neonBolt);
       } else if (lvl === 6) {
-        // Nv. 6: Trooper Táctico con casco blindado, visor polarizado, hombreras y bláster táctico
         const trooperAccent = isVillain ? matRed : new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.3 });
         const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.65, 24, 20), matWhite);
         helmet.scale.set(1.06, 0.98, 1.08);
@@ -1345,32 +1610,23 @@
         crestStripe.position.set(0, 0.46, 0);
         const goggles = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.2, 0.26), matBlack);
         goggles.position.set(0, 0.1, 0.54);
-        const breather = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 0.22, 12), matBlack);
-        breather.rotation.x = Math.PI / 2;
-        breather.position.set(0, -0.18, 0.56);
-        headGroup.add(helmet, crestStripe, goggles, breather);
+        headGroup.add(helmet, crestStripe, goggles);
 
-        const armor = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.56, 0.66, 20), matWhite);
-        armor.position.y = -0.45;
-        const chestPlate = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.36, 0.2), trooperAccent);
-        chestPlate.position.set(0, -0.36, 0.52);
-        const utilityBelt = new THREE.Mesh(new THREE.CylinderGeometry(0.59, 0.59, 0.12, 20), matBlack);
-        utilityBelt.position.y = -0.66;
-        charGroup.add(armor, chestPlate, utilityBelt);
+        const armor = new THREE.Mesh(new THREE.CylinderGeometry(isSnake ? 0.38 : 0.58, isSnake ? 0.44 : 0.56, 0.64, 20), matWhite);
+        armor.position.y = isSnake ? -0.28 : -0.45;
+        const chestPlate = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.32, 0.2), trooperAccent);
+        chestPlate.position.set(0, isSnake ? -0.26 : -0.36, isSnake ? 0.36 : 0.52);
+        charGroup.add(armor, chestPlate);
 
         const blaster = new THREE.Group();
-        blaster.position.set(-0.24, -0.26, 0.26);
+        blaster.position.set(-0.22, -0.22, 0.28);
         const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.055, 0.55, 12), matBlack);
         barrel.rotation.x = Math.PI / 2;
         barrel.position.z = 0.22;
-        const scope = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.22, 10), trooperAccent);
-        scope.rotation.x = Math.PI / 2;
-        scope.position.set(0, 0.07, 0.16);
-        blaster.add(barrel, scope);
+        blaster.add(barrel);
         if (limbs.armL) limbs.armL.add(blaster);
         limbs.weapon = blaster;
       } else if (lvl === 7) {
-        // Nv. 7: Agente Smoking de Gala con sombrero de copa, monóculo dorado, rosa en la solapa y bastón dorado
         const hatBrim = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 0.05, 24), matBlack);
         hatBrim.position.y = 0.45;
         const hatTop = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.34, 0.48, 22), matBlack);
@@ -1383,23 +1639,18 @@
         monocle.position.set(eyeX, eyeY, eyeZ + 0.16);
         headGroup.add(monocle);
 
-        const suit = new THREE.Mesh(new THREE.CylinderGeometry(0.57, 0.6, 0.68, 20), matBlack);
-        suit.position.y = -0.45;
-        const shirt = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.55, 4), matWhite);
-        shirt.rotation.x = Math.PI;
-        shirt.position.set(0, -0.36, 0.48);
+        const suit = new THREE.Mesh(new THREE.CylinderGeometry(isSnake ? 0.38 : 0.57, isSnake ? 0.44 : 0.6, 0.66, 20), matBlack);
+        suit.position.y = isSnake ? -0.28 : -0.45;
         const bowL = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.16, 6), matRed);
         bowL.rotation.z = -Math.PI / 2;
-        bowL.position.set(-0.09, -0.14, 0.55);
+        bowL.position.set(-0.09, -0.1, isSnake ? 0.38 : 0.55);
         const bowR = bowL.clone();
         bowR.rotation.z = Math.PI / 2;
         bowR.position.x = 0.09;
-        const rose = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 10), matRed);
-        rose.position.set(-0.24, -0.28, 0.52);
-        charGroup.add(suit, shirt, bowL, bowR, rose);
+        charGroup.add(suit, bowL, bowR);
 
         const cane = new THREE.Group();
-        cane.position.set(-0.24, -0.28, 0.24);
+        cane.position.set(-0.22, -0.22, 0.26);
         const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.022, 0.76, 10), matBlack);
         shaft.position.y = -0.24;
         const knob = new THREE.Mesh(new THREE.SphereGeometry(0.065, 12, 12), matGold);
@@ -1408,7 +1659,6 @@
         if (limbs.armL) limbs.armL.add(cane);
         limbs.weapon = cane;
       } else {
-        // Nv. 8: Gladiador Supremo con casco espartano de cresta emplumada, capa carmesí, espada y escudo
         const helm = new THREE.Mesh(new THREE.SphereGeometry(0.64, 22, 16, 0, Math.PI * 2, 0, Math.PI * 0.58), matBronze);
         helm.position.y = 0.06;
         const nasalGuard = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.28, 0.08), matBronze);
@@ -1419,18 +1669,16 @@
         crest.position.set(0, 0.63, -0.02);
         headGroup.add(helm, nasalGuard, crest);
 
-        const breastplate = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.55, 0.66, 20), matBronze);
-        breastplate.position.y = -0.45;
-        const romanBelt = new THREE.Mesh(new THREE.CylinderGeometry(0.57, 0.57, 0.12, 20), matLeather);
-        romanBelt.position.y = -0.66;
+        const breastplate = new THREE.Mesh(new THREE.CylinderGeometry(isSnake ? 0.38 : 0.58, isSnake ? 0.44 : 0.55, 0.64, 20), matBronze);
+        breastplate.position.y = isSnake ? -0.28 : -0.45;
         const gladCape = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.96, 0.06), matRed);
         gladCape.position.set(0, -0.5, -0.52);
         gladCape.rotation.x = 0.24;
         limbs.cape = gladCape;
-        charGroup.add(breastplate, romanBelt, gladCape);
+        charGroup.add(breastplate, gladCape);
 
         const shieldGroup = new THREE.Group();
-        shieldGroup.position.set(0.28, -0.28, 0.2);
+        shieldGroup.position.set(0.26, -0.22, 0.22);
         const shield = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.08, 22), matGold);
         shield.rotation.z = Math.PI / 2;
         const shieldCenter = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.09, 20), matRed);
@@ -1440,7 +1688,7 @@
         limbs.shield = shieldGroup;
 
         const swordGroup = new THREE.Group();
-        swordGroup.position.set(-0.26, -0.26, 0.24);
+        swordGroup.position.set(-0.24, -0.22, 0.26);
         swordGroup.rotation.x = 0.45;
         const hilt = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.22, 10), matGold);
         const guard = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.05, 0.08), matGold);
@@ -1455,7 +1703,6 @@
         limbs.weapon = swordGroup;
       }
 
-      // Aura de victoria dorada orbital (se activa durante celebraciones)
       const victoryAura = new THREE.Group();
       victoryAura.visible = false;
       const auraRing1 = new THREE.Mesh(
@@ -1487,7 +1734,6 @@
       return root;
     }
 
-    // Disparador de animaciones 3D ('attack', 'hurt', 'victory') con soporte para variante de ataque
     function trigger3DCharacterAnim(model, stateName, moveIndex = 0) {
       if (!model || !model.userData) return;
       model.userData.animState = stateName;
@@ -1495,19 +1741,17 @@
       model.userData.moveIndex = moveIndex;
     }
 
-    // Aplica movimiento procedural 3D según el estado de animación y tipo de ataque
     function step3DCharacterAnimation(model, nowMs, baseYaw = 0.28, baseX = 0, baseZ = 0) {
       if (!model || !model.userData) return;
       const { charGroup, limbs, victoryAura, animState, animStart, charId, moveIndex } = model.userData;
       const t = nowMs * 0.003;
       const elapsed = (nowMs - animStart) / 1000;
 
-      // Valores base en reposo
       charGroup.position.set(baseX, Math.sin(t * 1.3) * 0.045, baseZ);
       charGroup.rotation.set(0, 0, 0);
       charGroup.scale.set(1, 1, 1);
       model.rotation.y = baseYaw + Math.sin(t) * 0.12;
-      if (victoryAura) victoryAura.visible = (animState === "victory");
+      if (victoryAura) victoryAura.visible = (animState === "victory" || animState === "fifa_goal");
 
       if (limbs.armL) limbs.armL.rotation.set(Math.sin(t * 1.3) * 0.08, 0, 0);
       if (limbs.armR) limbs.armR.rotation.set(-Math.sin(t * 1.3) * 0.08, 0, 0);
@@ -1515,9 +1759,9 @@
       if (limbs.legR) limbs.legR.rotation.set(0, 0, 0);
       if (limbs.tail) limbs.tail.rotation.y = Math.sin(t * 2.2) * 0.24;
       if (limbs.head) limbs.head.rotation.set(0, 0, 0);
-      if (limbs.jaw) limbs.jaw.position.y = -0.25;
+      if (limbs.jaw) limbs.jaw.position.y = -0.24;
+      if (limbs.tongue) limbs.tongue.position.z = 0.72 + Math.sin(t * 6) * 0.06;
 
-      // Restaurar color emisivo si venía de daño
       charGroup.traverse(obj => {
         if (obj.isMesh && obj.material && obj.material.userData && obj.material.userData.hitFlash) {
           obj.material.emissive.setHex(obj.material.userData.origEmissive || 0x000000);
@@ -1525,34 +1769,44 @@
         }
       });
 
-      // 1. ANIMACIONES DE ATAQUE 3D DIFERENCIADAS POR MOVIMIENTO (0.85s)
-      if (animState === "attack") {
-        if (elapsed > 0.85) {
-          model.userData.animState = "idle";
-          return;
+      // FESTEJO ESTILO FIFA (Deslizamiento de rodillas con brazos abiertos y giro)
+      if (animState === "fifa_goal") {
+        if (victoryAura) {
+          victoryAura.visible = true;
+          victoryAura.rotation.y = elapsed * 4.5;
         }
+        const slideProgress = Math.min(1, elapsed / 0.75);
+        charGroup.position.z = baseZ - slideProgress * 1.15;
+        charGroup.position.y = -0.32 + Math.sin(elapsed * 12) * 0.03;
+        charGroup.rotation.x = -0.28;
+        if (limbs.legL) limbs.legL.rotation.x = 1.25;
+        if (limbs.legR) limbs.legR.rotation.x = 1.25;
+        if (limbs.armL) { limbs.armL.rotation.z = -2.25; limbs.armL.rotation.x = -0.4; }
+        if (limbs.armR) { limbs.armR.rotation.z = 2.25; limbs.armR.rotation.x = -0.4; }
+        if (limbs.head) limbs.head.rotation.x = -0.25;
+        if (limbs.jaw) limbs.jaw.position.y = -0.35;
+        return;
+      }
+
+      if (animState === "attack") {
+        if (elapsed > 0.85) { model.userData.animState = "idle"; return; }
         const p = elapsed / 0.85;
         const mIdx = moveIndex || 0;
 
         if (mIdx === 0) {
-          // RAYO EQUIVALENTE: Carga eléctrica con giro rápido y disparo frontal
           const pulse = Math.sin(p * Math.PI);
           charGroup.position.y = pulse * 0.42;
           model.rotation.y = baseYaw + p * Math.PI * 2;
           if (limbs.armL) limbs.armL.rotation.x = -1.7 * pulse;
           if (limbs.armR) limbs.armR.rotation.x = -1.7 * pulse;
-          if (limbs.jaw) limbs.jaw.position.y = -0.25 - 0.09 * pulse;
+          if (limbs.jaw) limbs.jaw.position.y = -0.24 - 0.09 * pulse;
         } else if (mIdx === 1) {
-          // GOLPE TRONCO: Salto alto con voltereta frontal y aplastamiento
           const arc = Math.sin(p * Math.PI);
           charGroup.position.y = arc * 0.95;
           charGroup.position.z = baseZ + Math.cos(baseYaw) * arc * 1.45;
           charGroup.position.x = baseX + Math.sin(baseYaw) * arc * 1.45;
           charGroup.rotation.x = p * Math.PI * 2;
-          if (limbs.legL) limbs.legL.rotation.x = -0.6 * arc;
-          if (limbs.legR) limbs.legR.rotation.x = 0.6 * arc;
         } else if (mIdx === 2) {
-          // CORTE CRUZADO: Embestida veloz en zigzag con tajo doble de brazos
           const lunge = Math.sin(p * Math.PI) * 1.75;
           charGroup.position.y = Math.sin(p * Math.PI) * 0.45;
           charGroup.position.z = baseZ + Math.cos(baseYaw) * lunge;
@@ -1561,7 +1815,6 @@
           if (limbs.armL) limbs.armL.rotation.x = 1.65 * Math.sin(p * Math.PI * 2);
           if (limbs.armR) limbs.armR.rotation.x = -1.65 * Math.sin(p * Math.PI * 2);
         } else {
-          // HIPER MULTIPLICACIÓN: Salto meteórico giratorio con impacto explosivo
           const arc = Math.sin(p * Math.PI);
           charGroup.position.y = arc * 1.15;
           charGroup.position.z = baseZ + Math.cos(baseYaw) * arc * 2.05;
@@ -1570,17 +1823,13 @@
           charGroup.rotation.x = arc * 0.45;
           if (limbs.armL) limbs.armL.rotation.x = -2.4 * arc;
           if (limbs.armR) limbs.armR.rotation.x = -2.4 * arc;
-          if (limbs.jaw) limbs.jaw.position.y = -0.25 - 0.11 * arc;
+          if (limbs.jaw) limbs.jaw.position.y = -0.24 - 0.11 * arc;
         }
         return;
       }
 
-      // 2. ANIMACIÓN DE DAÑO RECIBIDO (0.6s)
       if (animState === "hurt") {
-        if (elapsed > 0.6) {
-          model.userData.animState = "idle";
-          return;
-        }
+        if (elapsed > 0.6) { model.userData.animState = "idle"; return; }
         const p = elapsed / 0.6;
         const recoil = Math.sin(p * Math.PI);
         charGroup.position.z = baseZ - Math.cos(baseYaw) * recoil * 0.72;
@@ -1603,82 +1852,85 @@
         return;
       }
 
-      // 3. ANIMACIÓN DE VICTORIA INSPIRADA EN JUEGOS DE PELEA CLÁSICOS
+      // 10 BAILES DE VICTORIA ÚNICOS ESTILO FORTNITE
       if (animState === "victory") {
         if (victoryAura) {
           victoryAura.visible = true;
-          victoryAura.rotation.y = elapsed * 3.6;
+          victoryAura.rotation.y = elapsed * 3.8;
           victoryAura.position.y = Math.sin(elapsed * 5) * 0.14;
         }
-        const v = elapsed * 4.5;
+        const b = elapsed * 6.5;
 
         if (charId === "coco") {
-          // Estilo Ryu / Street Fighter: Uppercut Shoryuken ascendente + pose de brazo en alto
-          const phase = Math.min(1, elapsed / 0.65);
-          if (phase < 1) {
-            const arc = Math.sin(phase * Math.PI);
-            charGroup.position.y = arc * 1.15;
-            model.rotation.y = baseYaw + phase * Math.PI * 2;
-            if (limbs.armR) { limbs.armR.rotation.x = -2.85; limbs.armR.rotation.z = -0.25; }
-            if (limbs.legR) limbs.legR.rotation.x = -0.75 * arc;
-          } else {
-            charGroup.position.y = Math.abs(Math.sin(v * 0.7)) * 0.12;
-            model.rotation.y = baseYaw - 0.35;
-            if (limbs.armR) { limbs.armR.rotation.x = -2.75; limbs.armR.rotation.z = -0.2; }
-            if (limbs.armL) limbs.armL.rotation.x = -0.45;
-            if (limbs.jaw) limbs.jaw.position.y = -0.33;
-          }
-        } else if (charId === "trex" || charId === "villano") {
-          // Estilo Kazuya / Akuma: Golpe al suelo con onda de poder y pose cruzada imponente
-          const phase = Math.min(1, elapsed / 0.55);
-          if (phase < 1) {
-            charGroup.position.y = Math.sin(phase * Math.PI) * 0.85;
-            charGroup.rotation.x = Math.sin(phase * Math.PI) * 0.45;
-            if (limbs.armL) limbs.armL.rotation.x = -2.2 * Math.sin(phase * Math.PI);
-            if (limbs.armR) limbs.armR.rotation.x = -2.2 * Math.sin(phase * Math.PI);
-          } else {
-            model.rotation.y = baseYaw + (charId === "villano" ? Math.PI * 0.82 : -0.25);
-            charGroup.position.y = Math.abs(Math.sin(v * 0.6)) * 0.1;
-            if (limbs.armL) { limbs.armL.rotation.x = -1.15; limbs.armL.rotation.y = 0.65; }
-            if (limbs.armR) { limbs.armR.rotation.x = -1.15; limbs.armR.rotation.y = -0.65; }
-            if (limbs.jaw) limbs.jaw.position.y = -0.35;
-          }
-        } else if (charId === "rana" || charId === "sapo") {
-          // Estilo Chun-Li / Mario: Triple salto mortal con patadas giratorias y pose V de victoria
-          const flipTime = Math.min(1, elapsed / 0.85);
-          if (flipTime < 1) {
-            charGroup.position.y = Math.sin(flipTime * Math.PI) * 1.25;
-            charGroup.rotation.x = flipTime * Math.PI * 4;
-            if (limbs.legL) limbs.legL.rotation.x = Math.sin(flipTime * Math.PI * 6) * 0.9;
-            if (limbs.legR) limbs.legR.rotation.x = -Math.sin(flipTime * Math.PI * 6) * 0.9;
-          } else {
-            charGroup.position.y = Math.abs(Math.sin(v * 1.3)) * 0.35;
-            if (limbs.armL) limbs.armL.rotation.z = -2.35;
-            if (limbs.armR) limbs.armR.rotation.z = 2.35;
-            if (limbs.head) limbs.head.rotation.z = Math.sin(v * 1.3) * 0.18;
-          }
-        } else if (charId === "violeta" || charId === "mapache") {
-          // Estilo Terry Bogard / Kirby: Giro de sombrero / pirueta acrobática y saludo "¡OK!"
-          const spinTime = Math.min(1, elapsed / 0.75);
-          if (spinTime < 1) {
-            charGroup.position.y = Math.sin(spinTime * Math.PI) * 0.85;
-            model.rotation.y = baseYaw + spinTime * Math.PI * 4;
-            if (limbs.armL) limbs.armL.rotation.z = -1.5;
-            if (limbs.armR) limbs.armR.rotation.z = 1.5;
-          } else {
-            charGroup.position.y = Math.abs(Math.sin(v * 1.1)) * 0.25;
-            charGroup.rotation.z = Math.sin(v * 1.1) * 0.15;
-            if (limbs.armR) { limbs.armR.rotation.x = -2.45; limbs.armR.rotation.z = -0.45; }
-            if (limbs.armL) limbs.armL.rotation.z = -0.65;
-          }
+          // Baile "Take the L" / Salto rítmico con patadas alternadas y mano en la frente
+          charGroup.position.y = Math.abs(Math.sin(b)) * 0.34;
+          charGroup.rotation.z = Math.sin(b) * 0.14;
+          if (limbs.armR) { limbs.armR.rotation.x = -2.7; limbs.armR.rotation.z = -0.35; }
+          if (limbs.armL) { limbs.armL.rotation.z = -0.8 + Math.sin(b * 2) * 0.3; }
+          if (limbs.legL) limbs.legL.rotation.x = Math.max(0, Math.sin(b)) * 0.85;
+          if (limbs.legR) limbs.legR.rotation.x = Math.max(0, -Math.sin(b)) * 0.85;
+        } else if (charId === "caiman") {
+          // Baile "Electro Shuffle": Deslizamiento lateral con brazos cruzados y giro
+          charGroup.position.x = baseX + Math.sin(b * 0.7) * 0.42;
+          charGroup.position.y = Math.abs(Math.cos(b * 1.4)) * 0.25;
+          model.rotation.y = baseYaw + Math.sin(b * 0.7) * 0.55;
+          if (limbs.armL) { limbs.armL.rotation.x = -1.4; limbs.armL.rotation.y = 0.8 * Math.sin(b); }
+          if (limbs.armR) { limbs.armR.rotation.x = -1.4; limbs.armR.rotation.y = -0.8 * Math.sin(b); }
+        } else if (charId === "anaconda") {
+          // Baile "Snake Wave": Ondulación hipnótica en S con giros de 360 grados
+          charGroup.position.y = 0.18 + Math.sin(b) * 0.18;
+          charGroup.rotation.z = Math.sin(b * 1.2) * 0.28;
+          model.rotation.y = baseYaw + elapsed * 3.2;
+          if (limbs.tongue) limbs.tongue.position.z = 0.84 + Math.sin(b * 2) * 0.08;
+        } else if (charId === "violeta") {
+          // Baile "Star Power": Pirueta de estrella pop con saltitos y brazos en V
+          charGroup.position.y = Math.abs(Math.sin(b * 1.2)) * 0.38;
+          charGroup.rotation.z = Math.sin(b * 0.6) * 0.18;
+          if (limbs.armL) { limbs.armL.rotation.z = -2.2 + Math.sin(b) * 0.4; }
+          if (limbs.armR) { limbs.armR.rotation.z = 2.2 - Math.sin(b) * 0.4; }
+          if (limbs.head) limbs.head.rotation.z = Math.sin(b) * 0.22;
+        } else if (charId === "rana") {
+          // Baile "Floss" (El Hilo Dental): Balanceo rápido de cadera y brazos de lado a lado
+          const floss = Math.sin(b * 1.5);
+          charGroup.position.x = baseX + floss * 0.18;
+          charGroup.rotation.z = -floss * 0.16;
+          if (limbs.armL) { limbs.armL.rotation.z = -0.45 + floss * 0.85; limbs.armL.rotation.x = floss * 0.55; }
+          if (limbs.armR) { limbs.armR.rotation.z = 0.45 + floss * 0.85; limbs.armR.rotation.x = -floss * 0.55; }
+        } else if (charId === "sapo") {
+          // Baile "Orange Justice": Aplausos rítmicos con flexión de rodillas y bombeo de brazos
+          const pump = Math.abs(Math.sin(b * 1.2));
+          charGroup.position.y = pump * 0.28;
+          charGroup.scale.set(1 + pump * 0.08, 1 - pump * 0.08, 1 + pump * 0.08);
+          if (limbs.armL) { limbs.armL.rotation.x = -1.8 * pump; limbs.armL.rotation.z = -0.6; }
+          if (limbs.armR) { limbs.armR.rotation.x = -1.8 * pump; limbs.armR.rotation.z = 0.6; }
+        } else if (charId === "trex") {
+          // Baile "Dab Épico": Salto con pose Dab inclinada y rugido
+          const dabCycle = Math.sin(b * 0.7);
+          charGroup.position.y = Math.abs(Math.cos(b * 0.7)) * 0.35;
+          charGroup.rotation.z = dabCycle * 0.25;
+          if (limbs.armL) { limbs.armL.rotation.z = -2.4; limbs.armL.rotation.x = -0.5; }
+          if (limbs.armR) { limbs.armR.rotation.x = -1.3; limbs.armR.rotation.y = -0.9; }
+          if (limbs.jaw) limbs.jaw.position.y = -0.35;
+        } else if (charId === "tortuga") {
+          // Baile "Breakdance Spin": Giro sobre el caparazón con piernas al aire
+          charGroup.position.y = 0.25 + Math.abs(Math.sin(b)) * 0.2;
+          charGroup.rotation.x = Math.PI * 0.85;
+          model.rotation.y = baseYaw + elapsed * 6.5;
+          if (limbs.legL) limbs.legL.rotation.x = Math.sin(b * 2) * 0.6;
+          if (limbs.legR) limbs.legR.rotation.x = -Math.sin(b * 2) * 0.6;
+        } else if (charId === "mapache") {
+          // Baile "Smooth Moves / Moonwalk": Deslizamiento hacia atrás con giro de sombrero
+          charGroup.position.z = baseZ + Math.sin(b * 0.6) * 0.35;
+          charGroup.position.y = Math.abs(Math.sin(b * 1.2)) * 0.18;
+          if (limbs.armR) { limbs.armR.rotation.x = -2.5; limbs.armR.rotation.z = -0.3; }
+          if (limbs.legL) limbs.legL.rotation.x = Math.sin(b * 1.2) * 0.65;
+          if (limbs.legR) limbs.legR.rotation.x = -Math.sin(b * 1.2) * 0.65;
         } else {
-          // Estilo Captain Falcon / King Dedede: Pose heroica con giro y puño encendido al cielo
-          const phase = Math.min(1, elapsed / 0.65);
-          charGroup.position.y = phase < 1 ? Math.sin(phase * Math.PI) * 0.78 : Math.abs(Math.sin(v * 0.9)) * 0.18;
-          model.rotation.y = baseYaw + (phase < 1 ? phase * Math.PI * 2 : 0.28);
-          if (limbs.armR) { limbs.armR.rotation.x = -2.65; limbs.armR.rotation.z = -0.3; }
-          if (limbs.armL) { limbs.armL.rotation.x = 0.55; limbs.armL.rotation.z = -0.45; }
-          if (limbs.legL) limbs.legL.rotation.x = -0.25;
+          // Drako: Baile "Guitarra Eléctrica / Rock": Solo de guitarra aérea con saltos
+          charGroup.position.y = Math.abs(Math.sin(b * 1.1)) * 0.32;
+          charGroup.rotation.z = -0.22 + Math.sin(b) * 0.1;
+          if (limbs.armL) { limbs.armL.rotation.x = -1.3; limbs.armL.rotation.z = -0.8; }
+          if (limbs.armR) { limbs.armR.rotation.x = -0.9 + Math.sin(b * 3) * 0.45; limbs.armR.rotation.y = -0.6; }
         }
       }
     }
@@ -1692,7 +1944,7 @@
             if (vp.model && vp.model.userData.animState === "victory") {
               vp.model.userData.animState = "idle";
             }
-          }, 2600);
+          }, 3200);
         }
       }
     }
@@ -1757,22 +2009,23 @@
       }
     }
 
-    // Escena 3D compartida para Combate Pokémon Rojo Fuego (ambos combatientes en el pantano)
     function renderBattle3DStage(attacker, defender, animSpec = null) {
       const container = document.getElementById("battle3DStage");
       if (!container || typeof THREE === "undefined") return;
+      const arenaId = (gameState.battle && gameState.battle.arenaId) || gameState.selectedBattleArena || "swamp";
+      const arenaCfg = BATTLE_ARENAS.find(a => a.id === arenaId) || BATTLE_ARENAS[0];
 
       if (!battle3DState) {
         const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         const scene = new THREE.Scene();
-        scene.fog = new THREE.FogExp2(0x064e3b, 0.045);
+        scene.fog = new THREE.FogExp2(arenaCfg.fogHex, 0.042);
 
         const camera = new THREE.PerspectiveCamera(38, 16 / 9, 0.1, 50);
-        camera.position.set(0, 2.15, 6.2);
-        camera.lookAt(0, -0.25, -0.3);
+        camera.position.set(0, 2.25, 6.4);
+        camera.lookAt(0, -0.2, -0.4);
 
-        scene.add(new THREE.AmbientLight(0xffffff, 0.88));
+        scene.add(new THREE.AmbientLight(0xffffff, 0.9));
         const sun = new THREE.DirectionalLight(0xfef9c3, 1.15);
         sun.position.set(4, 7, 5);
         scene.add(sun);
@@ -1780,12 +2033,17 @@
         swampBounce.position.set(-4, 2, -4);
         scene.add(swampBounce);
 
-        const env = createSwampEnvironment3D("battle");
-        scene.add(env);
-
         container.innerHTML = "";
         container.appendChild(renderer.domElement);
-        battle3DState = { renderer, scene, camera, env, p1Model: null, p1Key: "", p2Model: null, p2Key: "", sparks: null, sparkStart: 0 };
+        battle3DState = { renderer, scene, camera, env: null, envArenaId: "", p1Model: null, p1Key: "", p2Model: null, p2Key: "", sparks: null, sparkStart: 0 };
+      }
+
+      if (battle3DState.envArenaId !== arenaId) {
+        if (battle3DState.env) battle3DState.scene.remove(battle3DState.env);
+        battle3DState.scene.fog = new THREE.FogExp2(arenaCfg.fogHex, 0.042);
+        battle3DState.env = createSwampEnvironment3D("battle", arenaId);
+        battle3DState.scene.add(battle3DState.env);
+        battle3DState.envArenaId = arenaId;
       }
 
       const p1Key = `${attacker.charId}_${attacker.level}`;
@@ -1813,7 +2071,7 @@
       }
 
       const w = container.clientWidth || 640;
-      const h = container.clientHeight || 320;
+      const h = container.clientHeight || 280;
       battle3DState.renderer.setSize(w, h, false);
       battle3DState.camera.aspect = w / h;
       battle3DState.camera.updateProjectionMatrix();
@@ -1850,10 +2108,399 @@
       battle3DState.sparkStart = performance.now();
     }
 
+    // =========================================================================
+    // MOTOR 3D DEL ESTADIO DE FÚTBOL PENALES (GRADAS PINTADAS + AFICIÓN + TROFEO)
+    // =========================================================================
+    function updateSoccer3DScoreboard() {
+      if (!soccer3DState || !gameState.soccer) return;
+      const s = gameState.soccer;
+      const drawBanner = (canvas, tex, teamObj) => {
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = teamObj.hex;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = teamObj.accent;
+        ctx.lineWidth = 10;
+        ctx.strokeRect(6, 6, canvas.width - 12, canvas.height - 12);
+        ctx.font = "bold 46px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(teamObj.emoji, canvas.width / 2, 56);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 18px Fredoka, sans-serif";
+        ctx.fillText(teamObj.short.toUpperCase(), canvas.width / 2, 92);
+        tex.needsUpdate = true;
+      };
+      drawBanner(soccer3DState.bannerLCanvas, soccer3DState.bannerLTex, s.p1.team);
+      drawBanner(soccer3DState.bannerRCanvas, soccer3DState.bannerRTex, s.p2.team);
+
+      const ctx = soccer3DState.sbCanvas.getContext("2d");
+      ctx.fillStyle = "#090d16";
+      ctx.fillRect(0, 0, 512, 160);
+      ctx.strokeStyle = "#facc15";
+      ctx.lineWidth = 8;
+      ctx.strokeRect(4, 4, 504, 152);
+
+      ctx.fillStyle = "#34d399";
+      ctx.font = "bold 22px Fredoka, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(`${s.p1.team.emoji} ${s.p1.team.short.toUpperCase()}`, 22, 46);
+
+      ctx.fillStyle = "#38bdf8";
+      ctx.textAlign = "right";
+      ctx.fillText(`${s.p2.team.short.toUpperCase()} ${s.p2.team.emoji}`, 490, 46);
+
+      ctx.fillStyle = "#facc15";
+      ctx.font = "bold 54px monospace";
+      ctx.textAlign = "center";
+      ctx.fillText(`${s.p1.goals}  -  ${s.p2.goals}`, 256, 108);
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "bold 18px sans-serif";
+      ctx.fillText(`COPA DEL PANTANO • META: 5 GOLES`, 256, 142);
+      soccer3DState.sbTexture.needsUpdate = true;
+    }
+
+    function renderSoccer3DField(shooterChar, keeperChar) {
+      const container = document.getElementById("soccer3DStage");
+      if (!container || typeof THREE === "undefined") return;
+
+      if (!soccer3DState) {
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x022c22, 0.032);
+
+        const camera = new THREE.PerspectiveCamera(42, 16 / 9, 0.1, 60);
+        camera.position.set(1.45, 2.25, 6.35);
+        camera.lookAt(0, -0.3, -1.6);
+
+        scene.add(new THREE.AmbientLight(0xffffff, 0.92));
+        const sun = new THREE.DirectionalLight(0xfef9c3, 1.15);
+        sun.position.set(4, 8, 5);
+        scene.add(sun);
+
+        // Césped del estadio del pantano con franjas profesionales
+        const pitch = new THREE.Mesh(
+          new THREE.PlaneGeometry(18, 16),
+          new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.72 })
+        );
+        pitch.rotation.x = -Math.PI / 2;
+        pitch.position.y = -1.2;
+        scene.add(pitch);
+
+        for (let stIdx = -3; stIdx <= 3; stIdx += 2) {
+          const stripe = new THREE.Mesh(
+            new THREE.PlaneGeometry(18, 1.8),
+            new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.74 })
+          );
+          stripe.rotation.x = -Math.PI / 2;
+          stripe.position.set(0, -1.196, stIdx * 1.8);
+          scene.add(stripe);
+        }
+
+        // Árboles del pantano rodeando el estadio
+        const matStadiumBark = new THREE.MeshStandardMaterial({ color: 0x5c3a21, roughness: 0.85 });
+        const matStadiumLeaf = new THREE.MeshStandardMaterial({ color: 0x14532d, roughness: 0.65 });
+        [[-6.8, -5.8], [6.8, -5.8], [-7.4, -1.5], [7.4, -1.5], [-6.6, 2.4], [6.6, 2.4]].forEach(([tx, tz]) => {
+          const tr = new THREE.Group();
+          tr.position.set(tx, -1.2, tz);
+          const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.28, 2.6, 8), matStadiumBark);
+          trunk.position.y = 1.3;
+          const top = new THREE.Mesh(new THREE.ConeGeometry(1.15, 2.2, 8), matStadiumLeaf);
+          top.position.y = 2.9;
+          tr.add(trunk, top);
+          scene.add(tr);
+        });
+
+        // Líneas blancas del área y punto penal
+        const lineMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+        const goalLine = new THREE.Mesh(new THREE.PlaneGeometry(8.2, 0.1), lineMat);
+        goalLine.rotation.x = -Math.PI / 2;
+        goalLine.position.set(0, -1.19, -3.5);
+        const penSpot = new THREE.Mesh(new THREE.CircleGeometry(0.16, 16), lineMat);
+        penSpot.rotation.x = -Math.PI / 2;
+        penSpot.position.set(0, -1.19, 1.5);
+        scene.add(goalLine, penSpot);
+
+        // Portería 3D con red
+        const postMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.4, roughness: 0.25 });
+        const goalGrp = new THREE.Group();
+        goalGrp.position.set(0, -1.2, -3.5);
+        const postL = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 2.3, 12), postMat);
+        postL.position.set(-2.2, 1.15, 0);
+        const postR = postL.clone();
+        postR.position.x = 2.2;
+        const crossbar = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 4.58, 12), postMat);
+        crossbar.rotation.z = Math.PI / 2;
+        crossbar.position.set(0, 2.3, 0);
+        const net = new THREE.Mesh(
+          new THREE.BoxGeometry(4.36, 2.26, 1.1),
+          new THREE.MeshBasicMaterial({ color: 0xe2e8f0, wireframe: true, transparent: true, opacity: 0.35 })
+        );
+        net.position.set(0, 1.13, -0.55);
+        goalGrp.add(postL, postR, crossbar, net);
+        scene.add(goalGrp);
+
+        // Marcador electrónico gigante y estandartes laterales de los equipos
+        const sbCanvas = document.createElement("canvas");
+        sbCanvas.width = 512; sbCanvas.height = 160;
+        const sbTexture = new THREE.CanvasTexture(sbCanvas);
+        const sbMesh = new THREE.Mesh(new THREE.PlaneGeometry(3.8, 1.2), new THREE.MeshBasicMaterial({ map: sbTexture }));
+        sbMesh.position.set(0, 2.75, -4.4);
+        scene.add(sbMesh);
+
+        const bannerLCanvas = document.createElement("canvas");
+        bannerLCanvas.width = 160; bannerLCanvas.height = 120;
+        const bannerLTex = new THREE.CanvasTexture(bannerLCanvas);
+        const bannerL = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.1), new THREE.MeshBasicMaterial({ map: bannerLTex }));
+        bannerL.position.set(-3.4, 2.2, -4.2);
+
+        const bannerRCanvas = document.createElement("canvas");
+        bannerRCanvas.width = 160; bannerRCanvas.height = 120;
+        const bannerRTex = new THREE.CanvasTexture(bannerRCanvas);
+        const bannerR = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.1), new THREE.MeshBasicMaterial({ map: bannerRTex }));
+        bannerR.position.set(3.4, 2.2, -4.2);
+        scene.add(bannerL, bannerR);
+
+        // GRADAS PINTADAS CON LOS COLORES DE LOS EQUIPOS Y AFICIÓN CON PLAYERAS + ESCUDO
+        const crowdFans = [];
+        const sInit = gameState.soccer;
+        const teamPalette = [
+          sInit ? sInit.p1.team : SOCCER_TEAMS[0],
+          sInit ? sInit.p2.team : SOCCER_TEAMS[1]
+        ];
+
+        const makeJerseyTexture = (teamObj) => {
+          const c = document.createElement("canvas");
+          c.width = 128; c.height = 128;
+          const ctx = c.getContext("2d");
+          ctx.fillStyle = teamObj.hex;
+          ctx.fillRect(0, 0, 128, 128);
+          ctx.fillStyle = teamObj.accent;
+          ctx.fillRect(0, 18, 128, 14);
+          ctx.fillRect(0, 96, 128, 14);
+          ctx.beginPath();
+          ctx.arc(64, 64, 30, 0, Math.PI * 2);
+          ctx.fillStyle = "#0f172a";
+          ctx.fill();
+          ctx.lineWidth = 5;
+          ctx.strokeStyle = "#facc15";
+          ctx.stroke();
+          ctx.font = "36px sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(teamObj.emoji, 64, 66);
+          return new THREE.CanvasTexture(c);
+        };
+
+        const jerseyMats = [
+          new THREE.MeshStandardMaterial({ map: makeJerseyTexture(teamPalette[0]), roughness: 0.45 }),
+          new THREE.MeshStandardMaterial({ map: makeJerseyTexture(teamPalette[1]), roughness: 0.45 })
+        ];
+
+        const swampSpecies = [
+          { skin: 0x4ade80, eye: 0xffffff, type: "frog" },
+          { skin: 0x15803d, eye: 0xfef08a, type: "croc" },
+          { skin: 0x2dd4bf, eye: 0xffffff, type: "turtle" },
+          { skin: 0x94a3b8, eye: 0x0f172a, type: "raccoon" },
+          { skin: 0xfbbf24, eye: 0xffffff, type: "toad" },
+          { skin: 0xa3a322, eye: 0xfef08a, type: "snake" }
+        ];
+
+        const standLayouts = [
+          { pos: [-2.45, -1.2, -5.2], rotY: 0, width: 4.5, teamIdx: 0 },
+          { pos: [2.45, -1.2, -5.2], rotY: 0, width: 4.5, teamIdx: 1 },
+          { pos: [-5.4, -1.2, -1.8], rotY: Math.PI * 0.36, width: 6.4, teamIdx: 0 },
+          { pos: [5.4, -1.2, -1.8], rotY: -Math.PI * 0.36, width: 6.4, teamIdx: 1 }
+        ];
+
+        standLayouts.forEach((st, sIdx) => {
+          const tIdx = st.teamIdx;
+          const pal = teamPalette[tIdx];
+          const matStandPainted = new THREE.MeshStandardMaterial({ color: pal.num, roughness: 0.65 });
+          const matRailPainted = new THREE.MeshStandardMaterial({ color: pal.trim, roughness: 0.32 });
+
+          const standGrp = new THREE.Group();
+          standGrp.position.set(...st.pos);
+          standGrp.rotation.y = st.rotY;
+
+          for (let row = 0; row < 3; row++) {
+            const bench = new THREE.Mesh(new THREE.BoxGeometry(st.width, 0.38, 0.65), row % 2 === 0 ? matStandPainted : new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7 }));
+            bench.position.set(0, 0.2 + row * 0.38, -row * 0.55);
+            const rail = new THREE.Mesh(new THREE.BoxGeometry(st.width, 0.07, 0.08), matRailPainted);
+            rail.position.set(0, 0.42 + row * 0.38, -row * 0.55 + 0.3);
+            standGrp.add(bench, rail);
+
+            const fansCount = Math.floor(st.width / 0.64);
+            for (let f = 0; f < fansCount; f++) {
+              const fan = new THREE.Group();
+              const sp = swampSpecies[(f + row + sIdx) % swampSpecies.length];
+              const fx = -st.width * 0.43 + f * 0.64;
+              const fy = 0.52 + row * 0.38;
+              const fz = -row * 0.55;
+              fan.position.set(fx, fy, fz);
+
+              const jersey = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.26, 12), jerseyMats[tIdx]);
+              jersey.rotation.y = -Math.PI / 2;
+              fan.add(jersey);
+
+              const matSkin = new THREE.MeshStandardMaterial({ color: sp.skin, roughness: 0.42 });
+              const head = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 10), matSkin);
+              head.position.y = 0.22;
+              fan.add(head);
+
+              if (sp.type === "croc") {
+                const snout = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.07, 0.18), matSkin);
+                snout.position.set(0, 0.2, 0.14);
+                fan.add(snout);
+              } else if (sp.type === "raccoon") {
+                const mask = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.06, 0.08), new THREE.MeshBasicMaterial({ color: 0x0f172a }));
+                mask.position.set(0, 0.24, 0.11);
+                [-0.09, 0.09].forEach(ex => {
+                  const ear = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.09, 6), matSkin);
+                  ear.position.set(ex, 0.35, 0);
+                  fan.add(ear);
+                });
+                fan.add(mask);
+              } else if (sp.type === "turtle") {
+                const shell = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), new THREE.MeshStandardMaterial({ color: 0x78350f }));
+                shell.position.set(0, 0.02, -0.09);
+                fan.add(shell);
+              }
+
+              [-0.06, 0.06].forEach(ex => {
+                const eye = new THREE.Mesh(new THREE.SphereGeometry(0.036, 6, 6), new THREE.MeshBasicMaterial({ color: sp.eye }));
+                eye.position.set(ex, sp.type === "frog" || sp.type === "toad" ? 0.32 : 0.25, 0.11);
+                fan.add(eye);
+              });
+
+              if ((f + row) % 2 === 0) {
+                const flag = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.14, 0.02), new THREE.MeshBasicMaterial({ color: pal.trim }));
+                flag.position.set(0.2, 0.36, 0.05);
+                fan.add(flag);
+              }
+
+              fan.userData = { baseY: fy, phase: f * 0.85 + row * 1.2 + sIdx, teamIdx: tIdx, head };
+              standGrp.add(fan);
+              crowdFans.push(fan);
+            }
+          }
+          scene.add(standGrp);
+        });
+
+        // Balón 3D con textura de pentágonos, sombra y aro luminoso
+        const ballCanvas = document.createElement("canvas");
+        ballCanvas.width = 256; ballCanvas.height = 128;
+        const bCtx = ballCanvas.getContext("2d");
+        bCtx.fillStyle = "#ffffff";
+        bCtx.fillRect(0, 0, 256, 128);
+        bCtx.fillStyle = "#0f172a";
+        for (let bx = 16; bx < 256; bx += 42) {
+          for (let by = 18; by < 128; by += 42) {
+            bCtx.beginPath();
+            bCtx.arc(bx + (by % 84 === 18 ? 0 : 21), by, 12, 0, Math.PI * 2);
+            bCtx.fill();
+          }
+        }
+        const ball = new THREE.Mesh(
+          new THREE.SphereGeometry(0.28, 22, 18),
+          new THREE.MeshStandardMaterial({ map: new THREE.CanvasTexture(ballCanvas), roughness: 0.3 })
+        );
+        ball.position.set(0, -0.92, 1.5);
+
+        const ballShadow = new THREE.Mesh(
+          new THREE.CircleGeometry(0.32, 16),
+          new THREE.MeshBasicMaterial({ color: 0x022c22, transparent: true, opacity: 0.6 })
+        );
+        ballShadow.rotation.x = -Math.PI / 2;
+        ballShadow.position.set(0, -1.18, 1.5);
+
+        const ballRing = new THREE.Mesh(
+          new THREE.RingGeometry(0.32, 0.44, 24),
+          new THREE.MeshBasicMaterial({ color: 0xfacc15, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
+        );
+        ballRing.rotation.x = -Math.PI / 2;
+        ballRing.position.set(0, -1.17, 1.5);
+        scene.add(ball, ballShadow, ballRing);
+
+        // Trofeo Dorado 3D de la Copa del Pantano
+        const trophy = new THREE.Group();
+        trophy.position.set(0, -0.4, 1.2);
+        trophy.visible = false;
+        const matGoldTrophy = new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xd97706, emissiveIntensity: 0.35, metalness: 0.85, roughness: 0.2 });
+        const tBase = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.4, 0.22, 18), new THREE.MeshStandardMaterial({ color: 0x1e293b }));
+        tBase.position.y = -0.68;
+        const tStem = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.16, 0.45, 16), matGoldTrophy);
+        tStem.position.y = -0.35;
+        const tCup = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.16, 0.65, 20), matGoldTrophy);
+        tCup.position.y = 0.18;
+        trophy.add(tBase, tStem, tCup);
+        scene.add(trophy);
+
+        container.innerHTML = "";
+        container.appendChild(renderer.domElement);
+        soccer3DState = {
+          renderer, scene, camera, sbCanvas, sbTexture, bannerLCanvas, bannerLTex, bannerRCanvas, bannerRTex,
+          trophy, championTeamGroup: null, confetti: null, crowdFans, cheerUntil: 0, happyTeamIdx: -1,
+          trophyMode: false, shooterModel: null, shooterKey: "", keeperModel: null, keeperKey: "",
+          ball, ballShadow, ballRing, shotAnimStart: 0, diveDir: 0, hitPost: false,
+          ballTargetX: 0, ballTargetY: 0.25, ballTargetZ: -3.5
+        };
+      }
+
+      // Reiniciar posición del balón y modelos para el nuevo disparo
+      soccer3DState.shotAnimStart = 0;
+      soccer3DState.trophyMode = false;
+      soccer3DState.trophy.visible = false;
+      if (soccer3DState.championTeamGroup) {
+        soccer3DState.scene.remove(soccer3DState.championTeamGroup);
+        soccer3DState.championTeamGroup = null;
+      }
+      soccer3DState.ball.position.set(0, -0.92, 1.5);
+      soccer3DState.ballShadow.position.set(0, -1.18, 1.5);
+      soccer3DState.ballRing.position.set(0, -1.17, 1.5);
+      soccer3DState.ballRing.visible = true;
+
+      const sKey = `${shooterChar}_5`;
+      if (soccer3DState.shooterKey !== sKey) {
+        if (soccer3DState.shooterModel) soccer3DState.scene.remove(soccer3DState.shooterModel);
+        soccer3DState.shooterModel = build3DCharacterGroup(shooterChar, 5, true);
+        soccer3DState.scene.add(soccer3DState.shooterModel);
+        soccer3DState.shooterKey = sKey;
+      }
+      soccer3DState.shooterModel.visible = true;
+      soccer3DState.shooterModel.position.set(0, -0.25, 2.85);
+      soccer3DState.shooterModel.scale.setScalar(0.82);
+
+      const kKey = `${keeperChar}_6`;
+      if (soccer3DState.keeperKey !== kKey) {
+        if (soccer3DState.keeperModel) soccer3DState.scene.remove(soccer3DState.keeperModel);
+        soccer3DState.keeperModel = build3DCharacterGroup(keeperChar, 6, true);
+        soccer3DState.scene.add(soccer3DState.keeperModel);
+        soccer3DState.keeperKey = kKey;
+      }
+      soccer3DState.keeperModel.visible = true;
+      soccer3DState.keeperModel.position.set(0, -0.25, -3.1);
+      soccer3DState.keeperModel.scale.setScalar(0.84);
+
+      updateSoccer3DScoreboard();
+
+      const w = container.clientWidth || 640;
+      const h = container.clientHeight || 240;
+      soccer3DState.renderer.setSize(w, h, false);
+      soccer3DState.camera.aspect = w / h;
+      soccer3DState.camera.updateProjectionMatrix();
+      soccer3DState.renderer.render(soccer3DState.scene, soccer3DState.camera);
+
+      if (!threeAnimStarted) {
+        threeAnimStarted = true;
+        requestAnimationFrame(animateAll3DViewports);
+      }
+    }
+
     function animateAll3DViewports(time) {
       const t = time * 0.0025;
 
-      // 1. Actualizar miniaturas y vistas previas 3D
+      // 1. Miniaturas y Vista Previa 3D
       threeViewports.forEach((vp, container) => {
         if (!document.body.contains(container)) {
           vp.renderer.dispose();
@@ -1883,7 +2530,7 @@
         vp.renderer.render(vp.scene, vp.camera);
       });
 
-      // 2. Actualizar escenario 3D de Combate Rojo Fuego
+      // 2. Arena de Combate Rojo Fuego 3D
       const battleScreen = document.getElementById("screenBattle");
       if (battle3DState && battleScreen && !battleScreen.classList.contains("hidden")) {
         const container = document.getElementById("battle3DStage");
@@ -1895,12 +2542,8 @@
           battle3DState.camera.updateProjectionMatrix();
         }
         updateSwampEnvironment3D(battle3DState.env, t);
-        if (battle3DState.p1Model) {
-          step3DCharacterAnimation(battle3DState.p1Model, time, 2.35);
-        }
-        if (battle3DState.p2Model) {
-          step3DCharacterAnimation(battle3DState.p2Model, time, -0.52);
-        }
+        if (battle3DState.p1Model) step3DCharacterAnimation(battle3DState.p1Model, time, 2.35);
+        if (battle3DState.p2Model) step3DCharacterAnimation(battle3DState.p2Model, time, -0.52);
         if (battle3DState.sparks) {
           const age = (time - battle3DState.sparkStart) / 1000;
           if (age > 0.65) {
@@ -1921,6 +2564,147 @@
         battle3DState.renderer.render(battle3DState.scene, battle3DState.camera);
       }
 
+      // 3. Estadio de Fútbol Penales 3D
+      const soccerScreen = document.getElementById("screenSoccer");
+      if (soccer3DState && soccerScreen && !soccerScreen.classList.contains("hidden")) {
+        const container = document.getElementById("soccer3DStage");
+        const w = container.clientWidth;
+        const h = container.clientHeight;
+        if (w > 0 && h > 0) {
+          soccer3DState.renderer.setSize(w, h, false);
+          soccer3DState.camera.aspect = w / h;
+          soccer3DState.camera.updateProjectionMatrix();
+        }
+
+        // Reacción de la afición en las gradas pintadas
+        if (soccer3DState.crowdFans && soccer3DState.crowdFans.length) {
+          const isReacting = soccer3DState.cheerUntil && time < soccer3DState.cheerUntil;
+          const happyTeam = soccer3DState.happyTeamIdx;
+
+          soccer3DState.crowdFans.forEach(fan => {
+            const teamIdx = fan.userData.teamIdx;
+            if (isReacting) {
+              if (happyTeam === teamIdx) {
+                fan.position.y = fan.userData.baseY + Math.abs(Math.sin(t * 10.5 + fan.userData.phase)) * 0.36;
+                fan.rotation.z = Math.sin(t * 11 + fan.userData.phase) * 0.26;
+                fan.rotation.x = 0;
+                if (fan.userData.head) fan.userData.head.rotation.x = -0.15;
+              } else {
+                fan.position.y = fan.userData.baseY - 0.08;
+                fan.rotation.z = Math.sin(t * 2.2 + fan.userData.phase) * 0.06;
+                fan.rotation.x = 0.36;
+                if (fan.userData.head) fan.userData.head.rotation.x = 0.28;
+              }
+            } else {
+              fan.position.y = fan.userData.baseY + Math.abs(Math.sin(t * 4.2 + fan.userData.phase)) * 0.13;
+              fan.rotation.z = Math.sin(t * 5.0 + fan.userData.phase) * 0.11;
+              fan.rotation.x = 0;
+              if (fan.userData.head) fan.userData.head.rotation.x = 0;
+            }
+          });
+        }
+
+        if (soccer3DState.trophyMode) {
+          // Celebración grupal del equipo campeón con el Trofeo
+          soccer3DState.trophy.visible = true;
+          soccer3DState.trophy.rotation.y = t * 2.4;
+          soccer3DState.trophy.position.y = -0.25 + Math.sin(t * 4) * 0.12;
+          soccer3DState.camera.position.lerp(new THREE.Vector3(0, 1.95, 5.8), 0.08);
+          soccer3DState.camera.lookAt(0, -0.35, 1.2);
+          if (soccer3DState.championTeamGroup) {
+            soccer3DState.championTeamGroup.children.forEach((m, idx) => {
+              step3DCharacterAnimation(m, time, idx === 0 ? -0.35 : idx === 2 ? 0.35 : 0);
+            });
+          }
+          if (soccer3DState.confetti) {
+            const posAttr = soccer3DState.confetti.geometry.attributes.position;
+            for (let i = 0; i < posAttr.count; i++) {
+              posAttr.array[i * 3 + 1] -= 0.03;
+              if (posAttr.array[i * 3 + 1] < -1.1) posAttr.array[i * 3 + 1] = 2.6;
+            }
+            posAttr.needsUpdate = true;
+          }
+        } else {
+          // Animación de carrera, patada, vuelo del balón y lance del portero
+          const shooter = soccer3DState.shooterModel;
+          const keeper = soccer3DState.keeperModel;
+          const ball = soccer3DState.ball;
+          const shadow = soccer3DState.ballShadow;
+          const ring = soccer3DState.ballRing;
+
+          if (soccer3DState.shotAnimStart > 0) {
+            const elapsed = (time - soccer3DState.shotAnimStart) / 1000;
+            const runUpDur = 0.55;
+
+            if (elapsed < runUpDur) {
+              // Fase 1: Carrera de impulso y patada
+              const rp = elapsed / runUpDur;
+              if (shooter) {
+                shooter.position.z = 2.85 - rp * 1.15;
+                step3DCharacterAnimation(shooter, time, Math.PI);
+                if (shooter.userData.limbs.legR) {
+                  shooter.userData.limbs.legR.rotation.x = rp < 0.7 ? -0.85 : 1.35;
+                }
+              }
+              if (keeper) step3DCharacterAnimation(keeper, time, 0);
+              soccer3DState.camera.position.lerp(new THREE.Vector3(1.1, 2.05, 5.75), 0.12);
+              soccer3DState.camera.lookAt(0, -0.3, -1.2);
+            } else {
+              // Fase 2: Vuelo del balón y lance del arquero
+              const flightT = Math.min(1, (elapsed - runUpDur) / 0.65);
+              ring.visible = false;
+
+              if (shooter) step3DCharacterAnimation(shooter, time, Math.PI);
+
+              let bx = soccer3DState.ballTargetX * flightT;
+              let by = -0.92 + Math.sin(flightT * Math.PI) * 0.85 + (soccer3DState.ballTargetY + 0.92) * flightT;
+              let bz = 1.5 + (soccer3DState.ballTargetZ - 1.5) * flightT;
+
+              // Rebote en el poste si falló el tirador
+              if (soccer3DState.hitPost && elapsed > runUpDur + 0.65) {
+                const postAge = Math.min(1, (elapsed - runUpDur - 0.65) / 0.65);
+                bx = soccer3DState.ballTargetX + (soccer3DState.ballTargetX > 0 ? 1.1 : -1.1) * postAge;
+                by = Math.max(-0.92, soccer3DState.ballTargetY - postAge * 1.1);
+                bz = soccer3DState.ballTargetZ + postAge * 1.6;
+              }
+
+              ball.position.set(bx, by, bz);
+              ball.rotation.x -= 0.25;
+              shadow.position.set(bx, -1.18, bz);
+
+              if (keeper) {
+                const diveP = Math.min(1, flightT * 1.15);
+                keeper.position.x = soccer3DState.diveDir * 1.45 * diveP;
+                keeper.position.y = -0.25 + Math.sin(diveP * Math.PI) * 0.45;
+                keeper.rotation.z = -soccer3DState.diveDir * 1.15 * diveP;
+              }
+
+              // Seguimiento de cámara hacia la celebración
+              if (elapsed > 1.35) {
+                soccer3DState.camera.position.lerp(new THREE.Vector3(0.45, 1.65, 3.85), 0.08);
+                soccer3DState.camera.lookAt(0, -0.45, 1.3);
+              } else {
+                soccer3DState.camera.position.lerp(new THREE.Vector3(0.3, 1.9, 4.9), 0.08);
+                soccer3DState.camera.lookAt(0, -0.2, -2.5);
+              }
+            }
+          } else {
+            // En espera antes de patear
+            ring.scale.setScalar(1 + Math.sin(t * 4) * 0.12);
+            if (shooter) step3DCharacterAnimation(shooter, time, Math.PI);
+            if (keeper) {
+              keeper.position.x = Math.sin(t * 2.5) * 0.35;
+              keeper.rotation.z = 0;
+              step3DCharacterAnimation(keeper, time, 0);
+            }
+            soccer3DState.camera.position.lerp(new THREE.Vector3(1.45, 2.25, 6.35), 0.1);
+            soccer3DState.camera.lookAt(0, -0.3, -1.6);
+          }
+        }
+
+        soccer3DState.renderer.render(soccer3DState.scene, soccer3DState.camera);
+      }
+
       requestAnimationFrame(animateAll3DViewports);
     }
 
@@ -1939,17 +2723,18 @@
       `<div class="w-full h-full char-3d-host" data-3d-char="${charId}" data-3d-lvl="${stageLevel}" data-3d-yaw="${yaw}" data-3d-interactive="${interactive ? 1 : 0}" data-3d-anim="${animState}"></div>`;
 
     // =========================================================================
-    // AUDIO, FRACCIONES Y PREGUNTAS
+    // ESTADO GLOBAL, PAUSA Y PREGUNTAS
     // =========================================================================
     const gameState = {
       mode: "solo",
       difficulty: "normal",
-      friendCount: 2,
-      friendChars: ["coco", "villano", "mapache", "violeta"],
-      friendLevels: [1, 5, 7, 8],
-      battleCount: 2,
-      battleChars: ["coco", "villano", "mapache", "trex", "tortuga", "violeta", "rana", "sapo"],
-      battleLevels: [5, 8, 7, 6, 4, 5, 3, 6],
+      isPaused: false,
+      friendChars: ["coco", "anaconda"],
+      friendLevels: [1, 5],
+      selectedBattleArena: "colosseum",
+      battleChars: ["coco", "anaconda"],
+      battleLevels: [5, 7],
+      soccerTeams: ["crocs", "fangos"],
       selectedSoloChar: "coco",
       selectedSoloLevel: 5,
       previewChar: "coco",
@@ -1965,6 +2750,7 @@
       soundEnabled: true,
       helpersUsed: { hint: false, time: false, fifty: false },
       battle: null,
+      soccer: null,
       awsEndpoint: (() => { try { return localStorage.getItem("coco_aws_endpoint") || ""; } catch (e) { return ""; } })()
     };
 
@@ -1989,6 +2775,8 @@
         if (type === "correct") synth.triggerAttackRelease(["C5", "E5", "G5"], "16n");
         else if (type === "wrong") synth.triggerAttackRelease(["F3", "E3"], "8n");
         else if (type === "attack") ["G4", "C5", "E5", "G5"].forEach((n, i) => synth.triggerAttackRelease(n, "32n", now + i * 0.06));
+        else if (type === "goal") ["C5", "E5", "G5", "C6"].forEach((n, i) => synth.triggerAttackRelease(n, "16n", now + i * 0.08));
+        else if (type === "save") ["G4", "B4", "D5", "G5"].forEach((n, i) => synth.triggerAttackRelease(n, "16n", now + i * 0.07));
         else if (type === "levelup") ["C5", "E5", "G5", "C6"].forEach((n, i) => synth.triggerAttackRelease(n, "16n", now + i * 0.1));
         else if (type === "victory") ["C5", "E5", "G5", "C6", "G5", "C6"].forEach((n, i) => synth.triggerAttackRelease(n, "16n", now + i * 0.11));
         else if (type === "gameover") ["G4", "E4", "C4"].forEach((n, i) => synth.triggerAttackRelease(n, "8n", now + i * 0.18));
@@ -1998,12 +2786,37 @@
     function toggleSound() {
       gameState.soundEnabled = !gameState.soundEnabled;
       document.getElementById("soundToggleBtn").textContent = gameState.soundEnabled ? "🔊" : "🔇";
+      const pBtn = document.getElementById("pauseSoundBtn");
+      if (pBtn) pBtn.textContent = gameState.soundEnabled ? "🔊 Sonido: Activado" : "🔇 Sonido: Silenciado";
+    }
+
+    function togglePauseGame() {
+      const inGameplay = !document.getElementById("screenGame").classList.contains("hidden")
+        || !document.getElementById("screenBattle").classList.contains("hidden")
+        || !document.getElementById("screenSoccer").classList.contains("hidden");
+      if (!inGameplay) return;
+
+      gameState.isPaused = !gameState.isPaused;
+      const modal = document.getElementById("pauseModal");
+      if (gameState.isPaused) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      } else {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    }
+
+    function restartFromPause() {
+      gameState.isPaused = false;
+      closeModal("pauseModal");
+      startNewGame();
     }
 
     const formatFracHTML = (num, den) => `<span class="frac"><span class="frac-num">${num}</span><span class="frac-den">${den}</span></span>`;
 
     function renderFractionBarSVG(den, filledCount, labelText = "", fillColor = "#34d399") {
-      const width = 340, height = 42, segWidth = (width - 12) / den;
+      const width = 340, height = 38, segWidth = (width - 12) / den;
       let segments = "";
       for (let i = 0; i < den; i++) {
         const isFilled = i < filledCount;
@@ -2012,7 +2825,7 @@
       return `
         <div class="flex flex-col items-center gap-1 w-full max-w-md">
           ${labelText ? `<span class="text-[11px] font-semibold text-emerald-200">${labelText}</span>` : ""}
-          <svg viewBox="0 0 ${width} ${height}" class="w-full h-9 sm:h-10 drop-shadow-md">
+          <svg viewBox="0 0 ${width} ${height}" class="w-full h-8 sm:h-9 drop-shadow-md">
             <rect x="2" y="2" width="${width - 4}" height="${height - 4}" rx="8" fill="#041f17" stroke="#10b981" stroke-width="1.8"/>
             ${segments}
           </svg>
@@ -2038,10 +2851,10 @@
       };
 
       const fracRow = (items) => `
-        <div class="flex flex-wrap items-center justify-center gap-2.5 py-1.5 text-xl sm:text-3xl font-game">
+        <div class="flex flex-wrap items-center justify-center gap-2 py-1 text-lg sm:text-2xl font-game">
           ${items.map(it => typeof it === "string"
             ? `<span class="text-amber-400">${it}</span>`
-            : `<div class="px-3.5 py-2 rounded-2xl bg-emerald-900/90 border-2 border-emerald-400/50 text-emerald-300">${formatFracHTML(it[0], it[1])}</div>`
+            : `<div class="px-3 py-1.5 rounded-2xl bg-emerald-900/90 border-2 border-emerald-400/50 text-emerald-300">${formatFracHTML(it[0], it[1])}</div>`
           ).join("")}
         </div>
       `;
@@ -2096,7 +2909,7 @@
           hint: `Cada tronco entero tiene ${den} partes. Multiplica ${whole} × ${den} y suma ${rem}.`,
           prompt: `Convierte ${whole} ${rem}/${den} a fracción impropia:`,
           subPrompt: `Enteros: ${whole}. Piezas extra: ${rem}.`,
-          visualHTML: `<div class="w-full space-y-1.5 flex flex-col items-center">${Array.from({ length: whole }, () => renderFractionBarSVG(den, den)).join("")}${renderFractionBarSVG(den, rem, "", "#fbbf24")}</div>`,
+          visualHTML: `<div class="w-full space-y-1 flex flex-col items-center">${Array.from({ length: whole }, () => renderFractionBarSVG(den, den)).join("")}${renderFractionBarSVG(den, rem, "", "#fbbf24")}</div>`,
           correctAnswer: `${imp}/${den}`,
           explanation: `${whole} × ${den} + ${rem} = ${imp}, así que es ${imp}/${den}.`,
           options: makeOptions(imp, den, [[whole + rem, den], [whole * rem + den, den], [imp - 1, den]])
@@ -2161,7 +2974,7 @@
           hint: "Multiplica en cruz y compara los dos resultados.",
           prompt: `¿Qué relación hay entre ${f1} y ${f2}?`,
           subPrompt: "Elige la mayor, o indica si valen lo mismo.",
-          visualHTML: `<div class="w-full space-y-2 flex flex-col items-center">${renderFractionBarSVG(a[1], a[0], `A: ${f1}`, "#34d399")}${renderFractionBarSVG(b[1], b[0], `B: ${f2}`, "#38bdf8")}</div>`,
+          visualHTML: `<div class="w-full space-y-1.5 flex flex-col items-center">${renderFractionBarSVG(a[1], a[0], `A: ${f1}`, "#34d399")}${renderFractionBarSVG(b[1], b[0], `B: ${f2}`, "#38bdf8")}</div>`,
           correctAnswer: answer,
           explanation: `En cruz: ${a[0]}×${b[1]} = ${left} y ${b[0]}×${a[1]} = ${right}.`,
           options: [
@@ -2200,15 +3013,15 @@
     }
 
     // =========================================================================
-    // CONTROLES DE INICIO
+    // CONTROLES DE INICIO Y SELECTORES DE MODO
     // =========================================================================
     function setDifficulty(diffId) {
       gameState.difficulty = diffId;
       ["easy", "normal", "hard"].forEach(k => {
         const el = document.getElementById(`diff${k[0].toUpperCase() + k.slice(1)}Btn`);
         el.className = k === diffId
-          ? "py-1.5 px-2 rounded-xl border-2 text-xs font-bold transition cursor-pointer bg-amber-400/20 border-amber-400 text-amber-300"
-          : "py-1.5 px-2 rounded-xl border text-xs font-bold transition cursor-pointer bg-emerald-950/80 border-emerald-600/35 text-emerald-200";
+          ? "py-1 px-2 rounded-xl border-2 text-xs font-bold transition cursor-pointer bg-amber-400/20 border-amber-400 text-amber-300"
+          : "py-1 px-2 rounded-xl border text-xs font-bold transition cursor-pointer bg-emerald-950/80 border-emerald-600/35 text-emerald-200";
       });
       document.getElementById("difficultyDescBadge").textContent = DIFFICULTIES[diffId].desc;
     }
@@ -2241,35 +3054,32 @@
 
     function setGameMode(mode) {
       gameState.mode = mode;
-      const isSolo = mode === "solo", isFriends = mode === "friends", isBattle = mode === "battle";
-      document.getElementById("modeSoloBtn").className = isSolo ? "p-2.5 rounded-2xl border-2 border-amber-400 bg-amber-400/20 text-left transition cursor-pointer" : "p-2.5 rounded-2xl border-2 border-emerald-600/40 bg-emerald-900/50 hover:bg-emerald-900/80 text-left transition cursor-pointer";
-      document.getElementById("modeFriendsBtn").className = isFriends ? "p-2.5 rounded-2xl border-2 border-amber-400 bg-amber-400/20 text-left transition cursor-pointer" : "p-2.5 rounded-2xl border-2 border-emerald-600/40 bg-emerald-900/50 hover:bg-emerald-900/80 text-left transition cursor-pointer";
-      document.getElementById("modeBattleBtn").className = isBattle ? "p-2.5 rounded-2xl border-2 border-rose-400 bg-rose-500/25 text-left transition cursor-pointer" : "p-2.5 rounded-2xl border-2 border-emerald-600/40 bg-emerald-900/50 hover:bg-emerald-900/80 text-left transition cursor-pointer";
+      const isSolo = mode === "solo", isFriends = mode === "friends", isBattle = mode === "battle", isSoccer = mode === "soccer";
+      document.getElementById("modeSoloBtn").className = isSolo ? "p-2 rounded-2xl border-2 border-amber-400 bg-amber-400/20 text-left transition cursor-pointer" : "p-2 rounded-2xl border-2 border-emerald-600/40 bg-emerald-900/50 hover:bg-emerald-900/80 text-left transition cursor-pointer";
+      document.getElementById("modeFriendsBtn").className = isFriends ? "p-2 rounded-2xl border-2 border-amber-400 bg-amber-400/20 text-left transition cursor-pointer" : "p-2 rounded-2xl border-2 border-emerald-600/40 bg-emerald-900/50 hover:bg-emerald-900/80 text-left transition cursor-pointer";
+      document.getElementById("modeBattleBtn").className = isBattle ? "p-2 rounded-2xl border-2 border-rose-400 bg-rose-500/25 text-left transition cursor-pointer" : "p-2 rounded-2xl border-2 border-emerald-600/40 bg-emerald-900/50 hover:bg-emerald-900/80 text-left transition cursor-pointer";
+      document.getElementById("modeSoccerBtn").className = isSoccer ? "p-2 rounded-2xl border-2 border-cyan-400 bg-cyan-500/25 text-left transition cursor-pointer" : "p-2 rounded-2xl border-2 border-emerald-600/40 bg-emerald-900/50 hover:bg-emerald-900/80 text-left transition cursor-pointer";
 
       document.getElementById("setupSoloPanel").classList.toggle("hidden", !isSolo);
       document.getElementById("setupFriendsPanel").classList.toggle("hidden", !isFriends);
       document.getElementById("setupBattlePanel").classList.toggle("hidden", !isBattle);
+      document.getElementById("setupSoccerPanel").classList.toggle("hidden", !isSoccer);
 
       const startBtn = document.getElementById("startMainBtn");
       if (isBattle) {
-        startBtn.className = "btn-game w-full py-3 rounded-2xl bg-gradient-to-r from-rose-500 to-amber-500 text-white font-game font-bold text-base sm:text-lg tracking-wide flex items-center justify-center gap-2 cursor-pointer";
-        startBtn.innerHTML = `<span>⚔️ ¡INICIAR COMBATE ROJO FUEGO 3D!</span><span>▶</span>`;
+        startBtn.className = "btn-game w-full py-2.5 rounded-2xl bg-gradient-to-r from-rose-500 to-amber-500 text-white font-game font-bold text-base sm:text-lg tracking-wide flex items-center justify-center gap-2 cursor-pointer";
+        startBtn.innerHTML = `<span>⚔️ ¡INICIAR COMBATE ROJO FUEGO 1v1!</span><span>▶</span>`;
+        renderBattleArenaSelector();
         renderBattleSetupInputs();
+      } else if (isSoccer) {
+        startBtn.className = "btn-game w-full py-2.5 rounded-2xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-game font-bold text-base sm:text-lg tracking-wide flex items-center justify-center gap-2 cursor-pointer";
+        startBtn.innerHTML = `<span>⚽ ¡JUGAR COPA DE PENALES 3D!</span><span>▶</span>`;
+        renderSoccerSetupInputs();
       } else {
-        startBtn.className = "btn-game w-full py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-500 text-emerald-950 font-game font-bold text-base sm:text-lg tracking-wide flex items-center justify-center gap-2 cursor-pointer";
+        startBtn.className = "btn-game w-full py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-500 text-emerald-950 font-game font-bold text-base sm:text-lg tracking-wide flex items-center justify-center gap-2 cursor-pointer";
         startBtn.innerHTML = `<span>¡SALTAR AL PANTANO 3D!</span><span>▶</span>`;
         if (isFriends) renderFriendsSetupInputs();
       }
-    }
-
-    function setFriendCount(count) {
-      gameState.friendCount = count;
-      [2, 3, 4].forEach(n => {
-        document.getElementById(`fcBtn${n}`).className = n === count
-          ? "px-2.5 py-0.5 rounded-lg bg-amber-400 text-emerald-950 font-bold text-xs cursor-pointer"
-          : "px-2.5 py-0.5 rounded-lg bg-emerald-800 text-emerald-200 font-bold text-xs cursor-pointer";
-      });
-      renderFriendsSetupInputs();
     }
 
     function setFriendChar(slotIndex, charId) { gameState.friendChars[slotIndex] = charId; renderFriendsSetupInputs(); previewCharacter(charId); }
@@ -2277,18 +3087,18 @@
 
     function renderFriendsSetupInputs() {
       let html = "";
-      for (let i = 0; i < gameState.friendCount; i++) {
+      for (let i = 0; i < 2; i++) {
         const cId = gameState.friendChars[i], lvl = gameState.friendLevels[i], ch = CHARACTERS[cId];
         html += `
           <div class="bg-emerald-950/85 border border-emerald-500/30 rounded-xl p-2 space-y-1.5">
             <div class="flex items-center gap-2">
               <div class="w-10 h-10 shrink-0">${getCharacterSlotHTML(cId, lvl)}</div>
               <div class="flex-1 min-w-0">
-                <div class="text-[10px] font-bold uppercase text-amber-300">J${i + 1} • ${ch.name} (Nv.${lvl})</div>
+                <div class="text-[10px] font-bold uppercase text-amber-300">Jugador ${i + 1} • ${ch.name} (Nv.${lvl})</div>
                 <input id="friendNameInput_${i}" type="text" maxlength="14" value="${ch.name}" class="w-full mt-0.5 px-2 py-1 rounded-lg bg-emerald-900/90 border border-emerald-500/40 focus:border-amber-400 focus:outline-none text-white text-xs font-semibold" />
               </div>
             </div>
-            <div class="grid grid-cols-4 gap-1">
+            <div class="grid grid-cols-5 gap-1">
               ${Object.values(CHARACTERS).map(o => `<button type="button" onclick="setFriendChar(${i}, '${o.id}')" class="py-0.5 rounded text-[11px] font-bold border cursor-pointer ${cId === o.id ? "bg-amber-400 text-emerald-950 border-amber-200" : "bg-emerald-900/70 text-emerald-200 border-emerald-700/40"}">${o.emoji}</button>`).join("")}
             </div>
             <div class="grid grid-cols-4 gap-1">
@@ -2301,11 +3111,40 @@
       hydrateAll3DSlots();
     }
 
-    function setBattleCount(count) {
-      gameState.battleCount = count;
-      document.getElementById("bcBtn2").className = count === 2 ? "px-2.5 py-1 rounded-lg bg-amber-400 text-emerald-950 font-bold text-xs cursor-pointer" : "px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 font-bold text-xs cursor-pointer";
-      document.getElementById("bcBtn8").className = count === 8 ? "px-2.5 py-1 rounded-lg bg-amber-400 text-emerald-950 font-bold text-xs cursor-pointer" : "px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 font-bold text-xs cursor-pointer";
-      renderBattleSetupInputs();
+    function setBattleArena(arenaId) {
+      gameState.selectedBattleArena = arenaId;
+      if (gameState.battle) gameState.battle.arenaId = arenaId;
+      renderBattleArenaSelector();
+      if (!document.getElementById("screenBattle").classList.contains("hidden") && gameState.battle) {
+        renderBattleArenaUI();
+      }
+    }
+
+    function renderBattleArenaSelector() {
+      const container = document.getElementById("battleArenaSelector");
+      if (container) {
+        container.innerHTML = BATTLE_ARENAS.map(ar => `
+          <button type="button" onclick="setBattleArena('${ar.id}')" class="p-1.5 rounded-xl border text-left transition cursor-pointer ${
+            gameState.selectedBattleArena === ar.id ? "bg-amber-400/25 border-amber-400 text-white font-bold" : "bg-slate-900/80 border-slate-700 text-slate-300 hover:bg-slate-800"
+          }">
+            <div class="text-xs">${ar.icon} ${ar.hasCrowd ? "👥" : ""}</div>
+            <div class="text-[9px] truncate mt-0.5">${ar.name}</div>
+          </button>
+        `).join("");
+      }
+      const inGameBar = document.getElementById("battleInGameArenaBtns");
+      if (inGameBar) {
+        inGameBar.innerHTML = BATTLE_ARENAS.map(ar => `
+          <button type="button" onclick="setBattleArena('${ar.id}')" class="px-2 py-0.5 rounded-lg border text-[10px] font-bold cursor-pointer ${
+            gameState.selectedBattleArena === ar.id ? "bg-amber-400 text-slate-950 border-amber-200" : "bg-slate-800 text-slate-300 border-slate-600"
+          }">
+            ${ar.icon} ${ar.name}
+          </button>
+        `).join("");
+      }
+      const activeArena = BATTLE_ARENAS.find(a => a.id === gameState.selectedBattleArena) || BATTLE_ARENAS[0];
+      const bannerEl = document.getElementById("battleArenaBanner");
+      if (bannerEl) bannerEl.textContent = `${activeArena.icon} ARENA: ${activeArena.name.toUpperCase()}${activeArena.hasCrowd ? " (CON PÚBLICO 3D)" : ""}`;
     }
 
     function setBattleChar(slotIndex, charId) { gameState.battleChars[slotIndex] = charId; renderBattleSetupInputs(); previewCharacter(charId); }
@@ -2313,18 +3152,18 @@
 
     function renderBattleSetupInputs() {
       let html = "";
-      for (let i = 0; i < gameState.battleCount; i++) {
+      for (let i = 0; i < 2; i++) {
         const cId = gameState.battleChars[i], lvl = gameState.battleLevels[i], ch = CHARACTERS[cId];
         html += `
           <div class="bg-slate-950/90 border border-rose-500/35 rounded-xl p-2 space-y-1.5">
             <div class="flex items-center gap-2">
               <div class="w-10 h-10 shrink-0">${getCharacterSlotHTML(cId, lvl)}</div>
               <div class="flex-1 min-w-0">
-                <div class="text-[10px] font-bold uppercase text-rose-300">Combatiente ${i + 1} • Nv.${lvl}</div>
+                <div class="text-[10px] font-bold uppercase text-rose-300">Luchador ${i + 1} • ${ch.name} (Nv.${lvl})</div>
                 <input id="battleNameInput_${i}" type="text" maxlength="12" value="${ch.name}" class="w-full mt-0.5 px-2 py-1 rounded-lg bg-slate-900 border border-slate-600 focus:border-amber-400 focus:outline-none text-white text-xs font-semibold" />
               </div>
             </div>
-            <div class="grid grid-cols-8 gap-0.5">
+            <div class="grid grid-cols-5 gap-0.5">
               ${Object.values(CHARACTERS).map(o => `<button type="button" onclick="setBattleChar(${i}, '${o.id}')" class="py-0.5 rounded text-[10px] border cursor-pointer ${cId === o.id ? "bg-amber-400 text-slate-950 border-amber-200" : "bg-slate-800 text-slate-200 border-slate-700"}">${o.emoji}</button>`).join("")}
             </div>
             <div class="grid grid-cols-8 gap-0.5">
@@ -2335,6 +3174,45 @@
       }
       document.getElementById("battleInputsList").innerHTML = html;
       hydrateAll3DSlots();
+    }
+
+    function setSoccerTeam(slotIdx, teamId) {
+      gameState.soccerTeams[slotIdx] = teamId;
+      renderSoccerSetupInputs();
+      const tObj = SOCCER_TEAMS.find(t => t.id === teamId);
+      if (tObj) previewCharacter(tObj.members[0]);
+    }
+
+    function renderSoccerSetupInputs() {
+      let html = "";
+      for (let i = 0; i < 2; i++) {
+        const selectedTeamId = gameState.soccerTeams[i];
+        const team = SOCCER_TEAMS.find(t => t.id === selectedTeamId) || SOCCER_TEAMS[i];
+        html += `
+          <div class="bg-slate-950/90 border border-cyan-500/35 rounded-xl p-2 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-bold uppercase text-cyan-300">Equipo ${i + 1}: ${team.emoji} ${team.name}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1">
+              ${SOCCER_TEAMS.map(t => `
+                <button type="button" onclick="setSoccerTeam(${i}, '${t.id}')" class="px-2 py-1 rounded-lg border text-left text-[10px] font-bold transition cursor-pointer ${
+                  selectedTeamId === t.id ? "bg-amber-400 text-slate-950 border-amber-200" : "bg-slate-900 text-slate-200 border-slate-700 hover:bg-slate-800"
+                }">
+                  ${t.emoji} ${t.short}
+                </button>
+              `).join("")}
+            </div>
+            <div class="flex items-center gap-1.5 pt-0.5">
+              ${team.members.map(mId => `
+                <div class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-900 border border-slate-700 text-[10px] text-white">
+                  <span>${CHARACTERS[mId].emoji}</span><span>${CHARACTERS[mId].name}</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+      document.getElementById("soccerInputsList").innerHTML = html;
     }
 
     function previewCharacter(charId) { gameState.previewChar = charId; updateHomePreview(); }
@@ -2348,16 +3226,27 @@
     }
 
     function showScreen(screenId) {
-      ["screenHome", "screenStory", "screenGame", "screenGameOver", "screenBattle"].forEach(id => {
+      ["screenHome", "screenStory", "screenGame", "screenGameOver", "screenBattle", "screenSoccer"].forEach(id => {
         document.getElementById(id).classList.toggle("hidden", id !== screenId);
       });
+      const isPlaying = ["screenStory", "screenGame", "screenBattle", "screenSoccer"].includes(screenId);
+      document.getElementById("globalPauseBtn").classList.toggle("hidden", !isPlaying || screenId === "screenStory");
+      document.getElementById("globalHomeBtn").classList.toggle("hidden", !isPlaying);
       hydrateAll3DSlots();
     }
 
-    function goHome() { clearInterval(gameState.timerInterval); showScreen("screenHome"); updateHomePreview(); }
+    function goHome() {
+      clearInterval(gameState.timerInterval);
+      gameState.isPaused = false;
+      closeModal("pauseModal");
+      showScreen("screenHome");
+      updateHomePreview();
+    }
 
     function startNewGame() {
       clearInterval(gameState.timerInterval);
+      gameState.isPaused = false;
+      closeModal("pauseModal");
       gameState.players = [];
       gameState.currentPlayerIndex = 0;
       gameState.recentQuestionKeys = [];
@@ -2366,12 +3255,16 @@
         startFireRedBattleMode();
         return;
       }
+      if (gameState.mode === "soccer") {
+        startSoccerPenaltiesMode();
+        return;
+      }
 
       if (gameState.mode === "solo") {
         const nameVal = document.getElementById("soloNameInput").value.trim() || CHARACTERS[gameState.selectedSoloChar].name;
         gameState.players.push({ name: nameVal, charId: gameState.selectedSoloChar, score: 0, hitsInLevel: 0, totalHits: 0, level: gameState.selectedSoloLevel, lives: 3, streak: 0, maxStreak: 0, padIndex: 0 });
       } else {
-        for (let i = 0; i < gameState.friendCount; i++) {
+        for (let i = 0; i < 2; i++) {
           const inp = document.getElementById(`friendNameInput_${i}`), chId = gameState.friendChars[i], lvl = gameState.friendLevels[i], ch = CHARACTERS[chId];
           gameState.players.push({ name: (inp && inp.value.trim()) ? inp.value.trim() : `${ch.name} ${i + 1}`, charId: chId, score: 0, hitsInLevel: 0, totalHits: 0, level: lvl, lives: 3, streak: 0, maxStreak: 0, padIndex: 0 });
         }
@@ -2380,11 +3273,362 @@
     }
 
     // =========================================================================
-    // MOTOR DE COMBATE POKÉMON ROJO FUEGO 3D (GBA)
+    // MODO FÚTBOL PENALES 3D (4 EQUIPOS + REGLAS FIFA + AFICIÓN + TROFEO)
+    // =========================================================================
+    function startSoccerPenaltiesMode() {
+      const t1 = SOCCER_TEAMS.find(t => t.id === gameState.soccerTeams[0]) || SOCCER_TEAMS[0];
+      let t2 = SOCCER_TEAMS.find(t => t.id === gameState.soccerTeams[1]) || SOCCER_TEAMS[1];
+      if (t2.id === t1.id) {
+        t2 = SOCCER_TEAMS.find(t => t.id !== t1.id) || SOCCER_TEAMS[1];
+      }
+
+      // Reiniciar estadio 3D para que las gradas se pinten con los colores de los equipos elegidos
+      if (soccer3DState) {
+        soccer3DState.renderer.dispose();
+        soccer3DState = null;
+      }
+
+      gameState.soccer = {
+        p1: { id: 0, team: t1, goals: 0, kicks: 0, history: [], score: 0, totalHits: 0, maxStreak: 0, streak: 0, level: 5 },
+        p2: { id: 1, team: t2, goals: 0, kicks: 0, history: [], score: 0, totalHits: 0, maxStreak: 0, streak: 0, level: 5 },
+        turnShooterIdx: 0,
+        round: 1,
+        roundResolved: false,
+        shooterQ: null,
+        keeperQ: null
+      };
+
+      showScreen("screenSoccer");
+      setupNextSoccerPenalty();
+    }
+
+    function updateSoccerHUD() {
+      const s = gameState.soccer;
+      document.getElementById("socP1Badge").textContent = `${s.p1.team.emoji} ${s.p1.team.name}`;
+      document.getElementById("socP2Badge").textContent = `${s.p2.team.name} ${s.p2.team.emoji}`;
+      document.getElementById("socScoreText").textContent = `${s.p1.goals} - ${s.p2.goals}`;
+      document.getElementById("socRoundBadge").textContent = `Meta: 5 Goles • Tiro #${s.round}`;
+
+      const renderDots = (hist) => {
+        const total = Math.max(5, hist.length);
+        let out = "";
+        for (let i = 0; i < total; i++) {
+          if (i < hist.length) {
+            out += hist[i]
+              ? `<span class="w-3 h-3 rounded-full bg-lime-400 border border-white inline-block" title="Gol"></span>`
+              : `<span class="w-3 h-3 rounded-full bg-rose-500 border border-rose-200 inline-block" title="Fallado/Atajado"></span>`;
+          } else {
+            out += `<span class="w-3 h-3 rounded-full bg-slate-800 border border-slate-600 inline-block"></span>`;
+          }
+        }
+        return out;
+      };
+      document.getElementById("socP1Dots").innerHTML = renderDots(s.p1.history);
+      document.getElementById("socP2Dots").innerHTML = renderDots(s.p2.history);
+      updateSoccer3DScoreboard();
+    }
+
+    function setupNextSoccerPenalty() {
+      const s = gameState.soccer;
+      s.roundResolved = false;
+      document.getElementById("soccerResultOverlay").classList.add("hidden");
+
+      const shooterTeamObj = s.turnShooterIdx === 0 ? s.p1 : s.p2;
+      const keeperTeamObj = s.turnShooterIdx === 0 ? s.p2 : s.p1;
+
+      const shooterCharId = shooterTeamObj.team.members[shooterTeamObj.kicks % shooterTeamObj.team.members.length];
+      const keeperCharId = keeperTeamObj.team.members[keeperTeamObj.kicks % keeperTeamObj.team.members.length];
+      s.activeShooterChar = shooterCharId;
+      s.activeKeeperChar = keeperCharId;
+
+      const shooterName = `${CHARACTERS[shooterCharId].name} (${shooterTeamObj.team.short})`;
+      const keeperName = `${CHARACTERS[keeperCharId].name} (${keeperTeamObj.team.short})`;
+
+      document.getElementById("socShooterRoleTag").textContent = `⚽ Patea: ${shooterName}`;
+      document.getElementById("socKeeperRoleTag").textContent = `🧤 Ataja: ${keeperName}`;
+      document.getElementById("socShooterHeader").textContent = `⚽ TIRADOR: ${shooterName.toUpperCase()}`;
+      document.getElementById("socKeeperHeader").textContent = `🧤 ARQUERO: ${keeperName.toUpperCase()}`;
+      document.getElementById("socShooterStatus").textContent = "¡Contesta para patear!";
+      document.getElementById("socKeeperStatus").textContent = "¡Contesta primero para atajar!";
+
+      renderSoccer3DField(shooterCharId, keeperCharId);
+      updateSoccerHUD();
+
+      const qLevel = Math.min(4, ((s.round - 1) % 4) + 1);
+      s.shooterQ = generateUniqueQuestion(shooterTeamObj, qLevel);
+      s.keeperQ = generateUniqueQuestion(keeperTeamObj, qLevel);
+
+      document.getElementById("socShooterPrompt").textContent = s.shooterQ.prompt;
+      document.getElementById("socShooterVisual").innerHTML = s.shooterQ.visualHTML;
+      const sGrid = document.getElementById("socShooterOptions");
+      sGrid.innerHTML = "";
+      s.shooterQ.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "btn-game py-1.5 px-2 rounded-xl bg-emerald-900 hover:bg-emerald-800 border-2 border-emerald-400/50 text-white font-bold text-sm flex items-center justify-center cursor-pointer";
+        btn.innerHTML = opt.labelHTML;
+        btn.onclick = () => handleSoccerAnswer("shooter", opt.value, btn);
+        sGrid.appendChild(btn);
+      });
+
+      document.getElementById("socKeeperPrompt").textContent = s.keeperQ.prompt;
+      document.getElementById("socKeeperVisual").innerHTML = s.keeperQ.visualHTML;
+      const kGrid = document.getElementById("socKeeperOptions");
+      kGrid.innerHTML = "";
+      s.keeperQ.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "btn-game py-1.5 px-2 rounded-xl bg-sky-900 hover:bg-sky-800 border-2 border-sky-400/50 text-white font-bold text-sm flex items-center justify-center cursor-pointer";
+        btn.innerHTML = opt.labelHTML;
+        btn.onclick = () => handleSoccerAnswer("keeper", opt.value, btn);
+        kGrid.appendChild(btn);
+      });
+
+      const baseTime = Math.max(12, 20 + DIFFICULTIES[gameState.difficulty].timeBonus);
+      gameState.timeLeft = baseTime;
+      document.getElementById("socTimerBadge").textContent = `${Math.ceil(gameState.timeLeft)}s`;
+
+      clearInterval(gameState.timerInterval);
+      gameState.timerInterval = setInterval(() => {
+        if (gameState.isPaused) return;
+        gameState.timeLeft -= 0.2;
+        document.getElementById("socTimerBadge").textContent = `${Math.max(0, Math.ceil(gameState.timeLeft))}s`;
+        if (gameState.timeLeft <= 0) {
+          clearInterval(gameState.timerInterval);
+          resolveSoccerDuel("timeout", false);
+        }
+      }, 200);
+    }
+
+    function handleSoccerAnswer(role, selectedVal, clickedBtn) {
+      const s = gameState.soccer;
+      if (!s || s.roundResolved || gameState.isPaused) return;
+
+      const isCorrect = role === "shooter"
+        ? selectedVal === s.shooterQ.correctAnswer
+        : selectedVal === s.keeperQ.correctAnswer;
+
+      if (isCorrect) {
+        clearInterval(gameState.timerInterval);
+        clickedBtn.className = "btn-game py-1.5 px-2 rounded-xl bg-lime-400 text-slate-950 border-2 border-white font-bold text-sm flex items-center justify-center";
+        resolveSoccerDuel(role, true);
+      } else {
+        clearInterval(gameState.timerInterval);
+        clickedBtn.className = "btn-game py-1.5 px-2 rounded-xl bg-rose-600 text-white border-2 border-rose-200 font-bold text-sm flex items-center justify-center";
+        resolveSoccerDuel(role, false);
+      }
+    }
+
+    function showSoccerResultOverlay(title, sub) {
+      document.getElementById("soccerResultTitle").textContent = title;
+      document.getElementById("soccerResultSub").textContent = sub;
+      document.getElementById("soccerResultOverlay").classList.remove("hidden");
+    }
+
+    function resolveSoccerDuel(actor, isCorrect) {
+      const s = gameState.soccer;
+      if (s.roundResolved) return;
+      s.roundResolved = true;
+
+      document.querySelectorAll("#socShooterOptions button, #socKeeperOptions button").forEach(b => b.disabled = true);
+
+      const shooter = s.turnShooterIdx === 0 ? s.p1 : s.p2;
+      const keeper = s.turnShooterIdx === 0 ? s.p2 : s.p1;
+      const shooterCharName = CHARACTERS[s.activeShooterChar].name;
+      const keeperCharName = CHARACTERS[s.activeKeeperChar].name;
+      const side = Math.random() < 0.5 ? -1 : 1;
+
+      shooter.kicks++;
+
+      if (actor === "shooter") {
+        if (isCorrect) {
+          // ¡GOOOOL! Tirador acertó primero
+          shooter.goals++;
+          shooter.history.push(true);
+          shooter.totalHits++;
+          shooter.streak++;
+          shooter.maxStreak = Math.max(shooter.maxStreak, shooter.streak);
+          shooter.score += 300;
+          playSound("goal");
+
+          if (soccer3DState) {
+            soccer3DState.shotAnimStart = performance.now();
+            soccer3DState.cheerUntil = performance.now() + 2800;
+            soccer3DState.happyTeamIdx = shooter.id;
+            soccer3DState.hitPost = false;
+            soccer3DState.diveDir = -side;
+            soccer3DState.ballTargetX = side * 1.45;
+            soccer3DState.ballTargetY = 0.25;
+            soccer3DState.ballTargetZ = -3.85;
+            setTimeout(() => {
+              if (soccer3DState && soccer3DState.shooterModel) {
+                trigger3DCharacterAnim(soccer3DState.shooterModel, "fifa_goal");
+              }
+            }, 950);
+          }
+          showSoccerResultOverlay(`⚽ ¡GOOOOL DE ${shooterCharName.toUpperCase()}!`, `¡Punto para ${shooter.team.name}! (${shooter.goals}/5 goles)`);
+        } else {
+          // Tirador se equivocó -> Pega en el poste
+          shooter.history.push(false);
+          shooter.streak = 0;
+          playSound("wrong");
+
+          if (soccer3DState) {
+            soccer3DState.shotAnimStart = performance.now();
+            soccer3DState.cheerUntil = performance.now() + 2600;
+            soccer3DState.happyTeamIdx = keeper.id;
+            soccer3DState.hitPost = true;
+            soccer3DState.diveDir = -side;
+            soccer3DState.ballTargetX = side * 2.15;
+            soccer3DState.ballTargetY = 0.45;
+            soccer3DState.ballTargetZ = -3.5;
+            setTimeout(() => {
+              if (soccer3DState && soccer3DState.keeperModel) {
+                trigger3DCharacterAnim(soccer3DState.keeperModel, "victory");
+              }
+            }, 1050);
+          }
+          showSoccerResultOverlay(`🥅 ¡AL POSTE! FALLÓ ${shooterCharName.toUpperCase()}`, `El balón se estrella en el palo y sale rebotado`);
+        }
+      } else if (actor === "keeper") {
+        if (isCorrect) {
+          // ¡ATAJADÓN! Portero contestó bien primero
+          shooter.history.push(false);
+          keeper.totalHits++;
+          keeper.streak++;
+          keeper.maxStreak = Math.max(keeper.maxStreak, keeper.streak);
+          keeper.score += 260;
+          playSound("save");
+
+          if (soccer3DState) {
+            soccer3DState.shotAnimStart = performance.now();
+            soccer3DState.cheerUntil = performance.now() + 2600;
+            soccer3DState.happyTeamIdx = keeper.id;
+            soccer3DState.hitPost = false;
+            soccer3DState.diveDir = side;
+            soccer3DState.ballTargetX = side * 1.25;
+            soccer3DState.ballTargetY = 0.1;
+            soccer3DState.ballTargetZ = -3.15;
+            setTimeout(() => {
+              if (soccer3DState && soccer3DState.keeperModel) {
+                trigger3DCharacterAnim(soccer3DState.keeperModel, "victory");
+              }
+            }, 1050);
+          }
+          showSoccerResultOverlay(`🧤 ¡ATAJADÓN DE ${keeperCharName.toUpperCase()}!`, `Vuela al ángulo y tapa el disparo de ${shooterCharName}`);
+        } else {
+          // Portero se equivocó -> Se lanza al lado contrario y entra el gol
+          shooter.goals++;
+          shooter.history.push(true);
+          shooter.score += 250;
+          keeper.streak = 0;
+          playSound("goal");
+
+          if (soccer3DState) {
+            soccer3DState.shotAnimStart = performance.now();
+            soccer3DState.cheerUntil = performance.now() + 2800;
+            soccer3DState.happyTeamIdx = shooter.id;
+            soccer3DState.hitPost = false;
+            soccer3DState.diveDir = -side;
+            soccer3DState.ballTargetX = side * 1.5;
+            soccer3DState.ballTargetY = 0.2;
+            soccer3DState.ballTargetZ = -3.85;
+            setTimeout(() => {
+              if (soccer3DState && soccer3DState.shooterModel) {
+                trigger3DCharacterAnim(soccer3DState.shooterModel, "fifa_goal");
+              }
+            }, 950);
+          }
+          showSoccerResultOverlay(`⚽ ¡GOOOOL! ${keeperCharName.toUpperCase()} SE LANZÓ AL OTRO LADO`, `${shooterCharName} engaña al arquero (${shooter.goals}/5 goles)`);
+        }
+      } else {
+        // Tiempo agotado
+        shooter.history.push(false);
+        playSound("wrong");
+        if (soccer3DState) {
+          soccer3DState.cheerUntil = performance.now() + 2400;
+          soccer3DState.happyTeamIdx = -1;
+        }
+        showSoccerResultOverlay(`⏰ ¡TIEMPO AGOTADO!`, `Nadie respondió a tiempo. El penal cuenta como fallado.`);
+      }
+
+      updateSoccerHUD();
+
+      setTimeout(() => {
+        if (checkSoccerWinner()) return;
+        s.turnShooterIdx = s.turnShooterIdx === 0 ? 1 : 0;
+        if (s.turnShooterIdx === 0) s.round++;
+        setupNextSoccerPenalty();
+      }, 2850);
+    }
+
+    function checkSoccerWinner() {
+      const s = gameState.soccer;
+      if (s.p1.goals >= 5) { finishSoccerMatch(s.p1); return true; }
+      if (s.p2.goals >= 5) { finishSoccerMatch(s.p2); return true; }
+      return false;
+    }
+
+    function finishSoccerMatch(winner) {
+      const s = gameState.soccer;
+      playSound("victory");
+      showSoccerResultOverlay(`🏆 ¡CAMPEÓN: ${winner.team.name.toUpperCase()}!`, `¡Gana la Copa del Pantano ${s.p1.goals} - ${s.p2.goals}!`);
+
+      if (soccer3DState) {
+        soccer3DState.cheerUntil = performance.now() + 4500;
+        soccer3DState.happyTeamIdx = winner.id;
+        soccer3DState.trophyMode = true;
+        if (soccer3DState.shooterModel) soccer3DState.shooterModel.visible = false;
+        if (soccer3DState.keeperModel) soccer3DState.keeperModel.visible = false;
+        soccer3DState.ballRing.visible = false;
+
+        // Todo el equipo campeón festeja en el centro del campo con el trofeo
+        const teamGroup = new THREE.Group();
+        winner.team.members.forEach((mId, idx) => {
+          const m = build3DCharacterGroup(mId, 5, true);
+          const xOff = (idx - (winner.team.members.length - 1) / 2) * 1.45;
+          m.position.set(xOff, -0.25, idx === 1 ? 1.85 : 1.4);
+          m.scale.setScalar(0.85);
+          trigger3DCharacterAnim(m, "victory");
+          teamGroup.add(m);
+        });
+        soccer3DState.scene.add(teamGroup);
+        soccer3DState.championTeamGroup = teamGroup;
+
+        // Confeti dorado cayendo en el estadio
+        const confGeo = new THREE.BufferGeometry();
+        const confArr = new Float32Array(90 * 3);
+        for (let i = 0; i < 90; i++) {
+          confArr[i * 3] = (Math.random() - 0.5) * 6.5;
+          confArr[i * 3 + 1] = Math.random() * 3.2;
+          confArr[i * 3 + 2] = (Math.random() - 0.5) * 4.5 + 0.8;
+        }
+        confGeo.setAttribute("position", new THREE.BufferAttribute(confArr, 3));
+        const confPts = new THREE.Points(confGeo, new THREE.PointsMaterial({ color: 0xfacc15, size: 0.16 }));
+        soccer3DState.scene.add(confPts);
+        soccer3DState.confetti = confPts;
+      }
+
+      setTimeout(() => {
+        const list = [s.p1, s.p2].map(teamPlayer => ({
+          name: `${teamPlayer.team.name} (${teamPlayer.goals} goles)`,
+          charId: teamPlayer.team.members[0],
+          level: 5,
+          score: teamPlayer.score + teamPlayer.goals * 200,
+          wins: teamPlayer === winner ? 1 : 0,
+          lives: teamPlayer === winner ? 3 : 0,
+          totalHits: teamPlayer.totalHits,
+          maxStreak: teamPlayer.maxStreak
+        }));
+        gameState.players = list.sort((a, b) => b.wins - a.wins);
+        triggerGameOver(true, gameState.players[0]);
+      }, 3600);
+    }
+
+    // =========================================================================
+    // MOTOR DE COMBATE POKÉMON ROJO FUEGO 3D (1v1 + 5 ARENAS)
     // =========================================================================
     function startFireRedBattleMode() {
       const fighters = [];
-      for (let i = 0; i < gameState.battleCount; i++) {
+      for (let i = 0; i < 2; i++) {
         const inp = document.getElementById(`battleNameInput_${i}`);
         const cId = gameState.battleChars[i];
         const lvl = gameState.battleLevels[i];
@@ -2392,70 +3636,27 @@
         fighters.push({ id: i, name, charId: cId, level: lvl, maxHp: 100, hp: 100, wins: 0, score: 0, totalHits: 0, maxStreak: 0, streak: 0 });
       }
 
-      const initialMatches = [];
-      for (let i = 0; i < fighters.length; i += 2) {
-        initialMatches.push({ p1: fighters[i], p2: fighters[i + 1], winner: null });
-      }
-
       gameState.battle = {
-        allFighters: fighters,
-        rounds: [initialMatches],
-        roundIdx: 0,
-        matchIdx: 0,
+        arenaId: gameState.selectedBattleArena,
+        p1: fighters[0],
+        p2: fighters[1],
         turnSide: 0,
         activeMove: null
       };
 
       showScreen("screenBattle");
-      setupCurrentBattleMatch();
-    }
-
-    function setupCurrentBattleMatch() {
-      const b = gameState.battle;
-      const match = b.rounds[b.roundIdx][b.matchIdx];
-      match.p1.hp = match.p1.maxHp;
-      match.p2.hp = match.p2.maxHp;
-      b.turnSide = 0;
-      b.activeMove = null;
+      renderBattleArenaSelector();
       gameState.isAnswering = false;
-
-      renderTournamentBracket();
-      renderBattleArenaUI(`¡Un ${match.p2.name.toUpperCase()} salvaje apareció!`);
+      renderBattleArenaUI(`¡Un ${fighters[1].name.toUpperCase()} salvaje apareció!`);
       setTimeout(() => {
         if (gameState.mode === "battle") promptBattleTurnDialog();
       }, 900);
     }
 
-    function renderTournamentBracket() {
-      const b = gameState.battle;
-      const bar = document.getElementById("tournamentBracketBar");
-      if (b.allFighters.length <= 2) {
-        bar.classList.add("hidden");
-        return;
-      }
-      bar.classList.remove("hidden");
-      const roundNames = ["Cuartos de Final", "Semifinal", "Gran Final de Liga"];
-      document.getElementById("tournamentRoundTitle").textContent = `${roundNames[b.roundIdx] || "Ronda"} • Combate ${b.matchIdx + 1}/${b.rounds[b.roundIdx].length}`;
-
-      document.getElementById("tournamentBracketGrid").innerHTML = b.rounds[b.roundIdx].map((m, idx) => {
-        const active = idx === b.matchIdx;
-        return `
-          <div class="px-2 py-1.5 rounded-xl border text-[10px] flex items-center justify-between ${
-            active ? "bg-amber-400/20 border-amber-400 text-white font-bold" : m.winner ? "bg-emerald-950/80 border-emerald-500/40 text-emerald-300" : "bg-slate-950/70 border-slate-700 text-slate-400"
-          }">
-            <span class="truncate">${CHARACTERS[m.p1.charId].emoji}${m.p1.name}</span>
-            <span class="mx-1 text-rose-400 font-bold">VS</span>
-            <span class="truncate">${CHARACTERS[m.p2.charId].emoji}${m.p2.name}</span>
-          </div>
-        `;
-      }).join("");
-    }
-
     function renderBattleArenaUI(customDialog = null, animSpec = null) {
       const b = gameState.battle;
-      const match = b.rounds[b.roundIdx][b.matchIdx];
-      const attacker = b.turnSide === 0 ? match.p1 : match.p2;
-      const defender = b.turnSide === 0 ? match.p2 : match.p1;
+      const attacker = b.turnSide === 0 ? b.p1 : b.p2;
+      const defender = b.turnSide === 0 ? b.p2 : b.p1;
 
       const p1St = getStageConfig(attacker.level);
       const p2St = getStageConfig(defender.level);
@@ -2488,18 +3689,16 @@
 
     function promptBattleTurnDialog() {
       const b = gameState.battle;
-      const match = b.rounds[b.roundIdx][b.matchIdx];
-      const attacker = b.turnSide === 0 ? match.p1 : match.p2;
+      const attacker = b.turnSide === 0 ? b.p1 : b.p2;
       document.getElementById("battleMoveSelectView").classList.remove("hidden");
       document.getElementById("battleQuestionView").classList.add("hidden");
       renderBattleArenaUI(`¡¿Qué debería hacer ${attacker.name.toUpperCase()}?!`);
     }
 
     function selectBattleMove(moveIdx) {
-      if (gameState.isAnswering) return;
+      if (gameState.isAnswering || gameState.isPaused) return;
       const b = gameState.battle;
-      const match = b.rounds[b.roundIdx][b.matchIdx];
-      const attacker = b.turnSide === 0 ? match.p1 : match.p2;
+      const attacker = b.turnSide === 0 ? b.p1 : b.p2;
       const move = BATTLE_MOVES[moveIdx];
       b.activeMove = move;
 
@@ -2517,7 +3716,7 @@
       grid.innerHTML = "";
       q.options.forEach(opt => {
         const btn = document.createElement("button");
-        btn.className = "btn-game w-full py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border-2 border-amber-400/50 text-white font-bold text-base flex items-center justify-center cursor-pointer";
+        btn.className = "btn-game w-full py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border-2 border-amber-400/50 text-white font-bold text-base flex items-center justify-center cursor-pointer";
         btn.innerHTML = opt.labelHTML;
         btn.onclick = () => resolveBattleAttackAnswer(opt.value);
         grid.appendChild(btn);
@@ -2530,6 +3729,7 @@
 
       clearInterval(gameState.timerInterval);
       gameState.timerInterval = setInterval(() => {
+        if (gameState.isPaused) return;
         gameState.timeLeft -= 0.2;
         document.getElementById("battleTimerText").textContent = `${Math.max(0, Math.ceil(gameState.timeLeft))}s`;
         if (gameState.timeLeft <= 0) {
@@ -2540,14 +3740,13 @@
     }
 
     function resolveBattleAttackAnswer(selectedVal) {
-      if (gameState.isAnswering) return;
+      if (gameState.isAnswering || gameState.isPaused) return;
       gameState.isAnswering = true;
       clearInterval(gameState.timerInterval);
 
       const b = gameState.battle;
-      const match = b.rounds[b.roundIdx][b.matchIdx];
-      const attacker = b.turnSide === 0 ? match.p1 : match.p2;
-      const defender = b.turnSide === 0 ? match.p2 : match.p1;
+      const attacker = b.turnSide === 0 ? b.p1 : b.p2;
+      const defender = b.turnSide === 0 ? b.p2 : b.p1;
       const move = b.activeMove;
       const q = gameState.currentQuestion;
 
@@ -2605,8 +3804,6 @@
 
     function handleBattleMatchWin(winner, loser) {
       const b = gameState.battle;
-      const currentRound = b.rounds[b.roundIdx];
-      currentRound[b.matchIdx].winner = winner;
       winner.wins++;
       winner.score += 350;
 
@@ -2615,30 +3812,15 @@
         trigger3DCharacterAnim(battle3DState.p1Model, "victory");
         spawnBattleImpactSparks({ x: -1.75, y: 0.65, z: 1.15 }, 0xfacc15);
       }
-      document.getElementById("frDialogText").textContent = `🏆 ¡${winner.name.toUpperCase()} celebra su victoria!`;
-      renderTournamentBracket();
+      document.getElementById("frDialogText").textContent = `💃 ¡${winner.name.toUpperCase()} realiza su baile de victoria!`;
 
       setTimeout(() => {
-        if (b.matchIdx + 1 < currentRound.length) {
-          b.matchIdx++;
-          setupCurrentBattleMatch();
-        } else if (currentRound.length > 1) {
-          const nextMatches = [];
-          for (let i = 0; i < currentRound.length; i += 2) {
-            nextMatches.push({ p1: currentRound[i].winner, p2: currentRound[i + 1].winner, winner: null });
-          }
-          b.rounds.push(nextMatches);
-          b.roundIdx++;
-          b.matchIdx = 0;
-          setupCurrentBattleMatch();
-        } else {
-          gameState.players = [...b.allFighters].sort((a, b2) => b2.wins !== a.wins ? b2.wins - a.wins : b2.score - a.score).map(f => ({
-            ...f,
-            lives: f === winner ? 3 : 0
-          }));
-          triggerGameOver(true, winner);
-        }
-      }, 1600);
+        gameState.players = [b.p1, b.p2].sort((a, b2) => b2.wins !== a.wins ? b2.wins - a.wins : b2.score - a.score).map(f => ({
+          ...f,
+          lives: f === winner ? 3 : 0
+        }));
+        triggerGameOver(true, winner);
+      }, 2400);
     }
 
     // =========================================================================
@@ -2746,7 +3928,7 @@
     }
 
     function useHelper(type) {
-      if (gameState.helpersUsed[type] || gameState.isAnswering) return;
+      if (gameState.helpersUsed[type] || gameState.isAnswering || gameState.isPaused) return;
       gameState.helpersUsed[type] = true;
       const btnId = type === "hint" ? "helperHintBtn" : type === "time" ? "helperTimeBtn" : "helperFiftyBtn";
       const btn = document.getElementById(btnId);
@@ -2804,6 +3986,7 @@
       updateTimerUI();
 
       gameState.timerInterval = setInterval(() => {
+        if (gameState.isPaused) return;
         gameState.timeLeft -= 0.2;
         if (gameState.timeLeft <= 0) {
           gameState.timeLeft = 0;
@@ -2838,7 +4021,7 @@
     const countAlivePlayers = () => gameState.players.filter(p => p.lives > 0).length;
 
     function handleAnswer(selectedValue, clickedBtn) {
-      if (gameState.isAnswering) return;
+      if (gameState.isAnswering || gameState.isPaused) return;
       gameState.isAnswering = true;
       clearInterval(gameState.timerInterval);
 
@@ -2925,9 +4108,11 @@
 
       if (isVictory || winner.level >= 8) {
         playSound("victory");
-        document.getElementById("endTitle").textContent = gameState.mode === "battle"
-          ? `🏆 ¡${winner.name} es el Campeón de la Liga Rojo Fuego!`
-          : `👑 ${winner.name} Conquista el Pantano 3D`;
+        document.getElementById("endTitle").textContent = gameState.mode === "soccer"
+          ? `🏆 ¡${winner.name} Gana la Copa del Pantano!`
+          : gameState.mode === "battle"
+            ? `🏆 ¡${winner.name} es el Campeón de Rojo Fuego!`
+            : `👑 ${winner.name} Conquista el Pantano 3D`;
       } else {
         playSound("gameover");
         document.getElementById("endTitle").textContent = "¡Expedición Terminada en el Pantano!";
@@ -2936,13 +4121,13 @@
       document.getElementById("endPodiumContainer").innerHTML = sorted.slice(0, 4).map((p, idx) => {
         const isChamp = isVictory && p === winner;
         return `
-          <div class="bg-emerald-950/85 border-2 ${isChamp ? 'border-amber-300 scale-105 shadow-[0_0_25px_rgba(250,204,21,0.45)]' : 'border-emerald-500/35'} rounded-2xl p-3 flex flex-col items-center w-36 sm:w-44 shadow-xl">
-            <span class="text-2xl">${isChamp ? "👑" : idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : "🌿"}</span>
+          <div class="bg-emerald-950/85 border-2 ${isChamp ? 'border-amber-300 scale-105 shadow-[0_0_25px_rgba(250,204,21,0.45)]' : 'border-emerald-500/35'} rounded-2xl p-3 flex flex-col items-center w-40 sm:w-48 shadow-xl">
+            <span class="text-2xl">${isChamp ? "🏆" : idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : "🌿"}</span>
             <div class="w-28 h-28 sm:w-32 sm:h-32 my-1">${getCharacterSlotHTML(p.charId, p.level, 0.25, false, isChamp ? "victory" : "")}</div>
-            <div class="font-bold text-white text-sm truncate w-full">${CHARACTERS[p.charId].emoji} ${p.name}</div>
+            <div class="font-bold text-white text-xs sm:text-sm truncate w-full">${CHARACTERS[p.charId].emoji} ${p.name}</div>
             <div class="text-[11px] text-emerald-300">Nv.${p.level} • ${getStageConfig(p.level).rank}</div>
             <div class="font-game text-lg font-bold text-amber-400 mt-0.5">${p.score.toLocaleString()} pts</div>
-            <div class="text-[10px] text-emerald-200/70">${gameState.mode === "battle" ? `${p.wins || 0} Victorias` : (p.lives > 0 ? `${p.lives} ❤️` : "Eliminado")}</div>
+            <div class="text-[10px] text-emerald-200/70">${gameState.mode === "soccer" || gameState.mode === "battle" ? (isChamp ? "🏆 Campeón" : "Subcampeón") : (p.lives > 0 ? `${p.lives} ❤️` : "Eliminado")}</div>
           </div>
         `;
       }).join("");
@@ -2957,10 +4142,10 @@
     }
 
     let inMemoryLeaderboard = [
-      { playerName: "Drako_Gladiador", score: 3120, level: 8, rank: "Gladiador Supremo 🛡️", date: "Hoy" },
-      { playerName: "Coco_Cyber", score: 2450, level: 5, rank: "Cyber Gamer ⚡", date: "Hoy" },
-      { playerName: "Bandido_007", score: 1980, level: 7, rank: "Agente Smoking 🤵", date: "Hoy" },
-      { playerName: "Rex_Trooper", score: 1540, level: 6, rank: "Trooper Táctico 🪖", date: "Hoy" }
+      { playerName: "Legión de Cocodrilos", score: 3450, level: 5, rank: "Campeón Copa Penales 🏆", date: "Hoy" },
+      { playerName: "Sibilina_Gladiador", score: 3250, level: 8, rank: "Gladiador Supremo 🛡️", date: "Hoy" },
+      { playerName: "Kaiman_Trooper", score: 2680, level: 6, rank: "Trooper Táctico 🪖", date: "Hoy" },
+      { playerName: "Coco_Cyber", score: 2450, level: 5, rank: "Cyber Gamer ⚡", date: "Hoy" }
     ];
 
     async function saveScoreRecord(record) {
@@ -3026,6 +4211,8 @@
       setDifficulty("normal");
       renderSoloStageSelector();
       renderSoloCharacterSelector();
+      renderBattleArenaSelector();
+      renderSoccerSetupInputs();
       updateHomePreview();
     };
   </script>
